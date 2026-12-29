@@ -205,7 +205,7 @@ const BLANC=new Map();const enBlanc=c=>{if(!BLANC.has(c))BLANC.set(c,blanc(c));r
 const CH=["...........k..k.","kk........kckkck","kck.......kcccck","kck.......kcecek","kck..kkkkkkccnck",".kckkcgcgcckwwk.",".kcccgcgcccckk..","..kcccccccccck..","..kcwwwwwccck...","..kckckkkckck...","..kwkwk.kwkwk...","...k.k...k.k...."];
 const CHAT=(p=>{const a=spr(CH,p),b=spr([...CH.slice(0,9),"..kckkkkckck....",".kwk.kwkwkwk....","..k...k.k.k....."],p);return{d:[a,b],g:[flip(a),flip(b)]}})({k:'#241a26',c:'#9aa3b5',g:'#66708a',w:'#fff',e:'#1f8a4a',n:'#ff8fa0'});
 
-const PCH={k:'#241a26',c:'#9aa3b5',g:'#66708a',w:'#fff',e:'#1f8a4a',n:'#ff8fa0'},
+const PBB={k:'#4a2818',c:'#f0b36a',g:'#d98a3c',w:'#fff6e6',e:'#1f8a4a',n:'#ff8fa0'},PCH={k:'#241a26',c:'#9aa3b5',g:'#66708a',w:'#fff',e:'#1f8a4a',n:'#ff8fa0'},
  C0=[".....k..k..","k...kckkck.","kk..kcccck.",".k..kcecek.",".kkkkccnck.","..kcgcwwk..","..kccccck..","..kwkkwkk..","...k..k...."],
  C1=[".........k..k.","kk......kckkck","kck.....kcccck",".kck....kcecek",".kckkkkkkccnck","..kcgcgcccwwk.","..kccgccccck..","..kcwwwwcck...","..kckkkkckk...","..kwk..kwk....","...k....k....."],
  plus=l=>l.map(r=>r.slice(0,6)+r[6]+r.slice(6)),C1b=[...C1.slice(0,8),"...kckkkkck...","...kwk..kwk...","....k....k...."];
@@ -221,12 +221,18 @@ const CHIEN=deux(spr(CI,PCI),spr([...CI.slice(0,10),"...kckk.kckck.....","..kwk.
 
 const HA=["....kkkkk..","..kkccckck.",".kccccccek.","kccccwwcccn","kcccwwwwck.",".kkwwwwkk..","..kpkkpk..."],PHA={k:'#3a2114',c:'#eba24c',w:'#fff6e6',e:'#1c1826',n:'#ff8fa0',p:'#ff9fb0'},HAMSTER=deux(spr(HA,PHA),spr([...HA.slice(0,6),"...pk..kp.."],PHA));
 
+// le petit du chat, et les bêtes roulées en boule pour la nuit
+const BEBE=paire(spr(C0,PBB),spr([...C0.slice(0,7),"..kkwkkwk..","....k..k..."],PBB));
+const ROND=["....kkkkk.k.k.","..kkcgcgckckck",".kccgcgcccccck",".kccccccckkckk","kccccccccccnck","kckkkkkkccwwk.","kccccccckkkk..",".kkkkkkkk....."],DORT={bebe:spr(["......k.k","..kkkkckc",".kcgcccck","kccccckkk","kckkkcwwk",".kkkkkkk."],PBB),chat:spr(ROND,PCH),chiot:spr(ROND,{...PCI,c:'#e0a05c',g:'#b87440'}),
+ chien:spr(["......kkkkkkk.....","....kkcccooocckk..","..kkccccooooccccck",".kcccccccooccoocck",".kccccccccccokkock","kcckkkkkkccccccccn","kcwccccccckkwwwwk.",".kkkkkkkkk..kkkk.."],PCI)};
+
 // armes : pointe vers le haut, poignée en bas
 const ARME={
  epee:into(mk(7,20),()=>{R('#1c1826',2,0,3,15);R('#1c1826',1,2,5,12);R('#dfe9f2',2,2,3,12);R('#fff',2,2,1,12);R('#dfe9f2',3,1,1,1);R('#1c1826',0,13,7,3);R('#f0c04a',1,14,5,1);R('#6b3f22',2,16,3,3);R('#d8262d',3,19,1,1)}),
  lance:into(mk(7,34),()=>{R('#1c1826',2,0,3,34);R('#1c1826',1,2,5,8);R('#c9e4ee',2,2,3,7);R('#fff',2,2,1,6);R('#c9e4ee',3,1,1,1);R('#a8682e',3,10,1,23);R('#d8262d',1,10,5,2)}),
  marteau:into(mk(17,22),()=>{R('#1c1826',0,0,17,10);R('#7d8796',1,1,15,8);R('#b9c3d0',1,1,15,3);R('#f0c04a',6,1,5,8);R('#1c1826',6,10,5,12);R('#8a5228',7,10,3,11)}),
  arc:into(mk(17,9),()=>{R('#e9e4da',1,7,15,1);R('#1c1826',0,5,3,3);R('#1c1826',14,5,3,3);R('#8a5228',1,5,2,2);R('#8a5228',14,5,2,2);R('#8a5228',2,3,3,2);R('#8a5228',12,3,3,2);R('#c07a3c',4,1,9,2);R('#d8262d',7,1,3,2)}),
+ poisson:into(mk(16,10),()=>{R('#4d8fc0',3,2,9,6);R('#4d8fc0',2,3,11,4);R('#8fd0f0',3,5,9,2);R('#dff3fb',4,7,7,1);R('#2f6f9f',5,1,5,1);R('#2f6f9f',0,1,2,3);R('#2f6f9f',0,6,2,3);R('#2f6f9f',1,3,2,4);R('#fff',10,3,2,2);R('#1c1826',11,3,1,2);R('#2f6f9f',7,4,1,2)}),
  bombe:into(mk(12,14),()=>{R('#1c1826',2,4,8,10);R('#1c1826',1,5,10,8);R('#3f4660',2,5,8,8);R('#8d97b8',3,6,2,2);R('#a8682e',6,1,1,4);R('#ffcf4a',7,0,2,2)}),
  fleche:into(mk(5,13),()=>{R('#1c1826',1,0,3,4);R('#e4ecf2',2,0,1,3);R('#8a5228',2,3,1,8);R('#d8262d',1,10,3,3)})};
 const COEUR=["01101100","11111110","11111110","01111100","00111000","00010000"];
@@ -236,8 +242,8 @@ const coeur=(x,y,v)=>COEUR.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='1')R(v>=
 const S={
 maison:{nom:'La maison',base:'i',mus:'calme',porte:['village',88,90],m:[
 "VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiiiiqqqiqqIVVV","VVVIqqiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIiiiqqqiiiiiiIVVV","VVVIiiqqqqiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIqiiiiiiiiiiiIVVV","VVVIIIIIIddIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
- obj:[{k:'journal',x:10,y:8},{k:'chat',x:12,y:6},{k:'chien',x:13,y:7},{k:'chiot',x:13,y:7},{k:'hamster',x:10,y:5},
- {k:'lit',x:4,y:3},{k:'lit',x:5,y:3},{k:'lit',x:4,y:4},{k:'lit',x:5,y:4},{k:'sapin',x:14,y:6},{k:'cadeau',x:13,y:5,cad:0},{k:'cadeau',x:15,y:5,cad:1},{k:'cadeau',x:15,y:7,cad:2},
+ obj:[{k:'journal',x:10,y:8},{k:'chat',x:12,y:6},{k:'chien',x:13,y:7},{k:'chiot',x:13,y:7},{k:'hamster',x:10,y:5},{k:'chaton',x:11,y:7},
+ {k:'lit',x:4,y:3},{k:'lit',x:5,y:3},{k:'lit',x:4,y:4},{k:'lit',x:5,y:4},{k:'commode',x:6,y:3},{k:'sapin',x:14,y:6},{k:'cadeau',x:13,y:5,cad:0},{k:'cadeau',x:15,y:5,cad:1},{k:'cadeau',x:15,y:7,cad:2},
  {k:'detail',x:7,y:2,t:"Le portrait de papa. Il porte son foulard rouge, celui que tu as autour du cou."},{k:'detail',x:8,y:2,t:"Le portrait de papa. Il porte son foulard rouge, celui que tu as autour du cou."},
  {k:'detail',x:9,y:2,t:"Le crochet du grand marteau de la forge. Il est vide...",u:"Le grand marteau est de retour à sa place."},{k:'detail',x:6,y:2,t:"Tic, tac, tic, tac. Papa la remontait tous les dimanches."},
  {k:'detail',x:10,y:3,t:"Le feu crépite. Ça sent bon le bois de pin."},{k:'detail',x:11,y:3,t:"Le feu crépite. Ça sent bon le bois de pin."},
@@ -308,7 +314,7 @@ mine:{nom:'La mine de cristal',base:'c',mus:'chateau',sombre:.55,l:{w:'colline',
 "###ccccccc~~cccccc##",
 "######cccc~~ccc#####",
 "####################"],
- obj:[{k:'cible',x:12,y:3},{k:'panneau',x:3,y:7,txt:"Mine fermée pour cause de loup. Le pont s'ouvre avec la cible, comme à la rivière."}],en:[['chauve',5,3],['chauve',7,8],['gelee',6,5],['gelee',8,2],['feu',16,8],['garde',15,5],['romlin',13,7],['chauve',14,2]]},
+ obj:[{k:'cible',x:11,y:3},{k:'panneau',x:3,y:7,txt:"Mine fermée pour cause de loup. Le pont s'ouvre avec la cible, comme à la rivière."}],en:[['chauve',5,3],['chauve',7,8],['gelee',6,5],['gelee',8,2],['feu',16,8],['garde',15,5],['romlin',13,7],['chauve',14,2]]},
 taniere:{nom:"L'antre du Grand Loup",base:'n',mus:'boss',l:{w:'mine'},m:["TTTTTTTTTTTTTTTTTTTT",
 "TTTTT..........TTTTT",
 "TTT..............TTT",
@@ -382,7 +388,7 @@ function deco(){let X,Y;
  // au mur : horloge, crochet du marteau, fenêtre, guirlande de lavande
  X=99;Y=18;R('#2c170c',X-1,Y-1,13,28);R('#8a5228',X,Y,11,26);R('#fff3cf',X+1,Y+1,9,9);R('#1c1826',X+5,Y+3,1,3);R('#1c1826',X+5,Y+5,3,1);R('#1a0f14',X+2,Y+12,7,12);const q=Math.round(Math.sin(tic/16)*2);R('#f0c04a',X+5+(q>>1),Y+12,1,7);R('#f0c04a',X+4+q,Y+19,3,3);
  R('#4a2818',137,22,20,4);R('#b9c3d0',141,25,1,4);R('#b9c3d0',151,25,1,4);if(st.f.fin)g.drawImage(ARME.marteau,138,24);else{R('#5a3018',141,28,11,6);R('#5a3018',145,34,3,10)}
- X=206;Y=17;R('#2c170c',X,Y,20,25);R('#d29457',X+1,Y+1,18,23);R('#8fd0f0',X+3,Y+3,14,18);R('#fff',X+4+((tic/40|0)%9),Y+6,4,2);R('#3e8440',X+3,Y+15,14,6);R('#246038',X+5,Y+12,4,6);R('#246038',X+11,Y+13,4,5);if(st.f.noel){R('#dfeaf2',X+3,Y+3,14,18);R('#fff',X+3,Y+15,14,6);for(let i=0;i<6;i++)R('#fff',X+3+(i*5+(tic>>4))%14,Y+3+(i*7+(tic>>2))%17,1,1);R('#246038',X+5,Y+12,4,5);R('#fff',X+5,Y+11,4,2)}R('#d29457',X+9,Y+3,2,18);R('#d29457',X+3,Y+11,14,1);R('#c8252b',X-2,Y,4,20);R('#c8252b',X+18,Y,4,20);R('#e4585a',X-1,Y,1,18);R('#e4585a',X+19,Y,1,18);
+ X=206;Y=17;R('#2c170c',X,Y,20,25);R('#d29457',X+1,Y+1,18,23);R('#8fd0f0',X+3,Y+3,14,18);R('#fff',X+4+((tic/40|0)%9),Y+6,4,2);R('#3e8440',X+3,Y+15,14,6);R('#246038',X+5,Y+12,4,6);R('#246038',X+11,Y+13,4,5);if(hiver()){R('#dfeaf2',X+3,Y+3,14,18);R('#fff',X+3,Y+15,14,6);for(let i=0;i<6;i++)R('#fff',X+3+(i*5+(tic>>4))%14,Y+3+(i*7+(tic>>2))%17,1,1);R('#246038',X+5,Y+12,4,5);R('#fff',X+5,Y+11,4,2)}R('#d29457',X+9,Y+3,2,18);R('#d29457',X+3,Y+11,14,1);R('#c8252b',X-2,Y,4,20);R('#c8252b',X+18,Y,4,20);R('#e4585a',X-1,Y,1,18);R('#e4585a',X+19,Y,1,18);
  for(let i=0;i<3;i++){const x=70+i*8;R('#5c8a4a',x,16,2,9);R('#a58ae0',x-1,23,4,6);R('#8468c4',x,28,2,2)}
  // bûches, plante, bottes, tabouret
  X=193;Y=48;for(const[a,b]of[[0,8],[7,8],[3,2]]){R('#2c170c',X+a,Y+b,8,7);R('#d29457',X+a+1,Y+b+1,6,5);R('#8a5228',X+a+3,Y+b+2,2,3)}
@@ -409,6 +415,7 @@ const MUS={calme:[210,[67,0,71,0,74,0,71,0,72,0,71,69,67,0,0,0,64,0,67,0,71,0,69
  neige:[200,[76,0,71,0,74,0,72,71,69,0,0,0,71,0,72,0,74,0,69,0,72,0,71,69,67,0,0,0,0,0,0,0],[45,45,41,41,38,38,43,43]],
  chateau:[190,[57,0,0,60,59,0,0,56,57,0,64,0,63,0,0,0,57,0,0,60,62,0,60,59,56,0,52,0,57,0,0,0],[33,33,32,32,29,29,28,33]],
  noel:[250,[71,71,71,0,71,71,71,0,71,74,67,69,71,0,0,0,72,72,72,72,72,71,71,71,71,69,69,71,69,0,74,0],[43,43,43,43,48,43,45,38]], // « Vive le vent », air traditionnel
+ berceuse:[150,[72,0,72,0,72,0,74,0,76,0,0,0,74,0,0,0,72,0,76,0,74,0,74,0,72,0,0,0,0,0,0,0],[48,43,48,43,48,43,48,48]], // « Au clair de la lune », air traditionnel
  boss:[380,[57,57,60,57,63,62,60,57,57,57,60,57,64,63,60,59,53,53,57,53,60,58,57,53,52,56,59,62,64,62,59,56],[33,45,33,45,29,41,28,40]]};
 function initSon(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();vol=ac.createGain();vol.gain.value=.7;vol.connect(ac.destination);bruitB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=bruitB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  setInterval(()=>{if(!mus||!son||document.hidden||mode=='pause'||mode=='titre'){procM=ac.currentTime+.05;return}const[b,l,s]=MUS[mus],p=60/b;if(procM<ac.currentTime-.2)procM=ac.currentTime;while(procM<ac.currentTime+.15){const t=procM-ac.currentTime,i=pasM%32;if(l[i])note0(f0(l[i]),p*1.6,'square',.03,t);if(i%2==0)note0(f0(s[i>>2]+(i%4?12:0)),p*1.5,'triangle',.09,t);if(mus=='boss'&&i%4==0)note0(90,.08,'sine',.2,t,40);pasM++;procM+=p}},60)}catch{ac=null}}ac?.resume?.()}
@@ -440,7 +447,7 @@ const sauve=()=>{if(role=='invite')return;pour(0,()=>{if(J[1]?.clef)(st.autres??
 const elle=(a,b)=>st.qui=='fille'?b:a;
 const monNom=()=>st.nom||elle('Théo','Lina');
 const but=()=>{const f=st.f,a=n=>st.armes.includes(n);
- return f.fin?(f.noel?'':'Torsious est vaincu. ')+(!f.par_b||!f.par_m?'Va parler '+[!f.par_b&&'au Vieux Bastien',!f.par_m&&'à Maïa'].filter(Boolean).join(' et ')+', au village.':f.chat?['Un sentier est ouvert à l\'est de l\'orée de la forêt. Nettoie la colline blanche !','La vieille mine est ouverte, à l\'est de la colline. Prends ton arc.','Le Grand Loup blanc t\'attend au bout de la mine.','Le Val est en paix, et ton chaton est devenu un grand chat !'][age()]:f.hamster?'Joyeux Noël ! Le Vieux Bastien a un cadeau pour toi, au village.':f.noel?"C'est Noël ! Ouvre les trois cadeaux sous le sapin.":f.chiot?'Rentre chez toi et va dormir dans ton lit.':'Rentre à la maison : ton chien a quelque chose à te montrer.'):!f.lu?'Lis le journal posé près de la porte.':!a('epee')?"Entre dans la forêt, à l'est du village. Un coffre y est caché.":!a('arc')?"Coupe les buissons au nord, puis fouille le bois à l'ouest de la clairière.":!f.pont?'Remonte à la rivière, au nord. Vise la cible avec ton arc.':!a('lance')?"Explore la grotte, à l'ouest de la rivière.":!a('marteau')?"Franchis le col à l'est, puis descends au marais.":""+(f.net_cour?'Traverse le château : les forges, puis les cachots mènent à Torsious.':f.net_lac?"Le château est là ! Entre par la grande porte.":"Brise les rochers du col, à l'est, puis traverse les cimes enneigées.")};
+ return f.fin?(f.noel?'':'Torsious est vaincu. ')+(!f.par_b||!f.par_m?'Va parler '+[!f.par_b&&'au Vieux Bastien',!f.par_m&&'à Maïa'].filter(Boolean).join(' et ')+', au village.':f.chat?['Un sentier est ouvert à l\'est de l\'orée de la forêt. Nettoie la colline blanche !','La vieille mine est ouverte, à l\'est de la colline. Prends ton arc.','Le Grand Loup blanc t\'attend au bout de la mine.',!f.printemps?'Le Val est en paix, et ton chat est grand ! Rentre chez toi et va dormir dans ton lit.':f.poisson?'Rentre vite donner le poisson à ton chat !':f.bebe?'Le Val est en paix, et ta maison est pleine d\'amis !':f.nourri?'Ton chat ronronne de bonheur. Va dormir : demain, il y aura une surprise !':'C\'est le printemps ! Va pêcher un poisson dans l\'étang du village, pour ton chat.'][age()]:f.hamster?'Joyeux Noël ! Le Vieux Bastien a un cadeau pour toi, au village.':f.noel?"C'est Noël ! Ouvre les trois cadeaux sous le sapin.":f.chiot?'Rentre chez toi et va dormir dans ton lit.':'Rentre à la maison : ton chien a quelque chose à te montrer.'):!f.lu?'Lis le journal posé près de la porte.':!a('epee')?"Entre dans la forêt, à l'est du village. Un coffre y est caché.":!a('arc')?"Coupe les buissons au nord, puis fouille le bois à l'ouest de la clairière.":!f.pont?'Remonte à la rivière, au nord. Vise la cible avec ton arc.':!a('lance')?"Explore la grotte, à l'ouest de la rivière.":!a('marteau')?"Franchis le col à l'est, puis descends au marais.":""+(f.net_cour?'Traverse le château : les forges, puis les cachots mènent à Torsious.':f.net_lac?"Le château est là ! Entre par la grande porte.":"Brise les rochers du col, à l'est, puis traverse les cimes enneigées.")};
 function hud(){pour(moi,hudMoi);const p=J[1-moi],B=$('hud2');$('bparle').hidden=!p;B.hidden=!p;if(!p)return;
  B.querySelector('strong').textContent=nomDe(1-moi);const[a,b]=B.querySelectorAll('canvas'),n=p.max/2;a.width=n*11;a.style.width=n*22+'px';into(a,()=>{for(let i=0;i<n;i++)coeur(i*11+1,2,p.vie-i*2)});into(b,()=>{g.clearRect(0,0,32,32);if(p.arme)g.drawImage($('a-'+p.arme).querySelector('canvas'),0,0)});
  B.querySelector('span').textContent=p.h.terre?'À terre ! Va le relever.'.replace('le ',p.qui=='fille'?'la ':'le '):p.arme?NOMS[p.arme]:'Pas encore d\'arme';const v=$('binv2');v.hidden=role!='local'||!p.secret;v.textContent='Invisible : '+(p.invisible?'oui':'non')}
@@ -479,20 +486,21 @@ const PONT=id=>id=='riviere'?'pont':'pont_'+id;
 // le décor d'un lieu tel qu'il est maintenant : rochers cassés, ponts, grilles, coffres
 // après la nuit de Noël, tout ce qui était vert est blanc, et l'étang du village est gelé
 const NIV=['colline','mine','taniere'],age=()=>NIV.filter(k=>st.f['net_'+k]).length;
-const decor=id=>{const s=S[id];if(id=='taniere'&&st.f.net_taniere)return{...s,mus:'neige'};return!st.f.noel?s:id=='maison'?{...s,mus:'noel'}:s.base!='.'?s:{...s,base:'n',mus:id=='village'?'noel':s.mus}};
+const hiver=()=>st.f.noel&&!st.f.printemps;
+const decor=id=>{const s=S[id];if(id=='taniere'&&st.f.net_taniere)return{...s,mus:'neige'};return!hiver()?s:id=='maison'?{...s,mus:'noel'}:s.base!='.'?s:{...s,base:'n',mus:id=='village'?'noel':s.mus}};
 function lieuActuel(id){
- const salle=decor(id),map=salle.m.map(r=>[...r].map(c=>st.f.noel&&S[id].base=='.'?c==','?'.':c=='~'&&id=='village'?'g':c:c)),net=st.f['net_'+id];
+ const salle=decor(id),map=salle.m.map(r=>[...r].map(c=>hiver()&&S[id].base=='.'?c==','?'.':c=='~'&&id=='village'?'g':c:c)),net=st.f['net_'+id];
  if(id=='foret'&&st.f.chat)for(const[i,j]of[[18,5],[19,5],[16,6],[17,6],[18,6],[19,6]])map[j][i]=':'; // le sentier de l'est
  for(let j=0;j<LH;j++)for(let i=0;i<LW;i++){if(map[j][i]=='r'&&st.casse[id+i+'_'+j])map[j][i]=salle.base;if(map[j][i]=='X'&&st.f[PONT(id)])map[j][i]='=';if(map[j][i]=='G'&&net)map[j][i]=salle.base=='_'?'R':salle.base}
- const objs=(salle.obj||[]).filter(o=>!(o.k=='chiot'&&!st.f.chiot)&&!(o.k=='journal'&&st.f.lu)&&!((o.k=='sapin'||o.k=='cadeau')&&!st.f.noel)&&!(o.k=='hamster'&&!st.f.hamster)&&!(o.k=='chat'&&!st.f.chat)&&!(o.k=='vie'&&st.f['vie_'+id])).map(o=>({...o,la:!o.cache||net,ouvert:o.k=='coffre'&&st.armes.includes(o.item),fait:o.k=='cible'&&st.f[PONT(id)]}));
+ const objs=(salle.obj||[]).filter(o=>!(o.k=='chiot'&&!st.f.chiot)&&!(o.k=='journal'&&st.f.lu)&&!((o.k=='sapin'||o.k=='cadeau')&&!hiver())&&!(o.k=='chaton'&&!st.f.bebe)&&!(o.k=='hamster'&&!st.f.hamster)&&!(o.k=='chat'&&!st.f.chat)&&!(o.k=='vie'&&st.f['vie_'+id])).map(o=>({...o,la:!o.cache||net,ouvert:o.k=='coffre'&&st.armes.includes(o.item),fait:o.k=='cible'&&st.f[PONT(id)]}));
  return{map,objs}}
 function entre(id,x,y){salle=decor(id);st.lieu=id;st.ex=x;st.ey=y;
  ({map,objs}=lieuActuel(id));const net=st.f['net_'+id];st.f['vu_'+id]=1;
  ens=net?[]:(salle.en||[]).map(([k,a,b])=>cree(k,a*T+8,b*T+10));tirs=[];eff=[];drops=[];bombes=[];combat=0;if(J.length>1)ens.forEach(e=>{if(e.gros)e.pv=e.max*=1.5});
- tous((p,i)=>{let[a,b]=[x,y];if(i)for(const[u,v]of[[0,13],[0,-13],[13,0],[-13,0]])if(x+u>8&&x+u<W-8&&y+v>8&&y+v<H-8&&libre(h,x+u,y+v)&&tu(x+u,y+v)!='L'&&tu(x+u,y+v)!='d'){a+=u;b+=v;break}Object.assign(h,{x:a,y:b,sx:a,sy:b,atk:null,leve:null,kx:0,ky:0,gx:0,gy:0})});
+ tous((p,i)=>{let[a,b]=[x,y];if(i)for(const[u,v]of[[0,13],[0,-13],[13,0],[-13,0]])if(x+u>8&&x+u<W-8&&y+v>8&&y+v<H-8&&libre(h,x+u,y+v)&&tu(x+u,y+v)!='L'&&tu(x+u,y+v)!='d'){a+=u;b+=v;break}Object.assign(h,{x:a,y:b,sx:a,sy:b,atk:null,leve:null,peche:null,kx:0,ky:0,gx:0,gy:0})});
  if(id=='trone'&&!st.f.fin)ens=[Object.assign(cree('torsious',160,74),{e:'attend'})];if(id=='trone'&&J.length>1)ens.forEach(e=>e.pv=e.max*=1.5);
  joue(salle.mus);sauve();hud();annonce(salle.nom)}
-function annonce(t,ms=1500){const L=$('lieu');L.textContent=t;L.classList.add('vu');clearTimeout(annonce.t);annonce.t=setTimeout(()=>L.classList.remove('vu'),ms)}
+function annonce(t,ms=1500){evt('a',[t,ms]);const L=$('lieu');L.textContent=t;L.classList.add('vu');clearTimeout(annonce.t);annonce.t=setTimeout(()=>L.classList.remove('vu'),ms)}
 let dirT=[0,0];
 function passe(id,x,y,dx,dy){const a=mk(W,H);a.getContext('2d').drawImage(cv,0,0);trans={a,dx,dy,t:0};dirT=[dx,dy];entre(id,x,y);}
 function nettoye(){const id=st.lieu;if(st.f['net_'+id]||!(salle.en||[]).length)return;st.f['net_'+id]=1;let bruitP=0;
@@ -532,20 +540,42 @@ function detruit(cx,cy,r,rochers){for(let j=0;j<LH;j++)for(let i=0;i<LW;i++){con
 function casseT(i,j){const c=map[j][i];map[j][i]=salle.base;pouf(i*T+8,j*T+8,c=='b'?'#7bc35a':'#b8b0bd',10);if(c=='b'){SON.feuille();if(Math.random()<.15)drops.push({x:i*T+8,y:j*T+9,k:'coeur',t:0})}else{SON.boum();st.casse[st.lieu+i+'_'+j]=1;sauve()}}
 function explose(b){SON.boum();tremble(7);pouf(b.x,b.y,'#ff8a2a',26);pouf(b.x,b.y,'#ffe27a',16);onde(b.x,b.y,.3,34);detruit(b.x,b.y,30,true);ens.forEach(e=>Math.hypot(e.x-b.x,e.y-b.y)<36&&blesse(e,10,b.x,b.y,'bombe'));tous(()=>{if(Math.hypot(h.x-b.x,h.y-b.y)<26)frappeHeros(1,b.x,b.y)})}
 const DUREE={epee:.27,lance:.36,marteau:.72,arc:.34,bombe:.25};
-function devant(){const am=J.findIndex((p,i)=>i!=cur&&p.h.terre&&Math.hypot(p.h.x-h.x,p.h.y-h.y)<24);if(am>=0)return{k:'ami',i:am,x:(J[am].h.x-8)/T,y:(J[am].h.y-8)/T};const[dx,dy]=D[h.dir];for(const d of[10,16]){const x=h.x+dx*d,y=h.y+dy*d,o=objs.find(o=>o.la&&Math.floor(x/T)==o.x&&Math.floor(y/T)==o.y&&!(o.k=='coffre'&&st.armes.includes(o.item))&&o.k!='cible'&&o.k!='vie');if(o)return o}
+function devant(){const v=devant0();if(v||st.lieu!='village'||!st.f.printemps||h.peche)return v;const[dx,dy]=D[h.dir],x=h.x+dx*15,y=h.y+dy*15;return tu(x,y)=='~'?{k:'peche',x:Math.floor(x/T),y:Math.floor(y/T)}:undefined}
+function devant0(){const am=J.findIndex((p,i)=>i!=cur&&p.h.terre&&Math.hypot(p.h.x-h.x,p.h.y-h.y)<24);if(am>=0)return{k:'ami',i:am,x:(J[am].h.x-8)/T,y:(J[am].h.y-8)/T};const[dx,dy]=D[h.dir];for(const d of[10,16]){const x=h.x+dx*d,y=h.y+dy*d,o=objs.find(o=>o.la&&Math.floor(x/T)==o.x&&Math.floor(y/T)==o.y&&!(o.k=='coffre'&&st.armes.includes(o.item))&&o.k!='cible'&&o.k!='vie');if(o)return o}
  return objs.find(o=>o.k=='journal'&&Math.hypot(h.x-o.x*T-8,h.y-o.y*T-8)<20)||objs.filter(o=>BETES[o.k]).map(o=>[Math.hypot(h.x-o.x*T-8,h.y-o.y*T-10),o]).filter(a=>a[0]<22).sort((a,b)=>a[0]-b[0])[0]?.[1]}
-function agit(){if(mode=='dit'){avance();return}if(mode!='jeu'||trans||fini>0||h.terre)return;const o=devant();
+function agit(){if(mode=='nuit'){if(dodo>3&&dodo<FINN-1)dodo=FINN-1;return}if(mode=='dit'){avance();return}if(mode!='jeu'||trans||fini>0||h.terre)return;if(h.peche)return ferre();const o=devant();
  if(o?.k=='ami'){pour(o.i,()=>{h.terre=false;h.inv=2;st.vie=Math.max(2,Math.floor(st.max/4)*2);pouf(h.x,h.y-6,'#ff9fb0',18)});SON.tresor();hud();return}
- if(o&&!h.atk){if(o.k=='journal')return journal(0);if(o.k=='chat')return miaou(o);if(o.k=='chien')return wouf(o);if(o.k=='chiot')return wif(o);if(o.k=='detail')return parle([[monNom(),st.f.noel&&o.v||st.f.fin&&o.u||o.t]]);if(o.k=='lit')return dors();if(o.k=='sapin')return parle([[monNom(),"Il touche presque le plafond ! Ça sent la forêt et le pain d'épices."]]);if(o.k=='cadeau')return deballe(o);if(o.k=='hamster')return couic(o);if(o.k=='panneau')return parle([['Panneau',o.txt]]);if(o.k=='pnj'){if(st.f.fin){st.f[o.nom=='Maïa'?'par_m':'par_b']=1;hud();sauve()}if(st.f.noel&&!st.f.chat&&o.nom!='Maïa')return offreChat();return parle(bavarde(o.nom))}if(o.k=='coffre')return ouvre(o)}
+ if(o&&!h.atk){if(o.k=='journal')return journal(0);if(o.k=='peche')return lanceLigne(o);if(o.k=='chat')return miaou(o);if(o.k=='chaton')return mii(o);if(o.k=='chien')return wouf(o);if(o.k=='chiot')return wif(o);if(o.k=='detail')return parle([[monNom(),hiver()&&o.v||st.f.fin&&o.u||o.t]]);if(o.k=='lit')return dors();if(o.k=='commode')return parle([[monNom(),st.f.hamster?"Le tiroir du hamster. Il y a mis de la paille, et caché trois noisettes.":"Un petit tiroir vide, tout doux. Il est trop petit pour moi."]]);if(o.k=='sapin')return parle([[monNom(),"Il touche presque le plafond ! Ça sent la forêt et le pain d'épices."]]);if(o.k=='cadeau')return deballe(o);if(o.k=='hamster')return couic(o);if(o.k=='panneau')return parle([['Panneau',o.txt]]);if(o.k=='pnj'){if(st.f.fin){st.f[o.nom=='Maïa'?'par_m':'par_b']=1;hud();sauve()}if(st.f.noel&&!st.f.chat&&o.nom!='Maïa')return offreChat();return parle(bavarde(o.nom))}if(o.k=='coffre')return ouvre(o)}
  if(!st.arme){if(st.lieu=='foret')note(200,.05);return}
  if(h.atk||h.cd>0)return;h.atk={w:st.arme,t:0,vus:new Set(),fait:false};if(st.arme=='epee'||st.arme=='lance')SON.lame()}
 const ITEM={epee:["L'épée de ton père !","Espace pour frapper. Elle tranche les buissons et renvoie les boules de magie."],arc:["L'arc de ton père !","Touche 2. Ses flèches passent au-dessus de l'eau."],lance:["La lance de ton père !","Touche 3. Elle va loin et traverse les boucliers."],marteau:["Le grand marteau de la forge !","Touche 4. Lent, mais très puissant : il brise les rochers et assomme les plus forts."],bombe:["Un sac de bombes !","Touche 5. Pose-la et recule vite."]};
 function ouvre(o){st.armes.push(o.item);st.armes.sort((a,b)=>ORDRE.indexOf(a)-ORDRE.indexOf(b));st.arme=o.item;h.leve=o.item;SON.tresor();const[a,b]=ITEM[o.item],l=[['Coffre',a],[NOMS[o.item],b]];if(o.item=='epee')l.splice(1,0,['Un mot, au fond du coffre',"« Si tu lis ceci, c'est que la forêt n'est plus sûre. J'ai caché mes meilleures pièces. Trouve-les toutes. Papa. »"]);hud();parle(l,()=>{h.leve=null;st.ex=h.x;st.ey=h.y;sauve();hud()})}
 // ---------- La nuit de Noël
 let dodo=0;
-function dors(){const n=monNom(),f=st.f;if(!f.fin)return parle([[n,"Ce n'est pas le moment de dormir. Torsious court toujours."]]);if(f.noel)return parle([[n,"J'ai trop bien dormi. Et puis, c'est Noël !"]]);
+function dors(){const n=monNom(),f=st.f;if(!f.fin)return parle([[n,"Ce n'est pas le moment de dormir. Torsious court toujours."]]);if(age()==3)return parle([[n,"Quelle belle journée... Allez, tout le monde au lit !"]],()=>{mode='nuit';dodo=0;joue('berceuse');annonce('Bonne nuit...',2600)});if(f.noel)return parle([[n,"J'ai trop bien dormi. Et puis, c'est Noël !"]]);
  const q=[!f.par_b&&'au Vieux Bastien',!f.par_m&&'à Maïa'].filter(Boolean);if(q.length)return parle([[n,`Avant de dormir, je veux parler ${q.join(' et ')}, au village.`]]);if(!f.chiot)return parle([[n,"Le chien me regarde bizarrement. Il veut me montrer quelque chose."]]);
  parle([[n,"Quelle aventure... Je suis si bien dans mon lit."],[n,"Bonne nuit, papa."]],()=>{mode='dodo';dodo=0;joue(null);[67,64,60,55].forEach((k,i)=>note(f0(k),.7,'sine',.1,i*.45))})}
+// toute la famille dort : l'écran devient noir, sauf autour des lits
+const FINN=24;
+function bonneNuit(dt){const a=dodo;dodo+=dt;if(a<1&&dodo>=1){tous(()=>{h.terre=false;h.atk=null;h.mv=false});pouf(77,62,'#ff9fb0',6)}
+ if(dodo<FINN-1&&(a%2.4)>(dodo%2.4))note(46,.9,'sawtooth',.035,0,38); // le chat ronronne
+ if(a<6&&dodo>=6)annonce('Appuie sur Espace ou Agir pour te réveiller',3500);
+ if(dodo>=FINN){const f=st.f,n=monNom(),neuf1=!f.printemps,neuf2=!neuf1&&f.nourri&&!f.bebe;f.printemps=1;if(neuf2)f.bebe=1;tous(()=>{st.vie=st.max;h.dir=0});entre('maison',104,76);mode='jeu';hud();annonce('Le lendemain matin',2600);
+  if(neuf1)return parle([['Le chat',"Miaou !"],[n,"Il fait jour ! Et... la neige a fondu ! C'est le printemps !"],[n,"L'étang du village n'est plus gelé. Et si j'allais pêcher un poisson pour le chat ?"]]);
+  if(neuf2){const c=objs.find(o=>o.k=='chat'),z=objs.find(o=>o.k=='chaton');if(c&&z){c.x=8;c.y=5;c.g=true;c.w=0;c.t=3;z.x=9;z.y=5.2;z.g=true;pouf(z.x*T+8,z.y*T+8,'#ff9fb0',20)}SON.tresor();note(1300,.1,'sawtooth',.045,.7,2100);note(2100,.2,'triangle',.06,.8,1200);return parle([['Une toute petite voix',"Mii ! Mii !"],[n,"Oh ! Un petit chaton ! Il est minuscule !"],['Le chat',"Prrrrr... (C'est son petit. Il est très fier.)"],[n,"Bienvenue dans la famille, petit chaton !"]])}
+  parle([['Le chat',"Miaou !"],[monNom(),J.length>1?"Bonjour tout le monde ! On a dormi comme des loirs.":"Bonjour tout le monde ! J'ai dormi comme un loir."]])}}
+function dessineDormeurs(){const s=(tic>>5)%2,f=st.f;
+ // dans le lit : les têtes sur l'oreiller, la couverture qui respire, le chat dessus
+ J.forEach((p,i)=>pour(i,()=>{const x=J.length>1?64+i*12:70;g.drawImage(sprites()[0][0],0,0,16,10,x,45,16,10);R('#eebb8c',x+4,50,8,2);R('#5a3218',x+5,51,2,1);R('#5a3218',x+9,51,2,1)}));
+ R('#c8252b',67,55-s,22,22+s);R('#e4585a',67,55-s,22,3);if(f.chat)g.drawImage(DORT.chat,f.bebe?67:71,60-s);if(f.bebe)g.drawImage(DORT.bebe,79,66-s);
+ // le chien et son chiot dans le panier
+ g.drawImage(DORT.chien,227,131-s);if(f.chiot)g.drawImage(DORT.chiot,236,138-(1-s));R('#a8682e',224,146,28,3);R('#4a2818',225,149,26,3);
+ // le hamster dans le tiroir ouvert
+ R('#1c1008',97,54,14,5);R('#e8cf7a',98,56,12,3);if(f.hamster){R('#eba24c',100,53-s,8,5);R('#fff6e6',105,55-s,3,3);R('#eba24c',101,52-s,2,1);R('#eba24c',105,52-s,2,1);R('#3a2114',104,54-s,2,1);R('#ff9fb0',108,55-s,1,1)}R('#2c170c',95,58,18,7);R('#c98a4e',96,59,16,5);R('#f0c04a',103,61,2,2);
+ const a=Math.max(0,Math.min(1,dodo/1.6,FINN-dodo));
+ into(nuit,()=>{g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle=`rgba(5,5,16,${.98*a})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';for(const[x,y,t]of[[78,62,34],[104,57,20],[238,140,30]]){const q=g.createRadialGradient(x,y,2,x,y,t+Math.sin(tic/40)*1.5);q.addColorStop(0,'#000000c8');q.addColorStop(.6,'#000000a0');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(x-t-3,y-t-3,2*t+6,2*t+6)}});g.drawImage(nuit,0,0);
+ // chacun son petit ronflement
+ g.globalAlpha=a;[[86,42,3],[112,48,2],[246,126,3]].forEach(([x,y,t],i)=>{for(let k=0;k<2;k++){const q=((tic/110+i*.3+k*.5)%1),X=x+q*8|0,Y=y-q*16|0;g.globalAlpha=a*(1-q);R('#fff3cf',X,Y,t+1,1);R('#fff3cf',X,Y+t,t+1,1);for(let j=1;j<t;j++)R('#fff3cf',X+t-j,Y+j,1,1)}});g.globalAlpha=1}
 function nuitDeNoel(dt){dodo+=dt;if(dodo>2.2&&!st.f.noel){st.f.noel=1;tous(()=>{st.vie=st.max;h.terre=false;h.dir=0});entre('maison',104,76);annonce('Le lendemain matin',2600)}
  if(dodo>4){mode='jeu';const n=monNom();parle([[n,"Brrr ! Quelle lumière, ce matin..."],[n,"Il a neigé ! Et là... un sapin ! Et des cadeaux !"]])}}
 function dessineNuit(){const a=Math.max(0,Math.min(1,dodo<2.2?dodo/.9:(4-dodo)/1.1));g.globalAlpha=a;R('#0b0d22',0,0,W,H);for(let i=0;i<40;i++)R('#fff',hash(i,4)*W,(hash(i,8)*H+tic*.3*(1+i%2))%H,1+i%2,1+i%2);g.fillStyle='#fff0c0';g.beginPath();g.arc(240,48,18,0,7);g.fill();g.fillStyle='#0b0d22';g.beginPath();g.arc(248,43,16,0,7);g.fill();
@@ -561,12 +591,21 @@ function rentreChat(dt){const o=objs.find(o=>o.va);if(!o)return;const[x,y]=o.va[
 const COUIC=["Couic !","Couic couic ! (Il se remplit les joues de graines.)","Scritch, scritch... (Il se frotte le museau.)","Couic ? (Il grimpe dans ta manche. Ça chatouille !)"];
 const piaule=()=>{for(let i=0;i<2;i++)note(2000,.09,'sine',.12,i*.14,2900)};
 function couic(o){vers(o);piaule();parle([['Le hamster',COUIC[o.n%COUIC.length]]])}
-const bavarde=n=>st.f.noel?[[n,n=='Maïa'?"Joyeux Noël ! L'étang est gelé : tu peux glisser dessus !":"Joyeux Noël ! Toute cette neige... Je n'avais pas vu ça depuis mes dix ans."]]:st.f.fin?[[n,elle('Tu es rentré ! Tout le Val parle de toi. Il serait fier.','Tu es rentrée ! Tout le Val parle de toi. Il serait fier.')]]:n=='Maïa'?[[n,st.armes.length?"C'est une arme de la forge de ton père, je la reconnais. Fais attention à toi.":"Ton père réparait mes casseroles et refusait toujours que je paie. Il me manque."]]:!st.armes.length?[[n,elle('Mon petit... je suis désolé pour ton père.','Ma petite... je suis désolé pour ton père.')],[n,"Tu veux affronter les Romlins ? Pas les mains vides. Ton père cachait un coffre dans la forêt, à l'est."]]:[[n,"Les Romlins obéissent à Torsious. Son château est au nord-est, derrière des rochers que seul un grand marteau peut briser."],[n,"Quand Torsious tourne sur lui-même, l'acier rebondit. Frappe-le au marteau !"]];
+const bavarde=n=>st.f.printemps?[[n,n=='Maïa'?"L'étang a dégelé ! Place-toi au bord, face à l'eau : ça mord bien en ce moment.":"Le printemps, enfin ! Et ton chat, il va bien ? Les chats adorent le poisson, tu sais."]]:st.f.noel?[[n,n=='Maïa'?"Joyeux Noël ! L'étang est gelé : tu peux glisser dessus !":"Joyeux Noël ! Toute cette neige... Je n'avais pas vu ça depuis mes dix ans."]]:st.f.fin?[[n,elle('Tu es rentré ! Tout le Val parle de toi. Il serait fier.','Tu es rentrée ! Tout le Val parle de toi. Il serait fier.')]]:n=='Maïa'?[[n,st.armes.length?"C'est une arme de la forge de ton père, je la reconnais. Fais attention à toi.":"Ton père réparait mes casseroles et refusait toujours que je paie. Il me manque."]]:!st.armes.length?[[n,elle('Mon petit... je suis désolé pour ton père.','Ma petite... je suis désolé pour ton père.')],[n,"Tu veux affronter les Romlins ? Pas les mains vides. Ton père cachait un coffre dans la forêt, à l'est."]]:[[n,"Les Romlins obéissent à Torsious. Son château est au nord-est, derrière des rochers que seul un grand marteau peut briser."],[n,"Quand Torsious tourne sur lui-même, l'acier rebondit. Frappe-le au marteau !"]];
 
 // Le chat : il se promène, s'assoit, et répond quand on lui parle
 const MIAOU=["Miaou !","Mrrrou... miaou ?","Prrr... prrr... prrr...","Miaou ! (Il frotte sa tête contre le foulard rouge.)"];
 const MII=["Mii !","Miii... (Il s'endort dans ta main.)","Mii mii ! (Il attaque ton lacet.)"],JEUNE=["Miaou !","Mrrrou ! (Il a grimpé jusqu'en haut du sapin.)","Prrr... prrr..."];
-function miaou(o){const n=age();if(n<3){vers(o);const f=n?1.35:1.9;note(620*f,.12,'sawtooth',.05,0,1000*f);note(1000*f,.25,'triangle',.07,.11,560*f);const l=n?JEUNE:MII;return parle([[n?'Le jeune chat':'Le chaton',l[o.n%l.length]]])}const t=MIAOU[(o.n=(o.n??-1)+1)%MIAOU.length];o.g=h.x<o.x*T+8;o.w=0;o.t=1.5;if(t[0]=='P')for(let i=0;i<9;i++)note(i%2?62:48,.09,'sawtooth',.07,i*.1);else{note(620,.16,'sawtooth',.06,0,1050);note(1050,.34,'sawtooth',.06,.15,480);note(1240,.3,'triangle',.05,.15,560)}pouf(o.x*T+8,o.y*T,'#ff9fb0',7);parle([['Le chat',t]])}
+function mii(o){vers(o);note(1300,.1,'sawtooth',.045,0,2100);note(2100,.2,'triangle',.06,.1,1200);parle([['Le petit chaton',["Mii !","Mii mii ! (Il attrape la queue du chat.)","Miii... (Il bâille. Il est minuscule.)"][o.n%3]]])}
+const ronron=()=>{for(let i=0;i<14;i++)note(i%2?58:46,.12,'sawtooth',.08,i*.12)};
+// ---------- La pêche dans l'étang, au printemps
+function lanceLigne(o){if(st.f.poisson)return parle([[monNom(),"J'ai déjà un poisson. Vite, le chat attend !"]]);h.mv=false;h.peche={e:'attend',t:rnd(3.6,1.4),x:o.x*T+8,y:o.y*T+8};SON.lame();note(300,.15,'sine',.1,.2,120);pouf(h.peche.x,h.peche.y,'#bfe4f5',6);if(!st.f.nourri)annonce('Attends que le bouchon plonge...',1800)}
+function majPeche(dt,bouge){const q=h.peche;q.t-=dt;q.n=(q.n??0)+dt;if(bouge&&q.n>.5){h.peche=null;return}
+ if(q.t<=0){if(q.e=='attend'){q.e='mord';q.t=1.2;note(180,.18,'sine',.2,0,70);note(760,.09,'square',.06,.05);pouf(q.x,q.y,'#fff',9)}else{q.e='attend';q.t=rnd(3,1.2);annonce('Raté ! Il va revenir...',1300)}}}
+function ferre(){const q=h.peche;if(q.n<.3)return;h.peche=null;if(q.e!='mord'){annonce('Trop tôt ! Attends le « ! »',1500);SON.feuille();return}
+ st.f.poisson=1;h.leve='poisson';SON.tresor();pouf(q.x,q.y,'#bfe4f5',18);sauve();hud();parle([[monNom(),"Je l'ai ! Un beau petit poisson !"],[monNom(),"Je connais quelqu'un qui va se régaler..."]],()=>{h.leve=null})}
+function regale(o){const f=st.f,n=monNom();vers(o);f.poisson=0;f.nourri=1;note(620,.16,'sawtooth',.06,0,1050);sauve();hud();parle([['Le chat',"Miaou ?! (Ses yeux brillent. Il a senti le poisson !)"],['Le chat',"Miam, miam, miam..."]],()=>{ronron();for(let i=0;i<3;i++)pouf(o.x*T+8,o.y*T,'#ff9fb0',8);parle([['Le chat',"Prrrrr... prrrrr... prrrrr... (Il se frotte contre toi et ronronne très fort.)"],...f.bebe?[]:[[n,"Il a l'air si heureux ! Bon, il se fait tard. Au lit !"]]])})}
+function miaou(o){if(st.f.poisson)return regale(o);const n=age();if(n<3){vers(o);const f=n?1.35:1.9;note(620*f,.12,'sawtooth',.05,0,1000*f);note(1000*f,.25,'triangle',.07,.11,560*f);const l=n?JEUNE:MII;return parle([[n?'Le jeune chat':'Le chaton',l[o.n%l.length]]])}const t=MIAOU[(o.n=(o.n??-1)+1)%MIAOU.length];o.g=h.x<o.x*T+8;o.w=0;o.t=1.5;if(t[0]=='P')for(let i=0;i<9;i++)note(i%2?62:48,.09,'sawtooth',.07,i*.1);else{note(620,.16,'sawtooth',.06,0,1050);note(1050,.34,'sawtooth',.06,.15,480);note(1240,.3,'triangle',.05,.15,560)}pouf(o.x*T+8,o.y*T,'#ff9fb0',7);parle([['Le chat',t]])}
 const WOUF=["Wouf !","Wouf wouf ! (Il remue la queue.)","Waf ! (Il te tend la patte.)","Wouuuf... (Il se couche sur le dos : il veut des caresses.)"],WIF=["Wif !","Wif wif ! (Il mordille ton lacet.)","Wif... (Il s'endort une seconde, puis repart.)"];
 const aboie=(f,n=2)=>{for(let i=0;i<n;i++){note(f,.13,'sawtooth',.11,i*.2,f*.42);note(f*.5,.1,'square',.06,i*.2,f*.25)}};
 const vers=o=>{o.g=h.x<o.x*T+8;o.w=0;o.t=1.5;o.n=(o.n??-1)+1;pouf(o.x*T+8,o.y*T,'#ff9fb0',7)};
@@ -575,13 +614,13 @@ function wouf(o){vers(o);aboie(330);const nom=monNom();
  if(st.f.fin&&!st.f.chiot)return parle([['Le chien',"Wouf ! Wouf wouf ! (Il se pousse et regarde derrière lui.)"],[nom,"Qu'est-ce que tu caches là ?"]],()=>{st.f.chiot=1;const c=o.g?1:-1,[px,py]=[[c,.2],[0,.8],[0,-.8],[-c,.2],[0,0]].map(([i,j])=>[o.x+i,o.y+j]).find(([x,y])=>y<9&&libre({hw:6,hh:3},x*T+8,y*T+11));objs.push({k:'chiot',x:px,y:py,la:true,g:!o.g,n:-1});SON.tresor();aboie(820,2);pouf(px*T+8,py*T+8,'#ffe27a',18);sauve();hud();parle([['Le chiot',"Wif !"],[nom,"Oh ! Un petit chiot ! Bienvenue dans la famille, toi."]])});
  parle([['Le chien',WOUF[o.n%WOUF.length]]])}
 function wif(o){vers(o);aboie(820);parle([['Le chiot',WIF[o.n%WIF.length]]])}
-const BETES={chat:1,chien:1,chiot:1,hamster:1};
+const BETES={chat:1,chien:1,chiot:1,hamster:1,chaton:1};
 // avance une bête dans la direction a ; rend false si un meuble la bloque
 function trotte(o,a,v,dt){const e={x:o.x*T+8,y:o.y*T+11,hw:6,hh:3},vx=Math.cos(a),vy=Math.sin(a),bas=e.y+vy>9.4*T;const ok=bouge(e,vx*v*dt,bas?0:vy*v*dt);if(Math.abs(vx)>.2)o.g=vx<0;o.x=(e.x-8)/T;o.y=(e.y-11)/T;o.w=1;return ok&&!bas}
 function flane(o,dt){o.t=(o.t??1)-dt;if(o.t<=0){o.w=o.w?0:1;o.t=rnd(2.2,.8);o.a=rnd(6.28)}if(o.w&&!trotte(o,o.a??0,24,dt))o.a+=2}
 let jeuB={t:5,on:false};
 function suitB(o,x,y,v,dt,pres){const dx=x-o.x*T-8,dy=y-o.y*T-11;if(Math.hypot(dx,dy)<pres){o.w=0;return true}if(o.det>0){o.det-=dt;trotte(o,o.da,v,dt)}else if(!trotte(o,Math.atan2(dy,dx),v,dt)){const e=o.x+o.y;if(Math.abs(e-(o.av??9))<.02){o.det=.45;o.da=Math.atan2(dy,dx)+(Math.random()<.5?1.5:-1.5)}o.av=e}return false}
-function majBetes(dt){const c=objs.find(o=>o.k=='chat'),d=objs.find(o=>o.k=='chien'),p=objs.find(o=>o.k=='chiot'),q=objs.find(o=>o.k=='hamster');if(q)flane(q,dt*1.7);if(!d)return;
+function majBetes(dt){const c=objs.find(o=>o.k=='chat'),d=objs.find(o=>o.k=='chien'),p=objs.find(o=>o.k=='chiot'),q=objs.find(o=>o.k=='hamster');if(q)flane(q,dt*1.7);const z=objs.find(o=>o.k=='chaton');if(z&&c)suitB(z,c.x*T+8+(c.g?13:-13),c.y*T+12,jeuB.on?48:36,dt,9);if(!d)return;
  if(!c)jeuB.on=false;else if((jeuB.t-=dt)<=0){jeuB.on=!jeuB.on;jeuB.t=jeuB.on?rnd(7,5):rnd(12,6);c.w=d.w=0;c.t=d.t=.8;if(jeuB.on){jeuB.chat=Math.random()<.35;c.a=Math.atan2(c.y-d.y,c.x-d.x)}}
  if(jeuB.on){ // le chien poursuit le chat, ou l'inverse
   const[fuit,suit]=jeuB.chat?[d,c]:[c,d];jeuB.c=(jeuB.c??0)-dt;if(jeuB.c<=0){jeuB.c=rnd(1.3,.5);fuit.a=rnd(6.28)}
@@ -591,7 +630,7 @@ function majBetes(dt){const c=objs.find(o=>o.k=='chat'),d=objs.find(o=>o.k=='chi
 
 /* ---------- Mise à jour ---------- */
 function majHeros(dt){h.inv-=dt;h.cd-=dt;if(h.terre){h.mv=false;return}const K_=cur?J[cur].K:K,tac_=cur?J[cur].tac:tac;let x=0,y=0;if(K_.has('g'))x--;if(K_.has('d'))x++;if(K_.has('h'))y--;if(K_.has('b'))y++;if(tac_){x=tac_[0];y=tac_[1]}
- const n=Math.hypot(x,y);if(n){x/=n;y/=n}h.mv=n>0;
+ const n=Math.hypot(x,y);if(h.peche){h.mv=false;return majPeche(dt,n>0)}if(n){x/=n;y/=n}h.mv=n>0;
  if(n&&!h.atk){if(!(Math.abs(Math.abs(x)-Math.abs(y))<.25&&((D[h.dir][0]&&Math.sign(x)==D[h.dir][0])||(D[h.dir][1]&&Math.sign(y)==D[h.dir][1]))))h.dir=Math.abs(x)>Math.abs(y)?(x<0?2:3):(y<0?1:0)}
  let v=82;if(h.atk)v*=h.atk.w=='marteau'?.12:.45;if(tu(h.x,h.y)=='m')v*=.55;const glisse=tu(h.x,h.y)=='g';if(glisse){h.gx+=(x*v*1.15-h.gx)*2.4*dt;h.gy+=(y*v*1.15-h.gy)*2.4*dt}else{h.gx=x*v;h.gy=y*v}const dx=h.gx*dt,dy=h.gy*dt;
  if(n)h.an+=dt*8;else if(glisse&&!bouge(h,dx,dy)){h.gx*=.5;h.gy*=.5}
@@ -656,16 +695,19 @@ function torsious(e,dt,d,a,vers){const r=e.pv/e.max,p2=r<.6;e.y+=Math.sin(tic/15
  else if(e.e=='spirale'){e.u-=dt;if(e.u<=0){e.u=.13;e.q+=.42;orbe(e,e.q,72);orbe(e,e.q+Math.PI,72)}if(e.t<=0){e.e='sonne';e.t=1.3}}
  else if(e.e=='clin'){if(e.t<=0){pouf(e.x,e.y-10,'#55387c',20);let x,y,i=0;do{x=rnd(280,40);y=rnd(150,60)}while((Math.hypot(x-h.x,y-h.y)<70||!libre(e,x,y))&&++i<40);e.x=x;e.y=y;pouf(x,y-10,'#b32647',20);e.e='eventail';e.t=.55}}
  else if(e.e=='sonne'&&e.t<=0){e.e='marche';e.t=.7}}
+const toucheCible=o=>{o.fait=true;st.f[PONT(st.lieu)]=1;SON.tresor();tremble(3);map.forEach((r,y)=>r.forEach((c,x)=>{if(c=='X'){r[x]='=';pouf(x*T+8,y*T+8,'#d29457')}}));hud();sauve()};
 function majTirs(dt){for(let i=tirs.length;i--;){const t=tirs[i];t.x+=t.vx*dt;t.y+=t.vy*dt;let mort=t.x<-6||t.y<-6||t.x>W+6||t.y>H+6;const c=tu(t.x,t.y);
- if(!mort&&t.ami&&t.k=='fleche'){const o=objs.find(o=>o.k=='cible'&&!o.fait&&Math.abs(o.x*T+8-t.x)<9&&Math.abs(o.y*T+8-t.y)<9);if(o){o.fait=true;st.f[PONT(st.lieu)]=1;mort=true;SON.tresor();tremble(3);map.forEach((r,y)=>r.forEach((c,x)=>{if(c=='X'){r[x]='=';pouf(x*T+8,y*T+8,'#d29457')}}));hud();sauve()}}
+ if(!mort&&t.ami&&t.k=='fleche'){const o=objs.find(o=>o.k=='cible'&&!o.fait&&Math.abs(o.x*T+8-t.x)<9&&Math.abs(o.y*T+8-t.y)<9);if(o){mort=true;toucheCible(o)}}
  if(!mort&&((SOLIDE.has(c)&&!VOLE.has(c))||obA(t.x,t.y))){mort=true;pouf(t.x,t.y,t.k=='orbe'?'#ff5aa0':'#d8ba84',4)}
- if(!mort&&t.ami){const e=ens.find(e=>e.pv>0&&Math.abs(e.x-t.x)<e.hw+4&&Math.abs(e.y-(e.k=='torsious'?12:4)-t.y)<(e.k=='torsious'?17:e.gros?13:9));if(e&&(e.fl<=0)){blesse(e,t.d,t.x-t.vx*.05,t.y-t.vy*.05,t.k=='orbe'?'orbe':'arc');mort=true}}
+ if(!mort&&t.ami){const e=ens.find(e=>e.pv>0&&Math.abs(e.x-t.x)<e.hw+4&&Math.abs(e.y-(e.k=='torsious'?12:4)-t.y)<(e.k=='torsious'?17:e.gros?13:9));if(e&&(e.fl<=0)){blesse(e,t.d,t.x-t.vx*.05,t.y-t.vy*.05,t.k=='orbe'?'orbe':'arc');mort=true;
+  // un garde collé à la cible ne peut pas la cacher : la flèche ricoche dessus
+  if(e.k=='garde'&&t.k=='fleche'){const l=Math.hypot(t.vx,t.vy),o=objs.find(o=>{if(o.k!='cible'||o.fait)return false;const x=o.x*T+8-t.x,y=o.y*T+8-t.y,av=(x*t.vx+y*t.vy)/l;return av>-9&&av<46&&Math.abs(x*t.vy-y*t.vx)/l<9});if(o)toucheCible(o)}}}
  if(!mort&&!t.ami)tous(()=>{if(!mort&&!h.terre&&Math.abs(t.x-h.x)<7&&Math.abs(t.y-h.y+4)<8){frappeHeros(t.d,t.x-t.vx,t.y-t.vy);mort=true}})
  if(mort)tirs.splice(i,1)}}
 function maj(dt){tic++;if(mode=='jeu'&&!trans&&st.f.fin&&!st.f.carte){st.f.carte=1;SON.tresor();sauve();hud();parle([['La carte du Val',"Tu reçois une carte magique ! Elle montre tous les lieux que tu as explorés."],['La carte du Val',"Appuie sur C ou sur le bouton Carte pour la regarder quand tu veux."]]);return}J.forEach(p=>{if(p.bulle&&(p.bulle[1]-=dt)<=0)p.bulle=null});if(mode=='dit'&&lettres<texte.length){lettres=Math.min(texte.length,lettres+1);if(tic%4==0)SON.mot();$('dit').querySelector('span').textContent=texte.slice(0,lettres)}
  for(let i=eff.length;i--;){const p=eff[i];p.t-=dt;if(!p.onde){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.93;p.vy*=.93}if(p.t<=0)eff.splice(i,1)}
  secousse*=.86;rouge-=dt;if(trans){trans.t+=dt/.38;if(trans.t>=1)trans=null;return}
- if(mode=='dodo')return nuitDeNoel(dt);if(mode!='jeu')return;st.temps+=dt;
+ if(mode=='dodo')return nuitDeNoel(dt);if(mode=='nuit')return bonneNuit(dt);if(mode!='jeu')return;st.temps+=dt;
  if(fini>0){fini-=dt;ens=ens.filter(e=>e.pv>0);if(fini<=0)gagne();return}
  if(gel>0){gel-=dt;return}
  if(st.lieu=='village')rentreChat(dt);
@@ -700,9 +742,11 @@ function objet(o){const X=o.x*T,Y=o.y*T;
  if(o.k=='journal'){R('#0003',X+1,Y+12,15,2);R('#eee6d3',X+1,Y+3,14,10);R('#1d1915',X+3,Y+4,10,2);R('#8a8378',X+3,Y+8,4,3);R('#8a8378',X+8,Y+8,5,1);R('#8a8378',X+8,Y+10,5,1)}
  if(o.k=='chien'||o.k=='chiot'){const c=o.k=='chiot',s=o.w?(c?CHIOT:CHIEN):c?CHIOT:QUEUE,saut=jeuB.on&&(tic>>3)%2;R('#0003',X+(c?3:1),Y+13,c?9:14,2);g.drawImage(s[o.g?'g':'d'][o.w?(tic>>(c?2:3))%2:c?0:(tic>>3)%2],(X|0)+(c?3:-1),(Y|0)+(c?6:2)-saut)}
  if(o.k=='hamster'){R('#0003',X+4,Y+14,9,2);g.drawImage(HAMSTER[o.g?'g':'d'][o.w?(tic>>2)%2:0],(X|0)+3,(Y|0)+8)}
+ if(o.k=='commode'){R('#0003',X-1,Y+14,18,3);R('#2c170c',X-1,Y-2,18,18);R('#d8a263',X,Y-1,16,3);R('#a8682e',X,Y+2,16,13);R('#2c170c',X+1,Y+3,14,5);R('#c98a4e',X+2,Y+4,12,3);R('#2c170c',X+1,Y+9,14,5);R('#c98a4e',X+2,Y+10,12,3);R('#f0c04a',X+7,Y+5,2,1);R('#f0c04a',X+7,Y+11,2,1)}
  if(o.k=='sapin'){R('#0003',X-6,Y+12,28,4);R('#7a4a2a',X+5,Y+8,6,7);R('#c8252b',X+2,Y+11,12,4);for(const[y,l]of[[-4,30],[-14,24],[-23,16]]){for(let i=0;i<5;i++){const w=l-(4-i)*4;R('#1c4a34',X+8-w/2,Y+y+i*3-2,w,4);R('#2f7a46',X+9-w/2,Y+y+i*3-2,w-2,2)}}
   [[-3,-1],[6,2],[14,-2],[1,-9],[10,-11],[4,-18],[9,2]].forEach(([a,b],i)=>R((tic>>4)%3==i%3?'#fff6c0':['#ffcf4a','#e24a4a','#6fd0ff'][i%3],X+a+1,Y+b+3,3,3));R('#ffe27a',X+7,Y-30,2,8);R('#ffe27a',X+4,Y-27,8,2);R('#fff',X+7,Y-27,2,2)}
  if(o.k=='cadeau'){const[a,b]=[['#c8252b','#ffe27a'],['#2c7fc9','#fff'],['#3f9a4c','#ff9fb0']][o.cad],v=st.f['cad_'+o.cad],m=!v&&[0,1,2].filter(i=>st.f['cad_'+i]).length==2&&(tic>>3)%6==0;R('#0003',X+1,Y+13,14,3);R('#1c1826',X+2-m,Y+5,12,10);R(a,X+3-m,Y+6,10,8);R(b,X+7-m,Y+6,2,8);if(v)R('#1a0f14',X+3,Y+5,10,3);else{R('#1c1826',X+1-m,Y+3,14,4);R(a,X+2-m,Y+4,12,2);R(b,X+7-m,Y+3,2,3);R(b,X+4-m,Y+1,3,2);R(b,X+9-m,Y+1,3,2)}}
+ if(o.k=='chaton'){R('#0003',X+4,Y+13,8,2);g.drawImage(BEBE[o.g?'g':'d'][o.w?(tic>>2)%2:0],(X|0)+3,(Y|0)+6)}
  if(o.k=='chat'){const c=CHATS[age()][o.g?'g':'d'][o.w?(tic>>3)%2:0];R('#0003',X+9-c.width/2,Y+13,c.width-3,2);g.drawImage(c,(X|0)+(16-c.width>>1),(Y|0)+15-c.height)}
  if(o.k=='vie')grosCoeur(X+8,Y+8)}
 const grosCoeur=(x,y)=>{const b=(tic>>4)%2;g.save();g.translate(x-8,y-7-b);g.scale(2,2);coeur(0,0,2);g.restore()};
@@ -711,7 +755,10 @@ const coffreVide=o=>vus().every(i=>J[i]?.armes.includes(o.item));
 function dessineH(){const S_=sprites(),f=S_[h.dir][h.mv&&!h.leve?(h.an|0)%4:0],X=Math.round(h.x)-8,Y=Math.round(h.y)-12;R('#0004',X+3,Y+14,10,3);
  if(mode=='mort'||h.terre){g.save();g.translate(X+8,Y+12);g.rotate(Math.PI/2);g.drawImage(S_[0][0],-8,-8);g.restore();if(h.terre&&(tic>>4)%2)coeur(X+4,Y-6,1);return}
  if(h.leve){g.drawImage(S_[0][0],X,Y);const s=ARME[h.leve];g.drawImage(s,X+8-(s.width>>1),Y-s.height-2);return}
- const dos=h.dir==1;if(h.atk&&dos)arme();if(!(h.inv>0&&(tic>>2)%2)){g.globalAlpha=st.f.invisible?.45:1;g.drawImage(f,X,Y);g.globalAlpha=1}if(h.atk&&!dos)arme()}
+ const dos=h.dir==1;if(h.atk&&dos)arme();if(!(h.inv>0&&(tic>>2)%2)){g.globalAlpha=st.f.invisible?.45:1;g.drawImage(f,X,Y);g.globalAlpha=1}if(h.atk&&!dos)arme();if(h.peche)canne()}
+function canne(){const q=h.peche,[vx,vy]=D[h.dir],a=h.x+(vx||.6)*5,b=h.y-6,u=h.x+(vx?vx*13:8),v=h.y-19+(vy>0?6:0),m=q.e=='mord',y=q.y+(m?3+(tic>>2)%2:Math.round(Math.sin(tic/14)));g.lineWidth=2;g.strokeStyle='#7a4a2a';g.beginPath();g.moveTo(a,b);g.lineTo(u,v);g.stroke();g.lineWidth=1;g.strokeStyle='#fffc';g.beginPath();g.moveTo(u,v);g.quadraticCurveTo((u+q.x)/2,(v+y)/2+(m?0:6),q.x,y-2);g.stroke();
+ g.strokeStyle='#dff3fb';g.beginPath();g.ellipse(q.x,q.y+2,m?7:3+(tic>>3)%4,m?3.5:1.5+((tic>>3)%4)/2,0,0,7);g.stroke();if(!m)R('#fff',q.x-2,y-1,4,3);R('#d8262d',q.x-2,y-3,4,m?2:3);
+ if(m){const X=Math.round(h.x)-5,Y=Math.round(h.y)-32-(tic>>2)%2;R('#2c170c',X,Y,10,13);R('#ffe27a',X+1,Y+1,8,11);R('#c8252b',X+4,Y+3,2,5);R('#c8252b',X+4,Y+9,2,2)}}
 function arme(){const a=h.atk,p=a.t/DUREE[a.w],[vx,vy]=D[h.dir],s=ARME[a.w];if(a.w=='bombe')return;g.save();g.translate(Math.round(h.x+vx*4),Math.round(h.y-3+vy*3));let r=ANG[h.dir],o=4;
  if(a.w=='epee'){const q=Math.min(1,p*1.25);r+=(q-.5)*2.5;g.save();g.rotate(ANG[h.dir]);g.strokeStyle='#ffffffb0';g.lineWidth=3;g.beginPath();g.arc(0,0,21,-Math.PI/2-1.25,-Math.PI/2-1.25+q*2.5);if(p<.85)g.stroke();g.restore()}
  if(a.w=='lance')o=-10+Math.sin(Math.min(1,p*1.1)*Math.PI)*17;
@@ -732,13 +779,13 @@ function dessineE(e){const dos=e.dir==1&&SP[e.k].u;let f=(dos?SP[e.k].u:SP[e.k].
 function scene(){const f=(tic>>4)%3;map.forEach((r,y)=>r.forEach((c,x)=>c!='T'&&c!='P'&&c!='H'&&c!='q'?tuile(c,x,y,f,salle.base):sol(salle.base,x,y)));
  if(st.lieu=='maison')meubles();
  const L=[];map.forEach((r,y)=>r.forEach((c,x)=>{if(c=='T')L.push([y*T+13,()=>arbre(x,y)]);if(c=='P')L.push([y*T+13,()=>pilier(x,y)])}));
- if(st.lieu=='village'){L.push([5*T-6,()=>chaume(48,16,st.f.noel?['#f4f8fb','#d9e5ee','#fff']:['#b0443a','#9a352f','#d2685a'])],[5*T-6,()=>chaume(208,16,st.f.noel?['#f4f8fb','#d9e5ee','#fff']:['#c98f3c','#b27a2c','#e8b766'])])}
+ if(st.lieu=='village'){L.push([5*T-6,()=>chaume(48,16,hiver()?['#f4f8fb','#d9e5ee','#fff']:['#b0443a','#9a352f','#d2685a'])],[5*T-6,()=>chaume(208,16,hiver()?['#f4f8fb','#d9e5ee','#fff']:['#c98f3c','#b27a2c','#e8b766'])])}
  if(st.lieu=='mine')map.forEach((r,y)=>r.forEach((c,x)=>{if(c=='#'&&hash(x*3,y*7)>.72){const X=x*T+4,Y=y*T+2,q=['#6fd0ff','#c79be0','#7be0c0'][x%3];R('#1b2740',X,Y+2,9,11);R(q,X+1,Y+4,3,8);R(q,X+4,Y+1,2,11);R(q,X+6,Y+6,2,6);R('#fff',X+4,Y+2,1,4);if((tic>>4)%9==(x+y)%9)R('#fff',X+6,Y+3,2,2)}}));
  if(st.lieu=='trone')L.push([44,()=>{R('#160a1c',146,24,28,30);R('#c9a24a',148,20,24,30);R('#7c1230',151,24,18,22);R('#c9a24a',146,16,5,8);R('#c9a24a',169,16,5,8)}]);
- objs.forEach(o=>o.la&&L.push([o.k=='journal'?0:o.y*T+12,()=>objet(o)]));
+ const dort=mode=='nuit'&&dodo>=1;objs.forEach(o=>o.la&&!(dort&&BETES[o.k])&&L.push([o.k=='journal'?0:o.y*T+12,()=>objet(o)]));
  drops.forEach(d=>L.push([d.y,()=>d.k=='vie'?grosCoeur(d.x,d.y):(d.t<9||(tic>>3)%2)&&coeur(Math.round(d.x)-4,Math.round(d.y)-4-(tic>>4)%2,2)]));
  bombes.forEach(b=>L.push([b.y,()=>{const s=ARME.bombe;g.drawImage(b.t<.5&&(tic>>2)%2?enBlanc(s):s,b.x-6|0,b.y-10|0)}]));
- ens.forEach(e=>L.push([e.y,()=>dessineE(e)]));J.forEach((p,i)=>L.push([p.h.y+.1,()=>pour(i,dessineH)]));L.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());
+ ens.forEach(e=>L.push([e.y,()=>dessineE(e)]));if(!dort)J.forEach((p,i)=>L.push([p.h.y+.1,()=>pour(i,dessineH)]));L.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());
  tirs.forEach(t=>{if(t.k=='fleche'){g.save();g.translate(Math.round(t.x),Math.round(t.y));g.rotate(ANG[t.dir]);g.drawImage(ARME.fleche,-2,-6);g.restore()}else{const x=t.x|0,y=t.y|0,c=t.ami||t.glace?['#1f5a8a','#6fd0ff']:['#8e1a5c','#ff5aa0'];R(c[0],x-3,y-4,6,8);R(c[0],x-4,y-3,8,6);R(c[1],x-3,y-3,6,6);R('#fff',x-1,y-2,2,2)}});
  eff.forEach(p=>{if(p.onde){g.strokeStyle='#fff3cf';g.lineWidth=2;g.beginPath();g.ellipse(p.x,p.y,p.r*(1-p.t*2.6),p.r*(1-p.t*2.6)*.75,0,0,7);g.stroke()}else R(p.c,p.x,p.y,p.s,p.s)});
  if(salle.sombre){into(nuit,()=>{g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle=`rgba(12,8,34,${salle.sombre})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';const lum=(x,y,r)=>{const q=g.createRadialGradient(x,y,4,x,y,r);q.addColorStop(0,'#000');q.addColorStop(.55,'#000a');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};J.forEach(({h})=>lum(h.x,h.y-4,70+Math.sin(tic/9)*2));map.forEach((r,y)=>r.forEach((c,x)=>c=='t'&&lum(x*T+8,y*T+12,54+Math.sin(tic/6+x)*3)));ens.forEach(e=>e.k=='feu'&&lum(e.x,e.y-6,38));if(st.lieu=='mine')map.forEach((r,y)=>r.forEach((c,x)=>c=='#'&&hash(x*3,y*7)>.72&&lum(x*T+8,y*T+8,24)));if(st.lieu=='forges')for(let x=24;x<W;x+=40)lum(x,80,46);tirs.forEach(t=>t.k=='orbe'&&lum(t.x,t.y,20));objs.forEach(o=>o.la&&o.k=='coffre'&&!coffreVide(o)&&lum(o.x*T+8,o.y*T+8,26))});g.drawImage(nuit,0,0)}
@@ -748,7 +795,7 @@ function scene(){const f=(tic>>4)%3;map.forEach((r,y)=>r.forEach((c,x)=>c!='T'&&
  if(rouge>0){g.fillStyle=`rgba(216,38,45,${rouge*1.4})`;g.fillRect(0,0,W,H)}}
 function dessine(){if(mode=='titre')return;g=main;g.save();
  if(trans){const t=trans.t,k=t*t*(3-2*t);if(trans.dx||trans.dy){g.save();g.translate(Math.round(trans.dx*W*(1-k)),Math.round(trans.dy*H*(1-k)));scene();g.restore();g.drawImage(trans.a,Math.round(-trans.dx*W*k),Math.round(-trans.dy*H*k))}else{if(t<.5)g.drawImage(trans.a,0,0);else scene();g.globalAlpha=1-Math.abs(t-.5)*2;R('#0d0a12',0,0,W,H)}}
- else{if(secousse>.4)g.translate(Math.round(rnd(secousse,-secousse)),Math.round(rnd(secousse,-secousse)));scene()}if(mode=='dodo')dessineNuit();g.restore();
+ else{if(secousse>.4)g.translate(Math.round(rnd(secousse,-secousse)),Math.round(rnd(secousse,-secousse)));scene()}if(mode=='dodo')dessineNuit();if(mode=='nuit'){if(dodo>=1)dessineDormeurs();else{g.fillStyle=`rgba(5,5,16,${.62*dodo})`;g.fillRect(0,0,W,H)}}g.restore();
  const b=boss(),B=$('boss');B.hidden=!b||b.e=='attend';if(b){B.firstElementChild.textContent=b.k=='golem'?'Golem de glace':b.k=='grandloup'?'Le Grand Loup blanc':b.k=='brute'?'Gros Romlin':'Torsious';B.querySelector('i').style.width=Math.max(0,b.pv/b.max*100)+'%'}
  const C=$('bulles');while(C.children.length<2){const e=document.createElement('div');e.className='bulle';C.append(e)}[...C.children].forEach((e,i)=>{const p=J[i],o=p?.bulle;e.hidden=!o;if(o){e.textContent=PHRASES[o[0]];const m=e.offsetWidth/2/Math.max(1,cv.offsetWidth);e.style.left=Math.max(m,Math.min(1-m,p.h.x/W))*100+'%';const q=J[0].h,haut=i&&J[0].bulle&&Math.abs(q.x-p.h.x)<110&&Math.abs(q.y-p.h.y)<18?9:0;e.style.top=Math.max(8+(i?0:9),(Math.min(p.h.y,haut?q.y:p.h.y)-16)/H*100-haut)+'%'}})}
 
@@ -832,7 +879,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);acc-=1/60}if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-29-12';
+const VERSION='2026-12-29-14';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
@@ -887,7 +934,7 @@ $('doui').onclick=()=>{const a=attend;attend=null;if(!a||!a.c.open){reprendJeu()
 // ce que l'invité a le droit de demander
 function commande(m){vuA=Date.now();const p=J[1];if(!p)return;switch(m?.t){
  case'k':p.K=new Set(String(m.k).slice(0,4).split('').filter(c=>'gdhb'.includes(c)));p.tac=null;if(Array.isArray(m.a)&&m.a.every(Number.isFinite)){const n=Math.hypot(m.a[0],m.a[1]);if(n>.1)p.tac=[m.a[0]/n,m.a[1]/n]}break;
- case'act':if(mode=='jeu')pour(1,agit);break;case'suite':if(mode=='dit'&&m.id==ditId)suite();break;
+ case'act':if(mode=='jeu'||mode=='nuit')pour(1,agit);break;case'suite':if(mode=='dit'&&m.id==ditId)suite();break;
  case'arme':if(ORDRE.includes(m.a))pour(1,()=>prend(m.a));break;case'inv':pour(1,invisible);break;case'ph':dis(1,m.n|0);break;
  case'retry':if(mode=='mort')relance();break;case'lu':if(mode=='journal')fermeJournal();break;case'fin':{const c=conn;conn=null;c?.close();retire()}}}
 const ar=n=>Math.round(n*10)/10,pris=(o,l)=>{const q={};for(const k of l)if(o[k]!==undefined&&o[k]!==null)q[k]=typeof o[k]=='number'?Math.round(o[k]*100)/100:o[k];return q};
@@ -895,7 +942,7 @@ const CE=['id','k','x','y','vx','dir','e','t','u','fl','an','stun','pv','max','n
 function diffuse(){if(role!='hote'||!conn?.open||!st||J.length<2||mode=='titre'||conn.dataChannel?.bufferedAmount>60000)return;
  const o=objs.map(o=>({...pris(o,['k','x','y','la','g','w','item','fait']),s:(salle.obj||[]).findIndex(q=>q.k==o.k&&(BETES[o.k]||q.x==o.x&&q.y==o.y))})),M=map.map(r=>r.join('')).join(''),O=JSON.stringify(o);
  const m={t:'etat',mode,lieu:st.lieu,mus,dirT,f:pour(0,()=>({...st.f})),temps:Math.round(st.temps),tues:st.tues,cs:Object.keys(st.casse),jf:jFin,dodo:ar(dodo),sec:ar(secousse),
-  J:J.map(p=>({...sac(p),bulle:p.bulle&&[p.bulle[0],ar(p.bulle[1])],h:{...pris(p.h,['x','y','dir','an','mv','inv','leve']),terre:!!p.h.terre,atk:p.h.atk&&pris(p.h.atk,['w','t','fait'])}})),
+  J:J.map(p=>({...sac(p),bulle:p.bulle&&[p.bulle[0],ar(p.bulle[1])],h:{...pris(p.h,['x','y','dir','an','mv','inv','leve','peche']),terre:!!p.h.terre,atk:p.h.atk&&pris(p.h.atk,['w','t','fait'])}})),
   ens:ens.map(e=>pris(e,CE)),tirs:tirs.map(t=>pris(t,['id','k','x','y','vx','vy','dir','ami','glace'])),drops:drops.map(d=>pris(d,['x','y','k','t'])),bombes:bombes.map(b=>pris(b,['x','y','t'])),dit:mode=='dit'?[ditId,ditQ,texte]:0,ev};
  if(M!=envMap)m.map=envMap=M;if(O!=envObj){envObj=O;m.objs=o}ev=[];envoie(m)}
 // invité
@@ -915,14 +962,14 @@ function recois(m){if(!S[m.lieu]||!Array.isArray(m.J)||m.J.length!=2)return;cons
  if(ch&&!prem){const a=mk(W,H);a.getContext('2d').drawImage(cv,0,0);trans={a,dx:Math.sign(m.dirT[0]),dy:Math.sign(m.dirT[1]),t:0}}
  const vieAv=J[1]?.vie;
  J=m.J.map((q,i)=>{const p=J[i]||{K:new Set(),h:corps()},b=p.h,x=b.x,y=b.y;Object.assign(p,{qui:q.qui=='fille'?'fille':'garcon',nom:propre(q.nom),vie:+q.vie||0,max:Math.min(16,+q.max||6),armes:(q.armes||[]).filter(a=>ORDRE.includes(a)),arme:ORDRE.includes(q.arme)?q.arme:null,secret:q.secret,invisible:q.invisible,bulle:Array.isArray(q.bulle)&&PHRASES[q.bulle[0]]?q.bulle:null});
-  Object.assign(b,{leve:null},q.h,{tx:q.h.x,ty:q.h.y,dir:(q.h.dir|0)&3,atk:q.h.atk&&DUREE[q.h.atk.w]?q.h.atk:null});if(!ch&&Math.hypot(q.h.x-x,q.h.y-y)<40){b.x=x;b.y=y}return p});cur=1;h=J[1].h;
+  Object.assign(b,{leve:null,peche:null},q.h,{tx:q.h.x,ty:q.h.y,dir:(q.h.dir|0)&3,atk:q.h.atk&&DUREE[q.h.atk.w]?q.h.atk:null});if(!ch&&Math.hypot(q.h.x-x,q.h.y-y)<40){b.x=x;b.y=y}return p});cur=1;h=J[1].h;
  if(prem)st=lie({casse:{}},PERSO);const lu=st.f?.lu;st.lieu=m.lieu;st.temps=m.temps;dodo=+m.dodo||0;st.tues=m.tues;st.casse=Object.fromEntries((Array.isArray(m.cs)?m.cs:[]).map(k=>[k,1]));st.f=lie({...m.f},POUV);salle=decor(m.lieu);
  if(typeof m.map=='string'&&m.map.length==LW*LH)map=Array.from({length:LH},(_,y)=>[...m.map.slice(y*LW,y*LW+LW)]);
  if(m.objs)objs=m.objs.map(o=>({...(salle.obj?.[o.s]||{}),...o})).filter(o=>o.k!='pnj'||o.spr);
  if(ch){ens=[];tirs=[];eff=[];annonce(salle.nom)}
  ens=suit(ens,m.ens.filter(e=>PV[e.k]),q=>cree(q.k,q.x,q.y));tirs=suit(tirs,m.tirs,q=>({...q}));drops=m.drops;bombes=m.bombes;
  secousse=calme?0:Math.max(secousse,Math.min(10,+m.sec||0));if(MUS[m.mus]||!m.mus)joue(m.mus||null);if(vieAv>J[1].vie)rouge=.25;
- for(const[k,...a]of(m.ev||[]).slice(0,60)){if(k=='p')pouf(+a[0],+a[1],String(a[2]),Math.min(50,a[3]|0));else if(k=='o')eff.push({onde:1,x:+a[0],y:+a[1],t:+a[2],r:+a[3]});else if(k=='n'){const[f,d,ty,v,t,fin]=a;if(f>0&&d>0&&d<2)note0(f,d,['square','sine','triangle','sawtooth'].includes(ty)?ty:'square',Math.min(.4,v??.08),Math.min(3,t||0),fin>0?fin:undefined)}else if(k=='b'&&a[0]>0&&a[0]<2)bruit0(a[0],Math.min(.5,a[1]??.15),a[2]||1200)}
+ for(const[k,...a]of(m.ev||[]).slice(0,60)){if(k=='p')pouf(+a[0],+a[1],String(a[2]),Math.min(50,a[3]|0));else if(k=='a')annonce(String(a[0]).slice(0,60),Math.min(5000,+a[1]||1500));else if(k=='o')eff.push({onde:1,x:+a[0],y:+a[1],t:+a[2],r:+a[3]});else if(k=='n'){const[f,d,ty,v,t,fin]=a;if(f>0&&d>0&&d<2)note0(f,d,['square','sine','triangle','sawtooth'].includes(ty)?ty:'square',Math.min(.4,v??.08),Math.min(3,t||0),fin>0?fin:undefined)}else if(k=='b'&&a[0]>0&&a[0]<2)bruit0(a[0],Math.min(.5,a[1]??.15),a[2]||1200)}
  if(m.mode!=mode){const o=mode;mode=m.mode;if(o=='journal')$('journal').hidden=true;if(o=='mort')$('mort').hidden=true;if(mode=='journal'&&map)journal(m.jf);if(mode=='mort')ecranMort();$('attente').hidden=mode!='pause';$('attente').textContent=nomDe(0)+' a mis le jeu en pause'}
  if(m.dit){if(m.dit[0]!=ditId){ditId=m.dit[0];texte=String(m.dit[2]).slice(0,400);lettres=0;$('dit').hidden=false;$('dit').querySelector('strong').textContent=String(m.dit[1]).slice(0,40);$('dit').querySelector('span').textContent=''}}else $('dit').hidden=true;
  const H_=JSON.stringify([J.map(sac),J.map(p=>p.h.terre),Object.keys(m.f).length]);if(H_!=recois.h||prem){recois.h=H_;hud()}}
