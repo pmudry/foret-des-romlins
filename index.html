@@ -240,23 +240,23 @@ const coeur=(x,y,v)=>COEUR.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='1')R(v>=
 
 /* ---------- Le monde : 20 x 12 cases par écran ---------- */
 const S={
-maison:{nom:'La maison',base:'i',mus:'calme',porte:['village',88,90],marches:['etage',90,106],m:[
-"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiiiiqqqiqqIVVV","VVVIqqiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIeiiqqqiiiiiiIVVV","VVVIeiqqqqiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIqiiiiiiiiiiiIVVV","VVVIIIIIIddIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
- obj:[{k:'journal',x:10,y:8},{k:'chat',x:12,y:6},{k:'chien',x:13,y:7},{k:'chiot',x:13,y:7},{k:'hamster',x:10,y:5},{k:'chaton',x:11,y:7},
- {k:'lit',x:4,y:3},{k:'lit',x:5,y:3},{k:'lit',x:4,y:4},{k:'lit',x:5,y:4},{k:'commode',x:6,y:3},{k:'sapin',x:14,y:6},{k:'cadeau',x:13,y:5,cad:0},{k:'cadeau',x:15,y:5,cad:1},{k:'cadeau',x:15,y:7,cad:2},
+maison:{nom:'La maison',base:'i',mus:'calme',porte:['village',88,90],marches:['etage',228,138],m:[
+"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiiiiqqqiqqIVVV","VVVIqqiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIiiiqqqiiiiiiIVVV","VVVIiiqqqqiiiiiiIVVV","VVVIiiiiiiiiiiieIVVV","VVVIqiiiiiiiiiieIVVV","VVVIIIIIddddIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
+ obj:[{k:'journal',x:10,y:8},{k:'chat',x:12,y:6},{k:'chien',x:12,y:8},{k:'chiot',x:12,y:8},{k:'hamster',x:10,y:5},{k:'chaton',x:11,y:7},
+ {k:'lit',x:4,y:3},{k:'lit',x:5,y:3},{k:'lit',x:4,y:4},{k:'lit',x:5,y:4},{k:'commode',x:6,y:3},{k:'sapin',x:14,y:6},{k:'cadeau',x:13,y:5,cad:0},{k:'cadeau',x:15,y:5,cad:1},{k:'cadeau',x:13,y:7,cad:2},
  {k:'detail',x:7,y:2,t:"Le portrait de papa. Il porte son foulard rouge, celui que tu as autour du cou."},{k:'detail',x:8,y:2,t:"Le portrait de papa. Il porte son foulard rouge, celui que tu as autour du cou."},
  {k:'detail',x:9,y:2,t:"Le crochet du grand marteau de la forge. Il est vide...",u:"Le grand marteau est de retour à sa place."},{k:'detail',x:6,y:2,t:"Tic, tac, tic, tac. Papa la remontait tous les dimanches."},
  {k:'detail',x:10,y:3,t:"Le feu crépite. Ça sent bon le bois de pin."},{k:'detail',x:11,y:3,t:"Le feu crépite. Ça sent bon le bois de pin."},
  {k:'detail',x:13,y:2,t:"Par la fenêtre, on voit la lisière de la forêt.",u:"Par la fenêtre, la forêt est enfin tranquille.",v:"Par la fenêtre, tout est blanc. La neige tombe doucement."},
  {k:'livre',x:14,y:3},{k:'livre',x:15,y:3},
- {k:'detail',x:4,y:9,t:"Une plante en pot. Le chien a encore creusé dans la terre."},{k:'detail',x:8,y:9,t:"Les grandes bottes de papa. Encore trop grandes pour toi."}]},
-etage:{nom:"L'étage",base:'i',mus:'calme',marches:['maison',90,104],m:[
-"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiqqiqiqqqqIVVV","VVVIqqiiiiiiqqqqIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIeiiiiiiiiiiiIVVV","VVVIeiiiiiiiiiiiIVVV","VVVIiiiiiiiiiiqiIVVV","VVVIqiiiiiiiiiiiIVVV","VVVIIIIIIIIIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
+ {k:'detail',x:4,y:9,t:"Une plante en pot. Le chien a encore creusé dans la terre."},{k:'detail',x:12,y:9,t:"Les grandes bottes de papa. Encore trop grandes pour toi."}]},
+etage:{nom:"L'étage",base:'i',mus:'calme',marches:['maison',228,138],m:[
+"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiqqiqiqqqqIVVV","VVVIqqiiiiiiqqqqIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIqqiiiiiiiiiiIVVV","VVVIiiiiiiiiiiieIVVV","VVVIqqiiiiiiiiieIVVV","VVVIIIIIIIIIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
  obj:[{k:'chat',x:12.9,y:1},{k:'chaton',x:12.75,y:2.94},{k:'arbre',x:12,y:4},{k:'arbre',x:13,y:4},{k:'arbre',x:14,y:4},
  ...[[4,3],[5,3],[4,4],[5,4]].map(([x,y])=>({k:'detail',x,y,t:"Le lit de papa. Son oreiller sent encore le feu de la forge.",u:"Le lit de papa. Dors bien, papa. Le Val est en paix."})),
  ...[7,8].map(x=>({k:'detail',x,y:3,t:"La malle de papa. Dedans, il y a un vieux casque... et ton tout premier dessin.",u:"La malle de papa. Tu y as rangé le journal, tout au fond."})),
  {k:'detail',x:10,y:3,t:"Le télescope de papa. On voit la lune... et un château noir, très loin.",u:"Le télescope de papa. Une étoile brille plus fort que les autres. Et si c'était lui ?"},
- {k:'detail',x:14,y:8,t:"Ton vieux cheval à bascule. Il a gagné mille batailles."},{k:'detail',x:4,y:9,t:"Une pile de coussins. Parfaite pour construire une cabane !"}]},
+ ...[4,5].map(x=>({k:'detail',x,y:7,t:"Ton cheval à bascule, avec sa belle crinière. Il a gagné mille batailles."})),...[4,5].map(x=>({k:'detail',x,y:9,t:"Des gros coussins tout doux, et ton ours en peluche. Parfait pour construire une cabane !"}))]},
 village:{nom:'Village du Val',base:'.',mus:'calme',porte:['maison',160,146],l:{e:'foret'},m:[
 "TTTTTTTTTTTTTTTTTTTT","T,.HHHHH.,...HHHHH.T","T..HHHHH..,..HHHHH.T","T..HHHHH.....HHHHH.T","T.,HHdHH...,.HHHHH.T","T....:::::::::::::::","T,...:::::::::::::::","T......::....,.....T","Tfffff.::..~~~~..,.T","T,.,.f.::.~~~~~~...T","T.,.,...,..~~~~.,..T","TTTTTTTTTTTTTTTTTTTT"],
  obj:[{k:'pnj',x:10,y:4,spr:VIEUX,nom:'Vieux Bastien'},{k:'pnj',x:15,y:8,spr:DAME,nom:'Maïa'},{k:'panneau',x:18,y:4,txt:"À l'est : la forêt. Les Romlins y rôdent. N'y va pas les mains vides."}]},
@@ -390,9 +390,15 @@ function deco(){let X,Y;
  // au sol : tapis, lumière de la fenêtre, panier, gamelles, paillasson
  R('#7c1f2e',146,66,60,28);R('#7c1f2e',142,69,68,22);R('#c8453f',146,69,60,22);R('#f0c04a',149,72,54,16);R('#a82a3c',151,74,50,12);for(let i=0;i<5;i++)R('#f0c04a',156+i*10,79,2,2);for(let i=0;i<7;i++){R('#e9d9b0',139,70+i*3,3,1);R('#e9d9b0',210,70+i*3,3,1)}
  g.fillStyle='#ffe9a030';g.beginPath();g.moveTo(208,48);g.lineTo(226,48);g.lineTo(218,82);g.lineTo(192,82);g.fill();
- R('#4a2818',222,132,32,18);R('#4a2818',225,129,26,24);R('#a8682e',224,133,28,15);R('#7a4a2a',226,131,24,3);R('#e9d9b0',228,135,20,10);R('#c8252b',231,137,14,6);
- for(const[x,c]of[[66,'#2c7fc9'],[80,'#c8252b']]){R('#1c1826',x,130,11,7);R(c,x+1,131,9,5);R(c=='#c8252b'?'#8a5228':'#bfe4f5',x+2,131,7,2)}
- R('#6d5a34',158,152,36,7);R('#8f7a4a',160,153,32,5);for(let i=0;i<8;i++)R('#6d5a34',162+i*4,153,1,5);
+ R('#0003',65,121,32,3);R('#4a2818',64,101,32,18);R('#4a2818',67,98,26,24);R('#a8682e',66,102,28,15);R('#7a4a2a',68,100,24,3);R('#e9d9b0',70,104,20,10);R('#c8252b',73,106,14,6);for(let i=0;i<7;i++)R('#7a4a2a',68+i*4,116,2,3);
+ // les gamelles : de l'eau, et des croquettes
+ for(const[x,c,d]of[[82,'#2c7fc9','#1f5a94'],[100,'#d8262d','#971a20']]){R('#0003',x,155,17,3);R('#1c1826',x+1,146,14,11);R('#1c1826',x,148,16,8);R(c,x+1,149,14,6);R(d,x+2,153,12,3);R('#fff',x+2,147,12,4);R('#e6ebf0',x+1,148,14,2)}
+ R('#6fc3ee',85,147,10,3);R('#d8f3ff',86+((tic>>5)%5),148,3,1);R('#fff',88,152,1,2);R('#fff',87,153,3,1);
+ R('#7a4424',103,147,10,3);for(const[a,b]of[[103,146],[106,145],[109,146],[111,147],[105,148],[108,148]]){R('#b8743c',a,b,2,2);R('#e0a060',a,b,1,1)}R('#fff',105,153,6,1);R('#fff',104,152,2,1);R('#fff',104,154,2,1);R('#fff',110,152,2,1);R('#fff',110,154,2,1);
+ // la porte ouverte sur le village, et le paillasson juste devant
+ R('#2c170c',124,158,72,18);R('#d29457',125,159,4,17);R('#d29457',191,159,4,17);R(hiver()?'#e8f0f6':'#6fc05a',130,160,60,16);R(hiver()?'#fff':'#e6c98a',146,160,28,16);R('#fff3b050',130,160,60,16);R('#0003',130,160,60,2);
+ for(const x of[130,183]){R('#2c170c',x,160,8,16);R('#8a5228',x+1,160,6,15);R('#b0713f',x+2,161,4,13);R('#f0c04a',x==130?x+5:x+2,167,1,2)}
+ R('#5a4526',138,147,44,11);R('#a88a50',139,148,42,9);R('#c9aa6a',141,149,38,7);for(let i=0;i<10;i++)R('#a88a50',142+i*4,149,1,7);coeurP(158,150+pas2());
  // au mur : horloge, crochet du marteau, fenêtre, guirlande de lavande
  X=99;Y=18;R('#2c170c',X-1,Y-1,13,28);R('#8a5228',X,Y,11,26);R('#fff3cf',X+1,Y+1,9,9);R('#1c1826',X+5,Y+3,1,3);R('#1c1826',X+5,Y+5,3,1);R('#1a0f14',X+2,Y+12,7,12);const q=Math.round(Math.sin(tic/16)*2);R('#f0c04a',X+5+(q>>1),Y+12,1,7);R('#f0c04a',X+4+q,Y+19,3,3);
  R('#4a2818',137,22,20,4);R('#b9c3d0',141,25,1,4);R('#b9c3d0',151,25,1,4);if(st.f.fin)g.drawImage(ARME.marteau,138,24);else{R('#5a3018',141,28,11,6);R('#5a3018',145,34,3,10)}
@@ -400,36 +406,62 @@ function deco(){let X,Y;
  for(let i=0;i<3;i++){const x=70+i*8;R('#5c8a4a',x,16,2,9);R('#a58ae0',x-1,23,4,6);R('#8468c4',x,28,2,2)}
  // bûches, plante, bottes, tabouret
  X=193;Y=48;for(const[a,b]of[[0,8],[7,8],[3,2]]){R('#2c170c',X+a,Y+b,8,7);R('#d29457',X+a+1,Y+b+1,6,5);R('#8a5228',X+a+3,Y+b+2,2,3)}
- X=64;Y=144;R('#0003',X+1,Y+13,14,2);R('#2c170c',X+3,Y+6,10,9);R('#c0703a',X+4,Y+7,8,7);R('#dd8f55',X+3,Y+6,10,2);R('#246038',X+2,Y-3,12,9);R('#246038',X+5,Y-7,6,6);R('#4d9a4c',X+3,Y-2,4,3);R('#4d9a4c',X+8,Y,4,3);R('#67ae55',X+6,Y-6,3,4);
- X=128;Y=144;for(const a of[0,7]){R('#1c1826',X+a+1,Y+2,6,12);R('#1c1826',X+a+1,Y+10,8,4);R('#6b3f22',X+a+2,Y+3,4,10);R('#8a5a34',X+a+2,Y+3,4,2)}
+ // un tournesol en pot
+ X=64;Y=144;R('#0003',X+1,Y+14,15,2);R('#2c170c',X+2,Y+4,13,4);R('#2c170c',X+3,Y+7,11,9);R('#e08a55',X+3,Y+5,11,2);R('#c96f3c',X+4,Y+7,9,7);R('#e08a55',X+5,Y+8,2,5);R('#4a2818',X+4,Y+3,9,2);
+ R('#2f7a3c',X+8,Y-10,2,13);for(const[a,b,l]of[[2,-3,6],[10,-5,6],[3,1,5],[10,0,4]]){R('#1d4a2a',X+a-1,Y+b-1,l+2,5);R('#4d9a4c',X+a,Y+b,l,3);R('#7bc35a',X+a+1,Y+b,l-2,1)}
+ {const o=Math.round(Math.sin(tic/60)),a=X+3+o,b=Y-20;R('#b8741a',a,b+3,13,7);R('#b8741a',a+3,b,7,13);R('#b8741a',a+1,b+1,11,11);R('#ffd23c',a+1,b+4,11,5);R('#ffd23c',a+4,b+1,5,11);R('#ffd23c',a+2,b+2,9,9);R('#6b3a1c',a+4,b+4,5,5);R('#8f5630',a+5,b+5,2,2)}
+ // les grandes bottes de papa
+ X=189;Y=140;R('#0003',X,Y+18,26,2);for(const a of[0,12]){R('#1c1008',X+a,Y,9,19);R('#1c1008',X+a,Y+10,13,9);R('#8a4f2a',X+a+1,Y+4,7,12);R('#8a4f2a',X+a+1,Y+11,11,5);R('#b0713f',X+a+2,Y+5,2,9);R('#b0713f',X+a+8,Y+11,3,2);R('#e6c890',X+a+1,Y+1,7,3);R('#4a2818',X+a+1,Y+16,11,2);R('#f0c04a',X+a+5,Y+8,3,2)}
  X=97;Y=114;R('#0003',X,Y+10,13,3);R('#2c170c',X,Y,13,11);R('#c98a4e',X+1,Y+1,11,5);R('#7a4a2a',X+1,Y+7,2,4);R('#7a4a2a',X+10,Y+7,2,4)}
 // l'escalier : il monte à la maison, il descend à l'étage
-function escalier(monte){R('#0003',50,126,32,3);
+function escalier(monte){g.save();g.translate(320,32);g.scale(-1,1);R('#0003',50,126,32,3);
  if(monte)for(let i=0;i<6;i++){const x=76-i*5,y=101-i*4;R('#2c170c',x-1,y-1,7,129-y);R(['#e0a868','#d29457','#c48549','#b5773e','#a56a36','#955d2e'][i],x,y,5,17);R('#f0c890',x,y,5,1);R('#7a4a2a',x,y+18,5,109-y);R('#5a3218',x,y+18,1,109-y)}
- else{R('#2c170c',48,90,34,38);R('#0d0a12',50,92,30,34);for(let i=0;i<5;i++){const x=75-i*5,y=94+i*4;R(['#c48549','#a56a36','#7f5029','#59381d','#352112'][i],x,y,5,126-y);R(['#f0c890','#c48549','#955d2e','#6b4322','#4a2c18'][i],x,y,5,1);R('#0d0a12',x,y+1,1,125-y)}for(const y of[88,125]){R('#2c170c',48,y-1,34,5);R('#a8682e',49,y,32,3);R('#d29457',49,y,32,1)}}
- for(const y of monte?[118]:[84,121]){R('#2c170c',79,y-1,6,12);R('#f0c04a',80,y,4,3);R('#a8682e',80,y+3,4,7)}}
-function chambre(){let X,Y;escalier(false);
+ else{R('#2c170c',48,90,34,38);R('#6b3f22',50,92,30,34);for(let i=0;i<5;i++){const x=75-i*5,y=94+i*4;R(['#e0a868','#d29457','#c08048','#a96d3a','#8f5a30'][i],x,y,5,126-y);R('#f6d8a8',x,y,5,1);R('#5a3218',x,y+1,1,125-y)}for(const y of[88,125]){R('#2c170c',48,y-1,34,5);R('#a8682e',49,y,32,3);R('#d29457',49,y,32,1)}}
+ for(const y of monte?[118]:[84,121]){R('#2c170c',79,y-1,6,12);R('#f0c04a',80,y,4,3);R('#a8682e',80,y+3,4,7)}g.restore()}
+const CHEVAL=(l=>spr(l.map(x=>x.padEnd(27,'.')),{k:'#4a2414',b:'#f0c48a',B:'#d39a58',m:'#a8401f',n:'#d9632e',s:'#c8252b',y:'#ffd23c',e:'#1c1826',r:'#2c7fc9',q:'#5aa0dc',w:'#fff'}))([
+"...................kk.kk","................kkkkbkbk","...............knnmbbbbkk","..............knmmbbbbbbbk","..............kmnmbbbebbbbk","..............knmmbbbbybbbk",".............kmnmmbbbkybbk","..kk.........knmmbbbbkkkk",".knnk...kkkk.kmnmbbbbk","knmmkkkkssssknmmbbbbbk","kmnmkbbksyysknmbbbbbbk","knmmkbbbssssbbmbbbbbbk",".kmnkbbbbssbbbbbbbbbk",".knmkbbbbyybbbbbbbbbk","..kkbbbbbbbbbbbbbbbk","...kbbBBBBBBBBBBbbbk","...kbbkkkkkkkkkkkbbk","..kbbk...........kbbk","..kbbk............kbbk","kkkkkkk..........kkkkkkk","kqrrrrkkk......kkkrrrrqk",".kkrrrrrrkkkkkkrrrrrrkk","...kkkrrrrrrrrrrrrkkk","......kkkkkkkkkkkk"]);
+const halo=(x,y,t,c)=>{const q=g.createRadialGradient(x,y,1,x,y,t);q.addColorStop(0,c);q.addColorStop(1,'#ffc86000');g.fillStyle=q;g.fillRect(x-t,y-t,2*t,2*t)};
+function chambre(){let X,Y;
+ // sous le toit : tuiles dehors, papier peint et parquet clair dedans
+ for(let j=0;j<24;j++)for(let i=-1;i<20;i++){X=i*16+(j%2)*8;R(j%2?'#8a3a32':'#94423a',X,j*8,16,8);R('#6d2a26',X,j*8+7,16,1);R('#6d2a26',X+15,j*8,1,8)}
+ R('#5a3218',46,14,228,164);R('#d9a566',48,16,224,160);R('#eec48a',49,17,222,1);R('#b47c42',48,174,224,2);R('#f7e2bd',64,16,192,30);
+ for(let i=0;i<16;i++){R('#f0d3a4',64+i*12,16,5,30);if(i%2){const x=71+i*12,y=22+i%4*4;R('#e58a7a',x,y,1,1);R('#e58a7a',x+2,y,1,1);R('#e58a7a',x,y+1,3,1);R('#e58a7a',x+1,y+2,1,1)}}
+ R('#c98a4e',64,42,192,6);R('#eec48a',64,42,192,1);R('#a86c36',64,47,192,1);
+ for(let j=0;j<14;j++){R(j%2?'#dda668':'#e3ae70',64,48+j*8,192,8);R('#c48a50',64,55+j*8,192,1);for(let i=0;i<6;i++)R('#c48a50',64+(i*37+j*19)%192,48+j*8,1,7)}
+ R('#0002',64,48,192,3);escalier(false);
+ // soleil de la fenêtre
+ g.fillStyle='#fff3b040';g.beginPath();g.moveTo(158,48);g.lineTo(178,48);g.lineTo(200,100);g.lineTo(150,100);g.fill();
  // tapis rond et petit train
- for(const[c,a,b]of[['#26365c',44,25],['#3f6ea8',42,23],['#6fa3d8',30,14],['#3f6ea8',27,12]]){g.fillStyle=c;g.beginPath();g.ellipse(156,116,a,b,0,0,7);g.fill()}
- for(let i=0;i<26;i++){const a=i/26*6.283;R('#2c170c',156+Math.cos(a)*36-1,116+Math.sin(a)*18-1,3,3)}
- for(let i=0;i<4;i++){const a=tic/70-i*.27,x=156+Math.cos(a)*36,y=116+Math.sin(a)*18;R('#1c1826',x-5,y-7,10,9);R(['#d8262d','#f0c04a','#4f9a4a','#2c7fc9'][i],x-4,y-6,8,6);R('#1c1826',x-4,y+1,3,2);R('#1c1826',x+1,y+1,3,2);if(!i){R('#1c1826',x-1,y-10,3,4);for(let k=0;k<3;k++){const q=(tic/50+k/3)%1;g.globalAlpha=.8-q*.8;R('#fff',x-1+k,y-11-q*12,2+q*3,2+q*3)}g.globalAlpha=1}}
- // le lit de papa
- X=64;Y=48;R('#2c170c',X+1,Y-6,28,37);R('#7a4a2a',X+2,Y-5,26,5);R('#fff3e0',X+3,Y,24,9);R('#2c5f9e',X+3,Y+9,24,20);R('#5a92cf',X+3,Y+9,24,3);for(let i=0;i<3;i++)R('#f0c04a',X+7+i*7,Y+18,2,2);
+ for(const[c,a,b]of[['#a8402f',45,25],['#e2785a',43,23],['#fbe6c0',32,15.5],['#f0a878',29,13.5]]){g.fillStyle=c;g.beginPath();g.ellipse(156,116,a,b,0,0,7);g.fill()}
+ for(let i=0;i<5;i++)coeurP(140+i*7,115+pas2()-(i%2)*2);
+ for(let i=0;i<30;i++){const a=i/30*6.283;R('#7a3a24',156+Math.cos(a)*37-1,116+Math.sin(a)*19-1,3,3)}
+ for(let i=0;i<4;i++){const a=tic/70-i*.27,x=156+Math.cos(a)*37,y=116+Math.sin(a)*19;R('#4a2414',x-5,y-7,10,9);R(['#d8262d','#f0c04a','#4f9a4a','#2c7fc9'][i],x-4,y-6,8,6);R('#1c1826',x-4,y+1,3,2);R('#1c1826',x+1,y+1,3,2);if(!i){R('#4a2414',x-1,y-10,3,4);for(let k=0;k<3;k++){const q=(tic/50+k/3)%1;g.globalAlpha=.8-q*.8;R('#fff',x-1+k,y-11-q*12,2+q*3,2+q*3)}g.globalAlpha=1}}
+ // le lit de papa, avec son plaid
+ X=64;Y=48;R('#0002',X+2,Y+30,30,3);R('#5a3218',X+1,Y-8,28,39);R('#b0713f',X+2,Y-7,26,6);R('#d29457',X+2,Y-7,26,1);R('#fff8ec',X+3,Y,24,9);R('#e8dcc8',X+5,Y+6,20,2);R('#3f7fc0',X+3,Y+9,24,20);for(let i=0;i<3;i++){R('#6fa8dc',X+3,Y+13+i*6,24,2);R('#6fa8dc',X+6+i*8,Y+9,2,20)}R('#fff8ec',X+3,Y+9,24,3);
+ // la lampe
+ X=97;R('#0002',X,Y+12,11,2);R('#5a3218',X+4,Y-6,3,18);R('#5a3218',X+1,Y+11,9,3);R('#5a3218',X,Y-16,11,11);R('#ffe08a',X+1,Y-13,9,7);R('#ffd05a',X+2,Y-15,7,3);R('#fff6d0',X+3,Y-11,4,4);
  // la malle, et ton premier dessin au mur
- X=112;R('#0003',X,Y+14,32,3);R('#2c170c',X+1,Y-3,30,18);R('#8a5228',X+2,Y-2,28,7);R('#a8682e',X+2,Y+6,28,8);R('#f0c04a',X+7,Y-2,2,16);R('#f0c04a',X+23,Y-2,2,16);R('#f0c04a',X+14,Y+4,4,4);
- R('#2c170c',117,20,22,17);R('#fff8e4',118,21,20,15);R('#f0c04a',133,22,3,3);R('#c8252b',121,29,3,5);R('#eebb8c',121,26,3,3);R('#4f9a4a',127,31,2,3);R('#eebb8c',127,28,2,3);R('#c98444',131,31,4,2);
- // la fenêtre ronde et le télescope
- X=168;g.fillStyle='#2c170c';g.beginPath();g.arc(X,29,13,0,7);g.fill();g.fillStyle='#d29457';g.beginPath();g.arc(X,29,12,0,7);g.fill();g.save();g.beginPath();g.arc(X,29,10,0,7);g.clip();R('#8fd0f0',X-10,19,20,20);R('#fff',X-9+((tic/50|0)%14),24,6,2);R(hiver()?'#fff':'#3e8440',X-10,34,20,6);R(hiver()?'#c9d8e6':'#246038',X-6,31,4,4);R(hiver()?'#c9d8e6':'#246038',X+3,32,4,3);g.restore();R('#d29457',X-1,19,2,20);R('#d29457',X-10,28,20,2);
- X=160;R('#0003',X+1,Y+14,15,2);for(const[a,b]of[[3,1],[11,-1]])for(let i=0;i<10;i++)R('#2c170c',X+a+2-b*i*.35,Y+4+i,2,1);R('#2c170c',X+7,Y+3,2,11);g.save();g.translate(X+8,Y+1);g.rotate(-.6);R('#1c1826',-9,-4,20,7);R('#c9a24a',-8,-3,12,5);R('#f0d68a',-8,-3,12,1);R('#8e1a2c',4,-3,2,5);R('#c9a24a',6,-3,4,5);g.restore();
+ X=112;R('#0002',X,Y+14,32,3);R('#4a2414',X+1,Y-3,30,18);R('#b0713f',X+2,Y-2,28,7);R('#c98a4e',X+2,Y+6,28,8);R('#f0c04a',X+7,Y-2,2,16);R('#f0c04a',X+23,Y-2,2,16);R('#f0c04a',X+14,Y+4,4,4);R('#d29457',X+2,Y-2,28,1);
+ R('#7a4a2a',117,20,22,17);R('#fff',118,21,20,15);R('#f0c04a',133,22,3,3);R('#c8252b',121,29,3,5);R('#eebb8c',121,26,3,3);R('#4f9a4a',127,31,2,3);R('#eebb8c',127,28,2,3);R('#c98444',131,31,4,2);
+ // la fenêtre ronde, ses rideaux et le télescope
+ X=168;for(const[c,t]of[['#5a3218',13],['#fff',12]]){g.fillStyle=c;g.beginPath();g.arc(X,29,t,0,7);g.fill()}g.save();g.beginPath();g.arc(X,29,10,0,7);g.clip();R('#8fd8f8',X-10,19,20,20);R('#fff',X-9+((tic/50|0)%14),24,6,2);R(hiver()?'#fff':'#5aa845',X-10,34,20,6);R(hiver()?'#c9d8e6':'#2f7a3c',X-6,31,4,4);R(hiver()?'#c9d8e6':'#2f7a3c',X+3,32,4,3);g.restore();R('#fff',X-1,19,2,20);R('#fff',X-10,28,20,2);
+ R('#7a4a2a',X-19,15,38,2);for(const a of[-18,12]){R('#d9634f',X+a,17,6,25);R('#f08a70',X+a+1,17,1,25);R('#f08a70',X+a+4,17,1,25);R('#ffd23c',X+a,33,6,2)}
+ X=160;R('#0002',X+1,Y+14,15,2);for(const[a,b]of[[3,1],[11,-1]])for(let i=0;i<10;i++)R('#5a3218',X+a+2-b*i*.35,Y+4+i,2,1);R('#5a3218',X+7,Y+3,2,11);g.save();g.translate(X+8,Y+1);g.rotate(-.6);R('#4a2414',-9,-4,20,7);R('#d9b04a',-8,-3,12,5);R('#f8e29a',-8,-3,12,1);R('#8e1a2c',4,-3,2,5);R('#d9b04a',6,-3,4,5);g.restore();
  // l'arbre à chat
- R('#0003',200,78,48,4);R('#2c170c',201,72,46,8);R('#8f6fc0',202,73,44,5);R('#b79ae0',202,73,44,1);
- const corde=(x,a,b)=>{R('#2c170c',x-1,a,8,b-a);for(let y=a;y<b;y++)R(y%3?'#d8b878':'#b08a4c',x,y,6,1)},plat=(x,y,l)=>{R('#2c170c',x-1,y-1,l+2,7);R('#8f6fc0',x,y,l,5);R('#b79ae0',x,y,l,2)};
+ R('#0002',200,78,48,4);R('#5a3218',201,72,46,8);R('#a78ad8',202,73,44,5);R('#cdb6f0',202,73,44,1);
+ const corde=(x,a,b)=>{R('#5a3218',x-1,a,8,b-a);for(let y=a;y<b;y++)R(y%3?'#ecd09a':'#c09a5c',x,y,6,1)},plat=(x,y,l)=>{R('#5a3218',x-1,y-1,l+2,7);R('#a78ad8',x,y,l,5);R('#cdb6f0',x,y,l,2)};
  corde(211,32,72);corde(233,48,72);plat(203,31,23);plat(223,47,23);plat(202,62,22);
- R('#2c170c',226,59,20,14);R('#a98bd8',227,60,18,12);R('#1a0f14',232,63,8,9);const b=Math.round(Math.sin(tic/22)*2);R('#e9d9b0',242,53,1,6);R('#d8262d',240+b,57,4,4);R('#ff9a9a',241+b,57,1,1);
- // cheval à bascule, coussins, guirlande de fanions
- X=224;Y=128;const c=Math.sin(tic/40)*.05;g.save();g.translate(X+8,Y+14);g.rotate(c);R('#2c170c',-9,-1,19,3);R('#c8252b',-8,-1,17,1);R('#2c170c',-6,-8,13,8);R('#d8a263',-5,-7,11,4);R('#d8a263',-5,-3,2,3);R('#d8a263',4,-3,2,3);R('#c8252b',-2,-8,5,4);R('#2c170c',4,-15,7,9);R('#d8a263',5,-14,5,7);R('#1c1826',8,-12,1,1);R('#6a3d1f',3,-15,2,8);R('#6a3d1f',-8,-7,2,5);g.restore();
- X=64;Y=144;for(const[q,a,e]of[['#4f9a4a',8,0],['#f0c04a',3,1],['#e4585a',-2,-1]]){R('#2c170c',X+1+e,Y+a,14,6);R(q,X+2+e,Y+a+1,12,4)}
- for(let i=0;i<11;i++){const x=66+i*4.6,y=20+Math.sin(i/10*3.14)*5;R('#2c170c',x,y,5,1);if(i%2)R(['#c8252b','#f0c04a','#4f9a4a','#2c7fc9','#e4585a'][i>>1],x+1,y+1,3,4)}}
+ R('#5a3218',226,59,20,14);R('#bda2e8',227,60,18,12);R('#4a2c5a',232,63,8,9);const b=Math.round(Math.sin(tic/22)*2);R('#8a6a3a',242,53,1,6);R('#d8262d',240+b,57,4,4);R('#ff9a9a',241+b,57,1,1);
+ // le cheval à bascule
+ R('#0002',66,122,24,3);g.save();g.translate(78,124);g.rotate(Math.sin(tic/38)*.06);g.imageSmoothingEnabled=false;g.drawImage(CHEVAL,-13,-24);g.restore();
+ // les coussins et l'ours en peluche
+ const mou=(x,y,l,t,c,d)=>{R('#4a2414',x+3,y,l-6,t);R('#4a2414',x+1,y+1,l-2,t-2);R('#4a2414',x,y+3,l,t-6);for(const a of[x,x+l-2])for(const b of[y,y+t-2])R('#4a2414',a,b,2,2);R(c,x+3,y+1,l-6,t-2);R(c,x+1,y+3,l-2,t-6);R(c,x+2,y+2,l-4,t-4);R(d,x+3,y+2,l-8,2);R(d,x+2,y+3,2,3);for(let a=x+5;a<x+l-3;a+=4)R(d,a,y+(t>>1)+1,1,1)};
+ R('#0002',64,157,33,2);mou(64,147,19,11,'#4f9a8a','#86cdbd');mou(80,148,17,10,'#f0b23c','#ffdc86');mou(66,138,17,11,'#e4687a','#ffa6b0');
+ X=83;Y=134;R('#4a2414',X,Y,3,3);R('#4a2414',X+8,Y,3,3);R('#4a2414',X,Y+1,11,8);R('#c98a4e',X+1,Y+2,9,6);R('#c98a4e',X+1,Y+1,1,1);R('#c98a4e',X+9,Y+1,1,1);R('#1c1826',X+3,Y+4,1,1);R('#1c1826',X+7,Y+4,1,1);R('#f0d2a0',X+4,Y+5,3,3);R('#1c1826',X+5,Y+5,1,1);
+ R('#4a2414',X-1,Y+9,13,8);R('#c98a4e',X,Y+9,11,7);R('#f0d2a0',X+3,Y+10,5,5);R('#d8262d',X+2,Y+8,7,2);R('#4a2414',X-1,Y+14,4,4);R('#4a2414',X+8,Y+14,4,4);R('#f0d2a0',X,Y+15,2,2);R('#f0d2a0',X+9,Y+15,2,2);
+ // guirlande de petites lumières, et lueur de la lampe
+ for(let i=0;i<13;i++){const x=66+i*4,y=18+Math.sin(i/12*3.14)*5;R('#7a4a2a',x,y,4,1);if(i%2){R(['#ff8a70','#ffd23c','#8fd06a','#7fc4f4'][(i>>1)%4],x+1,y+1,2,3);if((tic>>5)+i&2)halo(x+2,y+2,6,'#ffe9a090')}}
+ halo(102,38,42+Math.sin(tic/50)*1.5,'#ffc86070');halo(168,80,70,'#ffdc9030')}
 function meubles(){deco();escalier(true);let X=4*T,Y=3*T;R('#2c170c',X+1,Y-4,26,35);R('#fff3e0',X+3,Y-2,22,9);R('#c8252b',X+3,Y+8,22,21);R('#e4585a',X+3,Y+8,22,3);
  X=10*T;R('#2c170c',X,Y-22,32,36);R('#8a7f86',X+2,Y-20,28,32);R('#1a0f14',X+6,Y-6,20,18);R('#ff7a22',X+10,Y+1+(tic>>3)%2,12,10);R('#ffe27a',X+13,Y+5,6,6);
  X=14*T;R('#2c170c',X+2,Y-20,24,32);R('#7a4a2a',X+4,Y-18,20,28);R('#2c170c',X+4,Y-8,20,2);R('#2c170c',X+4,Y+1,20,2);['#c8252b','#2c7fc9','#f0c04a','#4f9a4a'].forEach((c,i)=>{R(c,X+5+i*5,Y-15,3,7);R(c,X+19-i*4,Y-5,3,6)});
@@ -604,13 +636,13 @@ function dessineDormeurs(){const s=(tic>>5)%2,f=st.f;
  J.forEach((p,i)=>pour(i,()=>{const x=J.length>1?64+i*12:70;g.drawImage(sprites()[0][0],0,0,16,10,x,45,16,10);R('#eebb8c',x+4,50,8,2);R('#5a3218',x+5,51,2,1);R('#5a3218',x+9,51,2,1)}));
  R('#c8252b',67,55-s,22,22+s);R('#e4585a',67,55-s,22,3);if(f.chat)g.drawImage(DORT.chat,f.bebe?67:71,60-s);if(f.bebe)g.drawImage(DORT.bebe,79,66-s);
  // le chien dans le panier, le chiot sur le tapis
- g.drawImage(DORT.chien,228,132-s);if(f.chiot){R('#0004',170,84,13,2);g.drawImage(DORT.chiot,169,79-(1-s))}R('#a8682e',224,146,28,3);R('#4a2818',225,149,26,3);
+ g.drawImage(DORT.chien,70,101-s);if(f.chiot){R('#0004',170,84,13,2);g.drawImage(DORT.chiot,169,79-(1-s))}
  // le hamster dans le tiroir ouvert
  R('#1c1008',97,54,14,5);R('#e8cf7a',98,56,12,3);if(f.hamster){R('#eba24c',100,53-s,8,5);R('#fff6e6',105,55-s,3,3);R('#eba24c',101,52-s,2,1);R('#eba24c',105,52-s,2,1);R('#3a2114',104,54-s,2,1);R('#ff9fb0',108,55-s,1,1)}R('#2c170c',95,58,18,7);R('#c98a4e',96,59,16,5);R('#f0c04a',103,61,2,2);
  const a=Math.max(0,Math.min(1,dodo/1.6,FINN-dodo));
- into(nuit,()=>{g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle=`rgba(5,5,16,${.98*a})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';for(const[x,y,t]of[[78,62,34],[104,57,20],[238,140,30],...f.chiot?[[176,82,26]]:[]]){const q=g.createRadialGradient(x,y,2,x,y,t+Math.sin(tic/40)*1.5);q.addColorStop(0,'#000000c8');q.addColorStop(.6,'#000000a0');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(x-t-3,y-t-3,2*t+6,2*t+6)}});g.drawImage(nuit,0,0);
+ into(nuit,()=>{g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle=`rgba(5,5,16,${.98*a})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';for(const[x,y,t]of[[78,62,34],[104,57,20],[80,109,28],...f.chiot?[[176,82,26]]:[]]){const q=g.createRadialGradient(x,y,2,x,y,t+Math.sin(tic/40)*1.5);q.addColorStop(0,'#000000c8');q.addColorStop(.6,'#000000a0');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(x-t-3,y-t-3,2*t+6,2*t+6)}});g.drawImage(nuit,0,0);
  // chacun son petit ronflement
- g.globalAlpha=a;[[86,42,3],[112,48,2],[250,126,3],...f.chiot?[[183,74,2]]:[]].forEach(([x,y,t],i)=>{for(let k=0;k<2;k++){const q=((tic/110+i*.3+k*.5)%1),X=x+q*8|0,Y=y-q*16|0;g.globalAlpha=a*(1-q);R('#fff3cf',X,Y,t+1,1);R('#fff3cf',X,Y+t,t+1,1);for(let j=1;j<t;j++)R('#fff3cf',X+t-j,Y+j,1,1)}});g.globalAlpha=1}
+ g.globalAlpha=a;[[86,42,3],[112,48,2],[92,95,3],...f.chiot?[[183,74,2]]:[]].forEach(([x,y,t],i)=>{for(let k=0;k<2;k++){const q=((tic/110+i*.3+k*.5)%1),X=x+q*8|0,Y=y-q*16|0;g.globalAlpha=a*(1-q);R('#fff3cf',X,Y,t+1,1);R('#fff3cf',X,Y+t,t+1,1);for(let j=1;j<t;j++)R('#fff3cf',X+t-j,Y+j,1,1)}});g.globalAlpha=1}
 function nuitDeNoel(dt){dodo+=dt;if(dodo>2.2&&!st.f.noel){st.f.noel=1;tous(()=>{st.vie=st.max;h.terre=false;h.dir=0});entre('maison',104,76);annonce('Le lendemain matin',2600)}
  if(dodo>4){mode='jeu';const n=monNom();parle([[n,"Brrr ! Quelle lumière, ce matin..."],[n,"Il a neigé ! Et là... un sapin ! Et des cadeaux !"]])}}
 function dessineNuit(){const a=Math.max(0,Math.min(1,dodo<2.2?dodo/.9:(4-dodo)/1.1));g.globalAlpha=a;R('#0b0d22',0,0,W,H);for(let i=0;i<40;i++)R('#fff',hash(i,4)*W,(hash(i,8)*H+tic*.3*(1+i%2))%H,1+i%2,1+i%2);g.fillStyle='#fff0c0';g.beginPath();g.arc(240,48,18,0,7);g.fill();g.fillStyle='#0b0d22';g.beginPath();g.arc(248,43,16,0,7);g.fill();
@@ -697,7 +729,7 @@ function wouf(o){if(!st.f.j_chien)return raconte('chien',()=>wouf(o));vers(o);ab
 function wif(o){if(!st.f.j_chiot)return raconte('chiot',()=>wif(o));vers(o);aboie(820);parle([['Mame',WIF[o.n%WIF.length]]])}
 const BETES={chat:1,chien:1,chiot:1,hamster:1,chaton:1};
 // avance une bête dans la direction a ; rend false si un meuble la bloque
-function trotte(o,a,v,dt){const e={x:o.x*T+8,y:o.y*T+11,hw:6,hh:3},vx=Math.cos(a),vy=Math.sin(a),bas=e.y+vy>9.4*T;const ok=bouge(e,vx*v*dt,bas?0:vy*v*dt);if(tu(e.x-6,e.y)=='e'){o.g=false;return false}if(Math.abs(vx)>.2)o.g=vx<0;o.x=(e.x-8)/T;o.y=(e.y-11)/T;o.w=1;return ok&&!bas}
+function trotte(o,a,v,dt){const e={x:o.x*T+8,y:o.y*T+11,hw:6,hh:3},vx=Math.cos(a),vy=Math.sin(a),bas=e.y+vy>9.4*T;const ok=bouge(e,vx*v*dt,bas?0:vy*v*dt);if(tu(e.x+6,e.y)=='e'){o.g=true;return false}if(Math.abs(vx)>.2)o.g=vx<0;o.x=(e.x-8)/T;o.y=(e.y-11)/T;o.w=1;return ok&&!bas}
 function flane(o,dt){o.t=(o.t??1)-dt;if(o.t<=0){o.w=o.w?0:1;o.t=rnd(2.2,.8);o.a=rnd(6.28)}if(o.w&&!trotte(o,o.a??0,24,dt))o.a+=2}
 let jeuB={t:5,on:false};
 function suitB(o,x,y,v,dt,pres){const dx=x-o.x*T-8,dy=y-o.y*T-11;if(Math.hypot(dx,dy)<pres){o.w=0;return true}if(o.det>0){o.det-=dt;trotte(o,o.da,v,dt)}else if(!trotte(o,Math.atan2(dy,dx),v,dt)){const e=o.x+o.y;if(Math.abs(e-(o.av??9))<.02){o.det=.45;o.da=Math.atan2(dy,dx)+(Math.random()<.5?1.5:-1.5)}o.av=e}return false}
@@ -741,8 +773,8 @@ function majHeros(dt){h.inv-=dt;h.cd-=dt;if(h.terre){h.mv=false;return}const K_=
   if(p>=1){h.atk=null;h.cd=.05}}
  for(let i=drops.length;i--;){const d=drops[i];d.t+=dt;if(d.t>.3&&Math.hypot(d.x-h.x,d.y-h.y)<13){drops.splice(i,1);if(d.k=='vie')tous(plusVie);else{st.vie=Math.min(st.max,st.vie+2);SON.coeur();hud()}}else if(d.t>12&&d.k!='vie')drops.splice(i,1)}
  const c=objs.find(o=>o.k=='vie'&&o.la&&Math.hypot(o.x*T+8-h.x,o.y*T+8-h.y)<14);if(c){objs.splice(objs.indexOf(c),1);st.f['vie_'+st.lieu]=1;tous(plusVie);sauve()}
- if(tu(h.x,h.y-2)=='d'){if(st.lieu=='maison'&&!st.f.lu){h.y=9*T+8;return parle([[monNom(),"Quelqu'un a glissé le journal sous la porte. Je devrais le lire avant de sortir."]])}SON.porte();return passe(...salle.porte,0,0)}
- if(salle.marches&&tu(h.x,h.y)=='e'){[0,1,2,3].forEach(i=>note(salle.marches[0]=='etage'?170+i*30:260-i*30,.08,'square',.06,i*.09));return passe(...salle.marches,0,0)}
+ if(tu(h.x,h.y-2)=='d'||st.lieu=='maison'&&h.mv&&h.dir==0&&tu(h.x,h.y+7)=='d'){if(st.lieu=='maison'&&!st.f.lu){h.y=9*T+8;return parle([[monNom(),"Quelqu'un a glissé le journal sous la porte. Je devrais le lire avant de sortir."]])}SON.porte();return passe(...salle.porte,0,0)}
+ if(!h.mv)h.esc=false;if(salle.marches&&h.mv&&!h.esc&&tu(h.x,h.y)=='e'){[0,1,2,3].forEach(i=>note(salle.marches[0]=='etage'?170+i*30:260-i*30,.08,'square',.06,i*.09));passe(...salle.marches,0,0);tous(()=>{h.esc=true;h.dir=2});return}
  const va=(c,x,y,dx,dy)=>{const l=salle.l?.[c];if(!l)return;Array.isArray(l)?passe(...l,0,0):passe(l,x,y,dx,dy)};
  if(h.x<1)va('w',W-9,h.y,-1,0);else if(h.x>W-1)va('e',9,h.y,1,0);else if(h.y<1)va('n',h.x,H-9,0,-1);else if(h.y>H-1)va('s',h.x,9,0,1);
  h.x=Math.max(0,Math.min(W,h.x));h.y=Math.max(0,Math.min(H,h.y))}
@@ -970,7 +1002,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);acc-=1/60}if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-29-17';
+const VERSION='2026-12-29-18';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
