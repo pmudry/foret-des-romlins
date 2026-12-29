@@ -646,7 +646,10 @@ const ACHN={epouvantail:1,poule:2,vache:3},ACHATS=[["un épouvantail",20,"Avec l
 const fe=()=>st.f.ferme??={ble:0,farine:0,pomme:0,oeuf:0,lait:0,fumier:0,or:0,ach:0,mur:{}};
 // mur[clé] = [début, fin] de la pousse, en secondes de jeu ; etape : 0 vide, 1 graine, 2 pousse, 3 vert, 4 mûr
 const etape=k=>{const m=fe().mur[k];if(!m)return 0;const q=(st.temps-m[0])/(m[1]-m[0]);return q>=1?4:q<.3?1:q<.65?2:3},pret=k=>etape(k)%4==0;
-const stock=()=>Object.keys(PRIX).reduce((a,k)=>a+fe()[k],0),veutVendre=()=>st.f.ferme&&(stock()>0||ACHATS[fe().ach]&&fe().or>=ACHATS[fe().ach][1]);
+const stock=()=>Object.keys(PRIX).reduce((a,k)=>a+fe()[k],0),
+ // le nom secret donne aussi des pièces sans fin : elles ne sont pas enregistrées, l'ami garde donc ses vraies pièces
+ riche=()=>J.some(p=>p.secret),bourse=()=>riche()?999999:st.f.ferme?.or||0,nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' '),
+ veutVendre=()=>(st.f.ferme||riche())&&(stock()>0||ACHATS[fe().ach]&&bourse()>=ACHATS[fe().ach][1]);
 const toutPousse=()=>{for(const m of Object.values(st.f.ferme?.mur||{}))m[1]=Math.min(m[1],st.temps)};
 const cueille=(o,c,k,n)=>{fe()[k]+=n;note(660,.08,'triangle',.12);note(990,.14,'triangle',.12,.08);pouf(o.x*T+8,o.y*T+6,c,12);sauve();annonce(`+${n} ${k=='ble'?'blé':PRIX[k][n>1?2:1]}`,1000)};
 function produit(o){const[k,n,d,non]=PROD[o.k],c=o.k+(o.i??'');if(o.k=='vache')note(150,.7,'sawtooth',.09,0,105);if(o.k=='poule')for(let i=0;i<3;i++)note(700+i%2*200,.06,'square',.06,i*.11,500);if(!pret(c))return annonce(non,1100);fe().mur[c]=[st.temps,st.temps+d];cueille(o,o.k=='pommier'?'#e4585a':'#fff',k,n)}
@@ -661,13 +664,13 @@ const TRAVAUX={pommier:produit,poule:produit,vache:produit,marchand:marchande,et
  moulin(o){const F=fe(),n=F.ble;if(!n)return parle([['Le moulin',"Crrr... crrr... Le moulin tourne à vide. Apporte-lui du blé bien doré !"]]);F.farine+=n;F.ble=0;F.tour=st.temps+4;for(let i=0;i<6;i++){bruit(.15,.1,400+i*60);note(90+i%2*20,.16,'triangle',.12,i*.17)}pouf(15*T+8,4*T+10,'#fff',22);sauve();parle([['Le moulin',"Crrr... crrr... crrr... Les grandes ailes tournent à toute vitesse !"],[monNom(),(n>1?n+' sacs':'Un sac')+' de farine ! Je peux les vendre au marchand, au village.']])}};
 function marchande(){const F=fe(),M='Le marchand',a=ACHATS[F.ach],l=Object.keys(PRIX).filter(k=>F[k]);
  if(l.length){const g=l.reduce((t,k)=>t+F[k]*PRIX[k][0],0),d=l.map(k=>F[k]+' '+PRIX[k][F[k]>1?2:1]);for(const k of l)F[k]=0;F.or+=g;F.prop=0;for(let i=0;i<6;i++)note(1200+i*130,.07,'square',.05,i*.07);pouf(h.x,h.y-10,'#ffe27a',16);sauve();
-  return parle([[M,`Oh, les beaux produits ! ${d.length>1?d.slice(0,-1).join(', ')+' et '+d.at(-1):d[0]}...`],[M,`Voilà ${g} pièce${g>1?'s':''} d'or ! Tu en as ${F.or} en tout.`],...a&&F.or>=a[1]?[[M,`Tu es riche ! Reparle-moi : j'ai quelque chose pour ta ferme.`]]:[]])}
+  return parle([[M,`Oh, les beaux produits ! ${d.length>1?d.slice(0,-1).join(', ')+' et '+d.at(-1):d[0]}...`],[M,`Voilà ${g} pièce${g>1?'s':''} d'or ! Tu en as ${nb(bourse())} en tout.`],...a&&bourse()>=a[1]?[[M,`Tu es riche ! Reparle-moi : j'ai quelque chose pour ta ferme.`]]:[]])}
  if(!a)return parle([[M,F.ble?"Du blé ? Porte-le d'abord au moulin de la ferme. J'achète la farine !":"Ta ferme est la plus belle du Val ! Reviens vite avec de bons produits."]]);
- if(F.or<a[1])return parle([[M,F.ble?"Du blé ? Porte-le d'abord au moulin de la ferme. J'achète la farine !":`J'achète la farine, les pommes, les œufs et le lait. Et je vends ${a[0]} pour ${a[1]} pièces. Tu en as ${F.or}.`]]);
+ if(bourse()<a[1])return parle([[M,F.ble?"Du blé ? Porte-le d'abord au moulin de la ferme. J'achète la farine !":`J'achète la farine, les pommes, les œufs et le lait. Et je vends ${a[0]} pour ${a[1]} pièces. Tu en as ${F.or}.`]]);
  if(!F.prop){F.prop=1;return parle([[M,`Je te propose ${a[0]}, pour ${a[1]} pièces. ${a[2]}`],[M,"Si tu es d'accord, parle-moi encore une fois."]])}
- F.or-=a[1];F.ach++;F.prop=0;SON.tresor();pouf(h.x,h.y-10,'#ffe27a',24);sauve();parle([[M,`Marché conclu ! J'ai fait livrer ${a[0]} à ta ferme.`],[monNom(),"Merci ! Je vais vite voir ça !"]])}
+ if(!riche())F.or-=a[1];F.ach++;F.prop=0;SON.tresor();pouf(h.x,h.y-10,'#ffe27a',24);sauve();parle([[M,`Marché conclu ! J'ai fait livrer ${a[0]} à ta ferme.`],[monNom(),"Merci ! Je vais vite voir ça !"]])}
 // le marchand arrive par la route avec sa charrette et s'installe entre les deux maisons
-function majMarchand(dt){if(!st.f.ferme)return;let o=objs.find(o=>o.k=='marchand');if(!o){if(!veutVendre())return;objs.push(o={k:'marchand',x:20,y:5.2,la:true,g:true,w:1,route:1});annonce('Un marchand arrive !',2000);for(let i=0;i<6;i++)note(i%2?1500:1900,.1,'triangle',.08,i*.14)}
+function majMarchand(dt){if(!st.f.ferme&&!riche())return;let o=objs.find(o=>o.k=='marchand');if(!o){if(!veutVendre())return;objs.push(o={k:'marchand',x:20,y:5.2,la:true,g:true,w:1,route:1});annonce('Un marchand arrive !',2000);for(let i=0;i<6;i++)note(i%2?1500:1900,.1,'triangle',.08,i*.14)}
  if(!o.route)return;const v=3.4*dt;if(o.x>11){o.x=Math.max(11,o.x-v);if(tic%14==0)note(130,.05,'triangle',.08);return}o.y-=v;if(o.y>4)return;o.y=4;o.route=o.w=0;st.f.ferme.march=1;objs.push({k:'etal',x:12,y:4,la:true});pouf(200,74,'#ffe27a',18);SON.porte();tous(()=>{if(!libre(h,h.x,h.y))h.y=88});sauve();annonce('Le marchand est installé',1600)}
 const MARCHAND=perso(0,{k:'#2a2020',h:'#8a4a22',H:'#b06a34',s:'#e8b48a',e:'#2a2020',r:'#f0c04a',t:'#2f7f7a',b:'#f0c04a',p:'#5a3a5a',o:'#33241a'});
 let ailes=0;
@@ -701,7 +704,7 @@ function moulin(){const n=hiver(),X=224;R('#0003',X-2,74,54,8);for(let i=0;i<30;
 // le panier : ce que tu portes, en haut à gauche
 const CHIF=[[7,5,5,5,7],[2,6,2,2,7],[7,1,7,4,7],[7,1,7,1,7],[5,5,7,1,1],[7,4,7,1,7],[7,4,7,5,7],[7,1,1,2,2],[7,5,7,5,7],[7,5,7,1,7]];
 const ICONES={fumier:()=>{R('#6b4a2a',0,5,10,4);R('#6b4a2a',2,2,6,4);R('#d8b85a',2,5,3,1);R('#d8b85a',5,7,3,1)},ble:()=>{for(const a of[0,3,6]){R('#c98f3c',a+1,5,1,5);R('#f0c04a',a,0,3,6);R('#ffe99a',a,1,1,2)}},farine:()=>{R('#fff6e6',1,3,8,7);R('#fff6e6',3,0,4,3);R('#c8252b',2,2,6,1);R('#cbb894',4,5,3,3)},pomme:()=>{R('#e4383f',1,3,8,6);R('#e4383f',2,2,6,8);R('#ffb0a8',2,4,2,2);R('#5a3218',5,0,1,3);R('#7cc05c',6,0,3,2)},oeuf:()=>{R('#fff6e0',2,1,6,8);R('#fff6e0',1,3,8,5);R('#d8c8a8',6,6,2,2)},lait:()=>{R('#b9c3d0',1,3,8,7);R('#b9c3d0',3,0,4,3);R('#fff',2,4,2,5)},or:()=>{R('#a8701c',1,1,8,8);R('#f0c04a',2,0,6,10);R('#f0c04a',0,2,10,6);R('#fff0a0',3,3,2,4)}};
-function dessinePanier(){const F=st.f.ferme;if(!F)return;const l=Object.keys(ICONES).filter(k=>F[k]>0);if(!l.length)return;const larg=l.map(k=>14+String(F[k]).length*8),t=larg.reduce((a,b)=>a+b,4);R('#f0c04a',2,1,t+2,15);R('#2c170c',3,2,t,13);let x=6;l.forEach((k,i)=>{g.save();g.translate(x,3);ICONES[k]();g.restore();[...String(F[k])].forEach((c,j)=>CHIF[c].forEach((b,y)=>{for(let q=0;q<3;q++)if(b>>2-q&1)R('#fff3cf',x+12+j*8+q*2,3+y*2,2,2)}));x+=larg[i]})}
+function dessinePanier(){const F={...st.f.ferme,or:bourse()};const l=Object.keys(ICONES).filter(k=>F[k]>0);if(!l.length)return;const larg=l.map(k=>14+nb(F[k]).length*8),t=larg.reduce((a,b)=>a+b,4);R('#f0c04a',2,1,t+2,15);R('#2c170c',3,2,t,13);let x=6;l.forEach((k,i)=>{g.save();g.translate(x,3);ICONES[k]();g.restore();[...nb(F[k])].forEach((c,j)=>CHIF[c]?.forEach((b,y)=>{for(let q=0;q<3;q++)if(b>>2-q&1)R('#fff3cf',x+12+j*8+q*2,3+y*2,2,2)}));x+=larg[i]})}
 // ---------- La nuit de Noël
 let dodo=0;
 function dors(){const n=monNom(),f=st.f;if(!f.fin)return parle([[n,"Ce n'est pas le moment de dormir. Torsious court toujours."]]);if(age()==3)return parle([[n,"Quelle belle journée... Allez, tout le monde au lit !"]],()=>{mode='nuit';dodo=0;joue('berceuse');annonce('Bonne nuit...',2600)});if(f.noel)return parle([[n,"J'ai trop bien dormi. Et puis, c'est Noël !"]]);
@@ -1033,7 +1036,7 @@ $('nomer').querySelector('form').onsubmit=e=>{e.preventDefault();const s=neuf(qu
 function demarre(s,autre){initSon();moi=0;role=autre?'local':'solo';$('attente').hidden=$('phrases').hidden=true;
  // une partie reprise garde le sac de l'ami (autres) ; les anciennes parties « nom secret » deviennent invisibles
  J=[joueur({...s,...s.f})];cur=0;h=J[0].h;st=lie(s,PERSO);lie(s.f,POUV);souvenirs();if(autre)J.push(nouvelAmi(autre,'ici'));trans=null;fini=0;file=[];$('dit').hidden=true;$('titre').hidden=true;document.activeElement?.blur?.();mode='jeu';entre(s.lieu,s.ex,s.ey);taille();if(s.f.secret&&!s.temps)SON.tresor();
- if(!s.f.lu)parle([...(s.f.secret&&!s.temps?[['Nom légendaire',"Toutes les armes d'Aldric sont à toi ! Touches 1 à 5 pour en changer."],['Nom légendaire',"Et les monstres ne te voient plus ! Le bouton « Invisible » (touche I) active ou coupe ce pouvoir."]]:[]),[monNom(),"Papa n'est pas rentré de la nuit..."],[monNom(),"Tiens, le journal vient d'arriver."]])}
+ if(!s.f.lu)parle([...(s.f.secret&&!s.temps?[['Nom légendaire',"Toutes les armes d'Aldric sont à toi ! Touches 1 à 5 pour en changer."],['Nom légendaire',"Tu as aussi 999 999 pièces d'or, et les monstres ne te voient plus ! Le bouton « Invisible » (touche I) active ou coupe ce pouvoir."]]:[]),[monNom(),"Papa n'est pas rentré de la nuit..."],[monNom(),"Tiens, le journal vient d'arriver."]])}
 function titre(){$('carte').hidden=true;mode='titre';joue(null);$('titre').hidden=false;$('pcont').hidden=!lire()}
 $('cont').onclick=()=>{const s=lire();if(s){if(s.vie<1)s.vie=s.max;demarre(s)}};
 $('retry').onclick=()=>role=='invite'?envoie({t:'retry'}):relance();
@@ -1092,7 +1095,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);acc-=1/60}if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-29-21';
+const VERSION='2026-12-29-22';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
