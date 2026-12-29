@@ -523,8 +523,11 @@ function dessineNuit(){const a=Math.max(0,Math.min(1,dodo<2.2?dodo/.9:(4-dodo)/1
 function deballe(o){const f=st.f,c='cad_'+o.cad,nom=monNom();if(f[c])return parle([[nom,"Le paquet est vide."]]);const n=[0,1,2].filter(i=>f['cad_'+i]).length,X=o.x*T+8,Y=o.y*T+4;
  if(n<2){f[c]=1;SON.tresor();pouf(X,Y,'#ffe27a',16);sauve();hud();return parle(n?[['De la part de Maïa',"Une grande boîte de biscuits en forme de Romlins."],[nom,"Je vais commencer par croquer les oreilles !"]]:[['De la part de Vieux Bastien',"Des moufles rouges, bien chaudes, tricotées à la main."],[nom,"Elles vont avec le foulard de papa !"]])}
  bruit(.2,.12,2500);parle([['Le dernier cadeau',"Scritch, scritch... Le paquet bouge tout seul !"],[nom,"Il y a quelque chose de vivant là-dedans ?!"]],()=>{f[c]=f.hamster=1;const[px,py]=[[-1,0],[0,1],[0,-1],[-1,1],[-2,0]].map(([i,j])=>[o.x+i,o.y+j]).find(([x,y])=>libre({hw:6,hh:3},x*T+8,y*T+11))||[10,5];objs.push({k:'hamster',x:px,y:py,la:true,t:2});SON.tresor();piaule();pouf(px*T+8,py*T+10,'#ffe27a',22);sauve();hud();parle([['Le hamster',"Couic !"],[nom,"Oh ! Un petit hamster ! Qu'il est mignon !"],[nom,"Joyeux Noël, tout le monde. Joyeux Noël, papa."]])})}
-function offreChat(){const n=monNom(),B='Vieux Bastien';parle([[B,"Joyeux Noël ! Approche. J'ai un cadeau pour toi. Attention, il ronronne..."]],()=>{st.f.chat=1;objs.push({k:'chat',x:11.2,y:4.5,la:true,g:true,n:-1});SON.tresor();note(1200,.12,'sawtooth',.05,.7,1900);note(1900,.25,'triangle',.07,.82,1060);pouf(187,82,'#ff9fb0',18);sauve();hud();
- parle([['Le chaton',"Mii !"],[n,"Un petit chaton ! Oh, merci !"],[B,"Il est tout petit, mais il va grandir. Il t'attendra au chaud, dans ta maison."],[B,"Et si l'aventure te manque... Un Grand Loup blanc rôde à l'est de l'orée de la forêt. Le sentier est ouvert."]])})}
+function offreChat(){const n=monNom(),B='Vieux Bastien';parle([[B,"Joyeux Noël ! Approche. J'ai un cadeau pour toi. Attention, il ronronne..."]],()=>{st.f.chat=1;objs.push({k:'chat',x:11.2,y:4.5,la:true,g:true,n:-1,va:[[11.2,5],[5,5],[5,4.2]]});SON.tresor();note(1200,.12,'sawtooth',.05,.7,1900);note(1900,.25,'triangle',.07,.82,1060);pouf(187,82,'#ff9fb0',18);sauve();hud();
+ parle([['Le chaton',"Mii !"],[n,"Un petit chaton ! Oh, merci !"],[B,"Il est tout petit, mais il va grandir. Regarde, il file déjà se mettre au chaud dans ta maison !"],[B,"Et si l'aventure te manque... Un Grand Loup blanc rôde à l'est de l'orée de la forêt. Le sentier est ouvert."]])})}
+// le chaton trotte jusqu'à la porte de la maison, puis il entre
+function rentreChat(dt){const o=objs.find(o=>o.va);if(!o)return;const[x,y]=o.va[0],dx=x-o.x,dy=y-o.y,d=Math.hypot(dx,dy),v=2.6*dt;o.w=1;if(Math.abs(dx)>.1)o.g=dx<0;if(d>v){o.x+=dx/d*v;o.y+=dy/d*v;return}
+ o.x=x;o.y=y;o.va.shift();if(!o.va.length){objs.splice(objs.indexOf(o),1);SON.porte();note(1200,.12,'sawtooth',.05,.1,1900);pouf(88,76,'#ff9fb0',10);annonce('Le chaton est dans ta maison',2200)}}
 const COUIC=["Couic !","Couic couic ! (Il se remplit les joues de graines.)","Scritch, scritch... (Il se frotte le museau.)","Couic ? (Il grimpe dans ta manche. Ça chatouille !)"];
 const piaule=()=>{for(let i=0;i<2;i++)note(2000,.09,'sine',.12,i*.14,2900)};
 function couic(o){vers(o);piaule();parle([['Le hamster',COUIC[o.n%COUIC.length]]])}
@@ -635,6 +638,7 @@ function maj(dt){tic++;if(mode=='jeu'&&!trans&&st.f.fin&&!st.f.carte){st.f.carte
  if(mode=='dodo')return nuitDeNoel(dt);if(mode!='jeu')return;st.temps+=dt;
  if(fini>0){fini-=dt;ens=ens.filter(e=>e.pv>0);if(fini<=0)gagne();return}
  if(gel>0){gel-=dt;return}
+ if(st.lieu=='village')rentreChat(dt);
  if(st.lieu=='maison'){const c=objs.find(o=>o.k=='chien');pour(Math.max(0,c?proche({x:c.x*T,y:c.y*T}):0),()=>majBetes(dt))}
  for(let i=0;i<J.length;i++){pour(i,()=>majHeros(dt));if(mode!='jeu'||trans)return}
  ens.slice().forEach(e=>{const i=proche(e,p=>!p.invisible);e.aveugle=i<0;pour(Math.max(0,i),()=>majEn(e,dt))});majTirs(dt);for(let i=bombes.length;i--;){const b=bombes[i];if((b.t-=dt)<=0){bombes.splice(i,1);explose(b)}}
@@ -798,7 +802,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);acc-=1/60}if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-29-10';
+const VERSION='2026-12-29-11';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
