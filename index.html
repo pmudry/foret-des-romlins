@@ -240,8 +240,8 @@ const coeur=(x,y,v)=>COEUR.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='1')R(v>=
 
 /* ---------- Le monde : 20 x 12 cases par écran ---------- */
 const S={
-maison:{nom:'La maison',base:'i',mus:'calme',porte:['village',88,90],m:[
-"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiiiiqqqiqqIVVV","VVVIqqiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIiiiqqqiiiiiiIVVV","VVVIiiqqqqiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIqiiiiiiiiiiiIVVV","VVVIIIIIIddIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
+maison:{nom:'La maison',base:'i',mus:'calme',porte:['village',88,90],marches:['etage',90,106],m:[
+"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiiiiqqqiqqIVVV","VVVIqqiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIeiiqqqiiiiiiIVVV","VVVIeiqqqqiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIqiiiiiiiiiiiIVVV","VVVIIIIIIddIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
  obj:[{k:'journal',x:10,y:8},{k:'chat',x:12,y:6},{k:'chien',x:13,y:7},{k:'chiot',x:13,y:7},{k:'hamster',x:10,y:5},{k:'chaton',x:11,y:7},
  {k:'lit',x:4,y:3},{k:'lit',x:5,y:3},{k:'lit',x:4,y:4},{k:'lit',x:5,y:4},{k:'commode',x:6,y:3},{k:'sapin',x:14,y:6},{k:'cadeau',x:13,y:5,cad:0},{k:'cadeau',x:15,y:5,cad:1},{k:'cadeau',x:15,y:7,cad:2},
  {k:'detail',x:7,y:2,t:"Le portrait de papa. Il porte son foulard rouge, celui que tu as autour du cou."},{k:'detail',x:8,y:2,t:"Le portrait de papa. Il porte son foulard rouge, celui que tu as autour du cou."},
@@ -250,6 +250,13 @@ maison:{nom:'La maison',base:'i',mus:'calme',porte:['village',88,90],m:[
  {k:'detail',x:13,y:2,t:"Par la fenêtre, on voit la lisière de la forêt.",u:"Par la fenêtre, la forêt est enfin tranquille.",v:"Par la fenêtre, tout est blanc. La neige tombe doucement."},
  {k:'livre',x:14,y:3},{k:'livre',x:15,y:3},
  {k:'detail',x:4,y:9,t:"Une plante en pot. Le chien a encore creusé dans la terre."},{k:'detail',x:8,y:9,t:"Les grandes bottes de papa. Encore trop grandes pour toi."}]},
+etage:{nom:"L'étage",base:'i',mus:'calme',marches:['maison',90,104],m:[
+"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiqqiqiqqqqIVVV","VVVIqqiiiiiiqqqqIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIeiiiiiiiiiiiIVVV","VVVIeiiiiiiiiiiiIVVV","VVVIiiiiiiiiiiqiIVVV","VVVIqiiiiiiiiiiiIVVV","VVVIIIIIIIIIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
+ obj:[{k:'chat',x:12.9,y:1},{k:'chaton',x:12.75,y:2.94},{k:'arbre',x:12,y:4},{k:'arbre',x:13,y:4},{k:'arbre',x:14,y:4},
+ ...[[4,3],[5,3],[4,4],[5,4]].map(([x,y])=>({k:'detail',x,y,t:"Le lit de papa. Son oreiller sent encore le feu de la forge.",u:"Le lit de papa. Dors bien, papa. Le Val est en paix."})),
+ ...[7,8].map(x=>({k:'detail',x,y:3,t:"La malle de papa. Dedans, il y a un vieux casque... et ton tout premier dessin.",u:"La malle de papa. Tu y as rangé le journal, tout au fond."})),
+ {k:'detail',x:10,y:3,t:"Le télescope de papa. On voit la lune... et un château noir, très loin.",u:"Le télescope de papa. Une étoile brille plus fort que les autres. Et si c'était lui ?"},
+ {k:'detail',x:14,y:8,t:"Ton vieux cheval à bascule. Il a gagné mille batailles."},{k:'detail',x:4,y:9,t:"Une pile de coussins. Parfaite pour construire une cabane !"}]},
 village:{nom:'Village du Val',base:'.',mus:'calme',porte:['maison',160,146],l:{e:'foret'},m:[
 "TTTTTTTTTTTTTTTTTTTT","T,.HHHHH.,...HHHHH.T","T..HHHHH..,..HHHHH.T","T..HHHHH.....HHHHH.T","T.,HHdHH...,.HHHHH.T","T....:::::::::::::::","T,...:::::::::::::::","T......::....,.....T","Tfffff.::..~~~~..,.T","T,.,.f.::.~~~~~~...T","T.,.,...,..~~~~.,..T","TTTTTTTTTTTTTTTTTTTT"],
  obj:[{k:'pnj',x:10,y:4,spr:VIEUX,nom:'Vieux Bastien'},{k:'pnj',x:15,y:8,spr:DAME,nom:'Maïa'},{k:'panneau',x:18,y:4,txt:"À l'est : la forêt. Les Romlins y rôdent. N'y va pas les mains vides."}]},
@@ -373,10 +380,11 @@ function arbre(x,y){const X=x*T,Y=y*T,h=hash(x,y),q=h>.6?['#1c4a34','#2a6b40','#
  R('#0003',X+1,Y+12,14,4);R('#3a2114',X+5,Y+9,6,6);R('#7a4a2a',X+6,Y+9,3,6);
  R(q[0],X,Y-3,16,12);R(q[0],X+2,Y-6,12,17);R(q[1],X+1,Y-3,14,10);R(q[1],X+3,Y-5,10,14);R(q[2],X+2,Y-3,10,6);R(q[2],X+4,Y-5,6,3);R(q[3],X+4,Y-3,3,2);R(q[3],X+9,Y,2,2);R(q[0],X+4,Y+4,3,1);R(q[0],X+9,Y+6,3,1);if(salle?.base=='n'){R('#fff',X+3,Y-5,10,3);R('#fff',X+1,Y-3,14,2);R('#fff',X+2,Y-1,3,2);R('#fff',X+9,Y-1,5,2);R('#c9d8e6',X+4,Y+3,5,1)}}
 function pilier(x,y){const X=x*T,Y=y*T;R('#0004',X,Y+12,16,4);R('#1f1a2e',X+1,Y-8,14,23);R('#75698f',X+3,Y-5,10,18);R('#a396bd',X+4,Y-5,3,18);R('#8d80a8',X+2,Y-7,12,3);R('#8d80a8',X+2,Y+11,12,3)}
-function chaume(X,Y,toit){R('#0003',X-2,Y+58,86,8);R('#2c170c',X,Y+22,80,42);R('#e7cf9d',X+2,Y+24,76,38);for(const i of[2,26,52,75])R('#7a4a2a',X+i,Y+24,3,38);R('#7a4a2a',X+2,Y+42,30,3);R('#7a4a2a',X+49,Y+42,29,3);
+function chaume(X,Y,toit,haut){R('#0003',X-2,Y+58,86,8);R('#2c170c',X,Y+22,80,42);R('#e7cf9d',X+2,Y+24,76,38);for(const i of[2,26,52,75])R('#7a4a2a',X+i,Y+24,3,38);R('#7a4a2a',X+2,Y+42,30,3);R('#7a4a2a',X+49,Y+42,29,3);
  for(const i of[9,58]){R('#2c170c',X+i,Y+46,13,11);R('#ffd97a',X+i+1,Y+47,11,9);R('#2c170c',X+i+6,Y+47,1,9)}
  R('#2c170c',X+31,Y+42,18,22);R('#5a3218',X+33,Y+44,14,20);R('#f0c04a',X+44,Y+54,2,2);
- for(let i=0;i<7;i++){const o=Math.max(0,3-i)*3;R('#2c170c',X-5+o,Y-6+i*5,90-2*o,6);R(toit[i%2],X-4+o,Y-5+i*5,88-2*o,4);R(toit[2],X-4+o,Y-5+i*5,88-2*o,1)}
+ if(haut){R('#2c170c',X,Y+4,80,38);R('#e7cf9d',X+2,Y+8,76,32);for(const i of[2,38,75])R('#7a4a2a',X+i,Y+8,3,32);R('#2c170c',X-2,Y+36,84,6);R('#7a4a2a',X-1,Y+37,82,4);R('#a8713f',X-1,Y+37,82,1);for(const i of[13,53]){R('#2c170c',X+i,Y+18,14,13);R('#ffd97a',X+i+1,Y+19,12,11);R('#2c170c',X+i+6,Y+19,2,11);R('#2c170c',X+i-1,Y+31,16,3);R('#c8252b',X+i+1,Y+29,3,2);R('#ff9fb0',X+i+6,Y+29,3,2);R('#c8252b',X+i+10,Y+29,3,2)}Y-=9}
+ for(let i=0;i<(haut?5:7);i++){const o=Math.max(0,3-i)*3;R('#2c170c',X-5+o,Y-6+i*5,90-2*o,6);R(toit[i%2],X-4+o,Y-5+i*5,88-2*o,4);R(toit[2],X-4+o,Y-5+i*5,88-2*o,1)}
  R('#2c170c',X+58,Y-14,11,14);R('#a08a80',X+59,Y-13,9,12)}
 function deco(){let X,Y;
  // au sol : tapis, lumière de la fenêtre, panier, gamelles, paillasson
@@ -395,7 +403,34 @@ function deco(){let X,Y;
  X=64;Y=144;R('#0003',X+1,Y+13,14,2);R('#2c170c',X+3,Y+6,10,9);R('#c0703a',X+4,Y+7,8,7);R('#dd8f55',X+3,Y+6,10,2);R('#246038',X+2,Y-3,12,9);R('#246038',X+5,Y-7,6,6);R('#4d9a4c',X+3,Y-2,4,3);R('#4d9a4c',X+8,Y,4,3);R('#67ae55',X+6,Y-6,3,4);
  X=128;Y=144;for(const a of[0,7]){R('#1c1826',X+a+1,Y+2,6,12);R('#1c1826',X+a+1,Y+10,8,4);R('#6b3f22',X+a+2,Y+3,4,10);R('#8a5a34',X+a+2,Y+3,4,2)}
  X=97;Y=114;R('#0003',X,Y+10,13,3);R('#2c170c',X,Y,13,11);R('#c98a4e',X+1,Y+1,11,5);R('#7a4a2a',X+1,Y+7,2,4);R('#7a4a2a',X+10,Y+7,2,4)}
-function meubles(){deco();let X=4*T,Y=3*T;R('#2c170c',X+1,Y-4,26,35);R('#fff3e0',X+3,Y-2,22,9);R('#c8252b',X+3,Y+8,22,21);R('#e4585a',X+3,Y+8,22,3);
+// l'escalier : il monte à la maison, il descend à l'étage
+function escalier(monte){R('#0003',50,126,32,3);
+ if(monte)for(let i=0;i<6;i++){const x=76-i*5,y=101-i*4;R('#2c170c',x-1,y-1,7,129-y);R(['#e0a868','#d29457','#c48549','#b5773e','#a56a36','#955d2e'][i],x,y,5,17);R('#f0c890',x,y,5,1);R('#7a4a2a',x,y+18,5,109-y);R('#5a3218',x,y+18,1,109-y)}
+ else{R('#2c170c',48,90,34,38);R('#0d0a12',50,92,30,34);for(let i=0;i<5;i++){const x=75-i*5,y=94+i*4;R(['#c48549','#a56a36','#7f5029','#59381d','#352112'][i],x,y,5,126-y);R(['#f0c890','#c48549','#955d2e','#6b4322','#4a2c18'][i],x,y,5,1);R('#0d0a12',x,y+1,1,125-y)}for(const y of[88,125]){R('#2c170c',48,y-1,34,5);R('#a8682e',49,y,32,3);R('#d29457',49,y,32,1)}}
+ for(const y of monte?[118]:[84,121]){R('#2c170c',79,y-1,6,12);R('#f0c04a',80,y,4,3);R('#a8682e',80,y+3,4,7)}}
+function chambre(){let X,Y;escalier(false);
+ // tapis rond et petit train
+ for(const[c,a,b]of[['#26365c',44,25],['#3f6ea8',42,23],['#6fa3d8',30,14],['#3f6ea8',27,12]]){g.fillStyle=c;g.beginPath();g.ellipse(156,116,a,b,0,0,7);g.fill()}
+ for(let i=0;i<26;i++){const a=i/26*6.283;R('#2c170c',156+Math.cos(a)*36-1,116+Math.sin(a)*18-1,3,3)}
+ for(let i=0;i<4;i++){const a=tic/70-i*.27,x=156+Math.cos(a)*36,y=116+Math.sin(a)*18;R('#1c1826',x-5,y-7,10,9);R(['#d8262d','#f0c04a','#4f9a4a','#2c7fc9'][i],x-4,y-6,8,6);R('#1c1826',x-4,y+1,3,2);R('#1c1826',x+1,y+1,3,2);if(!i){R('#1c1826',x-1,y-10,3,4);for(let k=0;k<3;k++){const q=(tic/50+k/3)%1;g.globalAlpha=.8-q*.8;R('#fff',x-1+k,y-11-q*12,2+q*3,2+q*3)}g.globalAlpha=1}}
+ // le lit de papa
+ X=64;Y=48;R('#2c170c',X+1,Y-6,28,37);R('#7a4a2a',X+2,Y-5,26,5);R('#fff3e0',X+3,Y,24,9);R('#2c5f9e',X+3,Y+9,24,20);R('#5a92cf',X+3,Y+9,24,3);for(let i=0;i<3;i++)R('#f0c04a',X+7+i*7,Y+18,2,2);
+ // la malle, et ton premier dessin au mur
+ X=112;R('#0003',X,Y+14,32,3);R('#2c170c',X+1,Y-3,30,18);R('#8a5228',X+2,Y-2,28,7);R('#a8682e',X+2,Y+6,28,8);R('#f0c04a',X+7,Y-2,2,16);R('#f0c04a',X+23,Y-2,2,16);R('#f0c04a',X+14,Y+4,4,4);
+ R('#2c170c',117,20,22,17);R('#fff8e4',118,21,20,15);R('#f0c04a',133,22,3,3);R('#c8252b',121,29,3,5);R('#eebb8c',121,26,3,3);R('#4f9a4a',127,31,2,3);R('#eebb8c',127,28,2,3);R('#c98444',131,31,4,2);
+ // la fenêtre ronde et le télescope
+ X=168;g.fillStyle='#2c170c';g.beginPath();g.arc(X,29,13,0,7);g.fill();g.fillStyle='#d29457';g.beginPath();g.arc(X,29,12,0,7);g.fill();g.save();g.beginPath();g.arc(X,29,10,0,7);g.clip();R('#8fd0f0',X-10,19,20,20);R('#fff',X-9+((tic/50|0)%14),24,6,2);R(hiver()?'#fff':'#3e8440',X-10,34,20,6);R(hiver()?'#c9d8e6':'#246038',X-6,31,4,4);R(hiver()?'#c9d8e6':'#246038',X+3,32,4,3);g.restore();R('#d29457',X-1,19,2,20);R('#d29457',X-10,28,20,2);
+ X=160;R('#0003',X+1,Y+14,15,2);for(const[a,b]of[[3,1],[11,-1]])for(let i=0;i<10;i++)R('#2c170c',X+a+2-b*i*.35,Y+4+i,2,1);R('#2c170c',X+7,Y+3,2,11);g.save();g.translate(X+8,Y+1);g.rotate(-.6);R('#1c1826',-9,-4,20,7);R('#c9a24a',-8,-3,12,5);R('#f0d68a',-8,-3,12,1);R('#8e1a2c',4,-3,2,5);R('#c9a24a',6,-3,4,5);g.restore();
+ // l'arbre à chat
+ R('#0003',200,78,48,4);R('#2c170c',201,72,46,8);R('#8f6fc0',202,73,44,5);R('#b79ae0',202,73,44,1);
+ const corde=(x,a,b)=>{R('#2c170c',x-1,a,8,b-a);for(let y=a;y<b;y++)R(y%3?'#d8b878':'#b08a4c',x,y,6,1)},plat=(x,y,l)=>{R('#2c170c',x-1,y-1,l+2,7);R('#8f6fc0',x,y,l,5);R('#b79ae0',x,y,l,2)};
+ corde(211,32,72);corde(233,48,72);plat(203,31,23);plat(223,47,23);plat(202,62,22);
+ R('#2c170c',226,59,20,14);R('#a98bd8',227,60,18,12);R('#1a0f14',232,63,8,9);const b=Math.round(Math.sin(tic/22)*2);R('#e9d9b0',242,53,1,6);R('#d8262d',240+b,57,4,4);R('#ff9a9a',241+b,57,1,1);
+ // cheval à bascule, coussins, guirlande de fanions
+ X=224;Y=128;const c=Math.sin(tic/40)*.05;g.save();g.translate(X+8,Y+14);g.rotate(c);R('#2c170c',-9,-1,19,3);R('#c8252b',-8,-1,17,1);R('#2c170c',-6,-8,13,8);R('#d8a263',-5,-7,11,4);R('#d8a263',-5,-3,2,3);R('#d8a263',4,-3,2,3);R('#c8252b',-2,-8,5,4);R('#2c170c',4,-15,7,9);R('#d8a263',5,-14,5,7);R('#1c1826',8,-12,1,1);R('#6a3d1f',3,-15,2,8);R('#6a3d1f',-8,-7,2,5);g.restore();
+ X=64;Y=144;for(const[q,a,e]of[['#4f9a4a',8,0],['#f0c04a',3,1],['#e4585a',-2,-1]]){R('#2c170c',X+1+e,Y+a,14,6);R(q,X+2+e,Y+a+1,12,4)}
+ for(let i=0;i<11;i++){const x=66+i*4.6,y=20+Math.sin(i/10*3.14)*5;R('#2c170c',x,y,5,1);if(i%2)R(['#c8252b','#f0c04a','#4f9a4a','#2c7fc9','#e4585a'][i>>1],x+1,y+1,3,4)}}
+function meubles(){deco();escalier(true);let X=4*T,Y=3*T;R('#2c170c',X+1,Y-4,26,35);R('#fff3e0',X+3,Y-2,22,9);R('#c8252b',X+3,Y+8,22,21);R('#e4585a',X+3,Y+8,22,3);
  X=10*T;R('#2c170c',X,Y-22,32,36);R('#8a7f86',X+2,Y-20,28,32);R('#1a0f14',X+6,Y-6,20,18);R('#ff7a22',X+10,Y+1+(tic>>3)%2,12,10);R('#ffe27a',X+13,Y+5,6,6);
  X=14*T;R('#2c170c',X+2,Y-20,24,32);R('#7a4a2a',X+4,Y-18,20,28);R('#2c170c',X+4,Y-8,20,2);R('#2c170c',X+4,Y+1,20,2);['#c8252b','#2c7fc9','#f0c04a','#4f9a4a'].forEach((c,i)=>{R(c,X+5+i*5,Y-15,3,7);R(c,X+19-i*4,Y-5,3,6)});
  X=7*T;Y=6*T;R('#0003',X,Y+28,48,4);R('#2c170c',X,Y,48,28);R('#c98a4e',X+2,Y+1,44,20);R('#8a5228',X+2,Y+21,44,5);R('#e9e4da',X+9,Y+6,10,7);R('#2c7fc9',X+30,Y+7,6,7);R('#fff3e0',X+22,Y+3,3,7);R('#ffb347',X+22,Y-1-(tic>>3)%2,3,4);R('#fff1a0',X+23,Y,1,2);R('#8a5228',X+37,Y+9,8,4);R('#e0a860',X+37,Y+7,8,4);R('#a8682e',X+39,Y+8,1,2);R('#a8682e',X+42,Y+8,1,2);
@@ -447,7 +482,7 @@ const sauve=()=>{if(role=='invite')return;pour(0,()=>{if(J[1]?.clef)(st.autres??
 const elle=(a,b)=>st.qui=='fille'?b:a;
 const monNom=()=>st.nom||elle('Théo','Lina');
 const but=()=>{const f=st.f,a=n=>st.armes.includes(n);
- return f.fin?(f.noel?'':'Torsious est vaincu. ')+(!f.par_b||!f.par_m?'Va parler '+[!f.par_b&&'au Vieux Bastien',!f.par_m&&'à Maïa'].filter(Boolean).join(' et ')+', au village.':f.chat?['Un sentier est ouvert à l\'est de l\'orée de la forêt. Nettoie la colline blanche !','La vieille mine est ouverte, à l\'est de la colline. Prends ton arc.','Le Grand Loup blanc t\'attend au bout de la mine.',!f.printemps?'Le Val est en paix, et Tigre est grand ! Rentre chez toi et va dormir dans ton lit.':f.poisson?'Rentre vite donner le poisson à Tigre !':f.bebe?'Le Val est en paix, et ta maison est pleine d\'amis !':f.nourri?'Tigre ronronne de bonheur. Va dormir : demain, il y aura une surprise !':'C\'est le printemps ! Va pêcher un poisson dans l\'étang du village, pour Tigre.'][age()]:f.hamster?'Joyeux Noël ! Le Vieux Bastien a un cadeau pour toi, au village.':f.noel?"C'est Noël ! Ouvre les trois cadeaux sous le sapin.":f.chiot?'Rentre chez toi et va dormir dans ton lit.':'Rentre à la maison : ton chien Titan a quelque chose à te montrer.'):!f.lu?'Lis le journal posé près de la porte.':!a('epee')?"Entre dans la forêt, à l'est du village. Un coffre y est caché.":!a('arc')?"Coupe les buissons au nord, puis fouille le bois à l'ouest de la clairière.":!f.pont?'Remonte à la rivière, au nord. Vise la cible avec ton arc.':!a('lance')?"Explore la grotte, à l'ouest de la rivière.":!a('marteau')?"Franchis le col à l'est, puis descends au marais.":""+(f.net_cour?'Traverse le château : les forges, puis les cachots mènent à Torsious.':f.net_lac?"Le château est là ! Entre par la grande porte.":"Brise les rochers du col, à l'est, puis traverse les cimes enneigées.")};
+ return f.fin?(f.noel?'':'Torsious est vaincu. ')+(!f.par_b||!f.par_m?'Va parler '+[!f.par_b&&'au Vieux Bastien',!f.par_m&&'à Maïa'].filter(Boolean).join(' et ')+', au village.':f.chat?['Un sentier est ouvert à l\'est de l\'orée de la forêt. Nettoie la colline blanche !','La vieille mine est ouverte, à l\'est de la colline. Prends ton arc.','Le Grand Loup blanc t\'attend au bout de la mine.',!f.printemps?'Le Val est en paix, et Yuki est grand ! Rentre chez toi et va dormir dans ton lit.':f.poisson?'Rentre vite donner le poisson à Yuki !':f.bebe?'Le Val est en paix, et ta maison est pleine d\'amis !':f.nourri?'Yuki ronronne de bonheur. Va dormir : demain, il y aura une surprise !':'C\'est le printemps ! Va pêcher un poisson dans l\'étang du village, pour Yuki.'][age()]:f.hamster?'Joyeux Noël ! Le Vieux Bastien a un cadeau pour toi, au village.':f.noel?"C'est Noël ! Ouvre les trois cadeaux sous le sapin.":f.chiot?'Rentre chez toi et va dormir dans ton lit.':'Rentre à la maison : ton chien Taiyo a quelque chose à te montrer.'):!f.lu?'Lis le journal posé près de la porte.':!a('epee')?"Entre dans la forêt, à l'est du village. Un coffre y est caché.":!a('arc')?"Coupe les buissons au nord, puis fouille le bois à l'ouest de la clairière.":!f.pont?'Remonte à la rivière, au nord. Vise la cible avec ton arc.':!a('lance')?"Explore la grotte, à l'ouest de la rivière.":!a('marteau')?"Franchis le col à l'est, puis descends au marais.":""+(f.net_cour?'Traverse le château : les forges, puis les cachots mènent à Torsious.':f.net_lac?"Le château est là ! Entre par la grande porte.":"Brise les rochers du col, à l'est, puis traverse les cimes enneigées.")};
 function hud(){pour(moi,hudMoi);const p=J[1-moi],B=$('hud2');$('bparle').hidden=!p;B.hidden=!p;if(!p)return;
  B.querySelector('strong').textContent=nomDe(1-moi);const[a,b]=B.querySelectorAll('canvas'),n=p.max/2;a.width=n*11;a.style.width=n*22+'px';into(a,()=>{for(let i=0;i<n;i++)coeur(i*11+1,2,p.vie-i*2)});into(b,()=>{g.clearRect(0,0,32,32);if(p.arme)g.drawImage($('a-'+p.arme).querySelector('canvas'),0,0)});
  B.querySelector('span').textContent=p.h.terre?'À terre ! Va le relever.'.replace('le ',p.qui=='fille'?'la ':'le '):p.arme?NOMS[p.arme]:'Pas encore d\'arme';const v=$('binv2');v.hidden=role!='local'||!p.secret;v.textContent='Invisible : '+(p.invisible?'oui':'non')}
@@ -487,7 +522,7 @@ const PONT=id=>id=='riviere'?'pont':'pont_'+id;
 // après la nuit de Noël, tout ce qui était vert est blanc, et l'étang du village est gelé
 const NIV=['colline','mine','taniere'],age=()=>NIV.filter(k=>st.f['net_'+k]).length;
 const hiver=()=>st.f.noel&&!st.f.printemps;
-const decor=id=>{const s=S[id];if(id=='taniere'&&st.f.net_taniere)return{...s,mus:'neige'};return!hiver()?s:id=='maison'?{...s,mus:'noel'}:s.base!='.'?s:{...s,base:'n',mus:id=='village'?'noel':s.mus}};
+const decor=id=>{const s=S[id];if(id=='taniere'&&st.f.net_taniere)return{...s,mus:'neige'};return!hiver()?s:id=='maison'||id=='etage'?{...s,mus:'noel'}:s.base!='.'?s:{...s,base:'n',mus:id=='village'?'noel':s.mus}};
 function lieuActuel(id){
  const salle=decor(id),map=salle.m.map(r=>[...r].map(c=>hiver()&&S[id].base=='.'?c==','?'.':c=='~'&&id=='village'?'g':c:c)),net=st.f['net_'+id];
  if(id=='foret'&&st.f.chat)for(const[i,j]of[[18,5],[19,5],[16,6],[17,6],[18,6],[19,6]])map[j][i]=':'; // le sentier de l'est
@@ -545,7 +580,7 @@ function devant0(){const am=J.findIndex((p,i)=>i!=cur&&p.h.terre&&Math.hypot(p.h
  return objs.find(o=>o.k=='journal'&&Math.hypot(h.x-o.x*T-8,h.y-o.y*T-8)<20)||objs.filter(o=>BETES[o.k]).map(o=>[Math.hypot(h.x-o.x*T-8,h.y-o.y*T-10),o]).filter(a=>a[0]<22).sort((a,b)=>a[0]-b[0])[0]?.[1]}
 function agit(){if(mode=='nuit'){if(dodo>3&&dodo<FINN-1)dodo=FINN-1;return}if(mode=='dit'){avance();return}if(mode!='jeu'||trans||fini>0||h.terre)return;if(h.peche)return ferre();const o=devant();
  if(o?.k=='ami'){pour(o.i,()=>{h.terre=false;h.inv=2;st.vie=Math.max(2,Math.floor(st.max/4)*2);pouf(h.x,h.y-6,'#ff9fb0',18)});SON.tresor();hud();return}
- if(o&&!h.atk){if(o.k=='journal')return journal(0);if(o.k=='peche')return lanceLigne(o);if(o.k=='chat')return miaou(o);if(o.k=='chaton')return mii(o);if(o.k=='chien')return wouf(o);if(o.k=='chiot')return wif(o);if(o.k=='detail')return parle([[monNom(),hiver()&&o.v||st.f.fin&&o.u||o.t]]);if(o.k=='livre')return litLivre();if(o.k=='lit')return dors();if(o.k=='commode')return parle([[monNom(),st.f.hamster?"Le tiroir d'Hercule. Il y a mis de la paille, et caché trois noisettes.":"Un petit tiroir vide, tout doux. Il est trop petit pour moi."]]);if(o.k=='sapin')return parle([[monNom(),"Il touche presque le plafond ! Ça sent la forêt et le pain d'épices."]]);if(o.k=='cadeau')return deballe(o);if(o.k=='hamster')return couic(o);if(o.k=='panneau')return parle([['Panneau',o.txt]]);if(o.k=='pnj'){if(st.f.fin){st.f[o.nom=='Maïa'?'par_m':'par_b']=1;hud();sauve()}if(st.f.noel&&!st.f.chat&&o.nom!='Maïa')return offreChat();return parle(bavarde(o.nom))}if(o.k=='coffre')return ouvre(o)}
+ if(o&&!h.atk){if(o.k=='journal')return journal(0);if(o.k=='peche')return lanceLigne(o);if(o.k=='chat')return miaou(o);if(o.k=='chaton')return mii(o);if(o.k=='chien')return wouf(o);if(o.k=='chiot')return wif(o);if(o.k=='detail')return parle([[monNom(),hiver()&&o.v||st.f.fin&&o.u||o.t]]);if(o.k=='livre')return litLivre();if(o.k=='arbre')return grimpe();if(o.k=='lit')return dors();if(o.k=='commode')return parle([[monNom(),st.f.hamster?"Le tiroir de Kurumi. Il y a mis de la paille, et caché trois noisettes.":"Un petit tiroir vide, tout doux. Il est trop petit pour moi."]]);if(o.k=='sapin')return parle([[monNom(),"Il touche presque le plafond ! Ça sent la forêt et le pain d'épices."]]);if(o.k=='cadeau')return deballe(o);if(o.k=='hamster')return couic(o);if(o.k=='panneau')return parle([['Panneau',o.txt]]);if(o.k=='pnj'){if(st.f.fin){st.f[o.nom=='Maïa'?'par_m':'par_b']=1;hud();sauve()}if(st.f.noel&&!st.f.chat&&o.nom!='Maïa')return offreChat();return parle(bavarde(o.nom))}if(o.k=='coffre')return ouvre(o)}
  if(!st.arme){if(st.lieu=='foret')note(200,.05);return}
  if(h.atk||h.cd>0)return;h.atk={w:st.arme,t:0,vus:new Set(),fait:false};if(st.arme=='epee'||st.arme=='lance')SON.lame()}
 const ITEM={epee:["L'épée de ton père !","Espace pour frapper. Elle tranche les buissons et renvoie les boules de magie."],arc:["L'arc de ton père !","Touche 2. Ses flèches passent au-dessus de l'eau."],lance:["La lance de ton père !","Touche 3. Elle va loin et traverse les boucliers."],marteau:["Le grand marteau de la forge !","Touche 4. Lent, mais très puissant : il brise les rochers et assomme les plus forts."],bombe:["Un sac de bombes !","Touche 5. Pose-la et recule vite."]};
@@ -553,7 +588,7 @@ function ouvre(o){st.armes.push(o.item);st.armes.sort((a,b)=>ORDRE.indexOf(a)-OR
 // ---------- La nuit de Noël
 let dodo=0;
 function dors(){const n=monNom(),f=st.f;if(!f.fin)return parle([[n,"Ce n'est pas le moment de dormir. Torsious court toujours."]]);if(age()==3)return parle([[n,"Quelle belle journée... Allez, tout le monde au lit !"]],()=>{mode='nuit';dodo=0;joue('berceuse');annonce('Bonne nuit...',2600)});if(f.noel)return parle([[n,"J'ai trop bien dormi. Et puis, c'est Noël !"]]);
- const q=[!f.par_b&&'au Vieux Bastien',!f.par_m&&'à Maïa'].filter(Boolean);if(q.length)return parle([[n,`Avant de dormir, je veux parler ${q.join(' et ')}, au village.`]]);if(!f.chiot)return parle([[n,"Titan me regarde bizarrement. Il veut me montrer quelque chose."]]);
+ const q=[!f.par_b&&'au Vieux Bastien',!f.par_m&&'à Maïa'].filter(Boolean);if(q.length)return parle([[n,`Avant de dormir, je veux parler ${q.join(' et ')}, au village.`]]);if(!f.chiot)return parle([[n,"Taiyo me regarde bizarrement. Il veut me montrer quelque chose."]]);
  parle([[n,"Quelle aventure... Je suis si bien dans mon lit."],[n,"Bonne nuit, papa."]],()=>{mode='dodo';dodo=0;joue(null);[67,64,60,55].forEach((k,i)=>note(f0(k),.7,'sine',.1,i*.45))})}
 // toute la famille dort : l'écran devient noir, sauf autour des lits
 const FINN=24;
@@ -561,9 +596,9 @@ function bonneNuit(dt){const a=dodo;dodo+=dt;if(a<1&&dodo>=1){tous(()=>{h.terre=
  if(dodo<FINN-1&&(a%2.4)>(dodo%2.4))note(46,.9,'sawtooth',.035,0,38); // le chat ronronne
  if(a<6&&dodo>=6)annonce('Appuie sur Espace ou Agir pour te réveiller',3500);
  if(dodo>=FINN){const f=st.f,n=monNom(),neuf1=!f.printemps,neuf2=!neuf1&&f.nourri&&!f.bebe;f.printemps=1;if(neuf2)f.bebe=1;tous(()=>{st.vie=st.max;h.dir=0});entre('maison',104,76);mode='jeu';hud();annonce('Le lendemain matin',2600);
-  if(neuf1)return parle([['Tigre',"Miaou !"],[n,"Il fait jour ! Et... la neige a fondu ! C'est le printemps !"],[n,"L'étang du village n'est plus gelé. Et si j'allais pêcher un poisson pour Tigre ?"]]);
-  if(neuf2){const c=objs.find(o=>o.k=='chat'),z=objs.find(o=>o.k=='chaton');if(c&&z){c.x=8;c.y=5;c.g=true;c.w=0;c.t=3;z.x=9;z.y=5.2;z.g=true;pouf(z.x*T+8,z.y*T+8,'#ff9fb0',20)}SON.tresor();note(1300,.1,'sawtooth',.045,.7,2100);note(2100,.2,'triangle',.06,.8,1200);return parle([['Une toute petite voix',"Mii ! Mii !"],[n,"Oh ! Un petit chaton ! Il est minuscule !"],['Tigre',"Prrrrr... (C'est son petit. Il est très fier.)"],[n,"Bienvenue dans la famille, petit chaton !"]],()=>raconte('chaton'))}
-  parle([['Tigre',"Miaou !"],[monNom(),J.length>1?"Bonjour tout le monde ! On a dormi comme des loirs.":"Bonjour tout le monde ! J'ai dormi comme un loir."]])}}
+  if(neuf1)return parle([['Yuki',"Miaou !"],[n,"Il fait jour ! Et... la neige a fondu ! C'est le printemps !"],[n,"L'étang du village n'est plus gelé. Et si j'allais pêcher un poisson pour Yuki ?"]]);
+  if(neuf2){const c=objs.find(o=>o.k=='chat'),z=objs.find(o=>o.k=='chaton');if(c&&z){c.x=8;c.y=5;c.g=true;c.w=0;c.t=3;z.x=9;z.y=5.2;z.g=true;pouf(z.x*T+8,z.y*T+8,'#ff9fb0',20)}SON.tresor();note(1300,.1,'sawtooth',.045,.7,2100);note(2100,.2,'triangle',.06,.8,1200);return parle([['Une toute petite voix',"Mii ! Mii !"],[n,"Oh ! Un petit chaton ! Il est minuscule !"],['Yuki',"Prrrrr... (C'est son petit. Il est très fier.)"],[n,"Bienvenue dans la famille, petit chaton !"]],()=>raconte('chaton'))}
+  parle([['Yuki',"Miaou !"],[monNom(),J.length>1?"Bonjour tout le monde ! On a dormi comme des loirs.":"Bonjour tout le monde ! J'ai dormi comme un loir."]])}}
 function dessineDormeurs(){const s=(tic>>5)%2,f=st.f;
  // dans le lit : les têtes sur l'oreiller, la couverture qui respire, le chat dessus
  J.forEach((p,i)=>pour(i,()=>{const x=J.length>1?64+i*12:70;g.drawImage(sprites()[0][0],0,0,16,10,x,45,16,10);R('#eebb8c',x+4,50,8,2);R('#5a3218',x+5,51,2,1);R('#5a3218',x+9,51,2,1)}));
@@ -590,20 +625,20 @@ function rentreChat(dt){const o=objs.find(o=>o.va);if(!o)return;const[x,y]=o.va[
  o.x=x;o.y=y;o.va.shift();if(!o.va.length){objs.splice(objs.indexOf(o),1);SON.porte();note(1200,.12,'sawtooth',.05,.1,1900);pouf(88,76,'#ff9fb0',10);annonce('Le chaton est dans ta maison',2200)}}
 const COUIC=["Couic !","Couic couic ! (Il se remplit les joues de graines.)","Scritch, scritch... (Il se frotte le museau.)","Couic ? (Il grimpe dans ta manche. Ça chatouille !)"];
 const piaule=()=>{for(let i=0;i<2;i++)note(2000,.09,'sine',.12,i*.14,2900)};
-function couic(o){if(!st.f.h_hamster)return raconte('hamster',()=>couic(o));vers(o);piaule();parle([['Hercule',COUIC[o.n%COUIC.length]]])}
+function couic(o){if(!st.f.j_hamster)return raconte('hamster',()=>couic(o));vers(o);piaule();parle([['Kurumi',COUIC[o.n%COUIC.length]]])}
 const bavarde=n=>st.f.printemps?[[n,n=='Maïa'?"L'étang a dégelé ! Place-toi au bord, face à l'eau : ça mord bien en ce moment.":"Le printemps, enfin ! Et ton chat, il va bien ? Les chats adorent le poisson, tu sais."]]:st.f.noel?[[n,n=='Maïa'?"Joyeux Noël ! L'étang est gelé : tu peux glisser dessus !":"Joyeux Noël ! Toute cette neige... Je n'avais pas vu ça depuis mes dix ans."]]:st.f.fin?[[n,elle('Tu es rentré ! Tout le Val parle de toi. Il serait fier.','Tu es rentrée ! Tout le Val parle de toi. Il serait fier.')]]:n=='Maïa'?[[n,st.armes.length?"C'est une arme de la forge de ton père, je la reconnais. Fais attention à toi.":"Ton père réparait mes casseroles et refusait toujours que je paie. Il me manque."]]:!st.armes.length?[[n,elle('Mon petit... je suis désolé pour ton père.','Ma petite... je suis désolé pour ton père.')],[n,"Tu veux affronter les Romlins ? Pas les mains vides. Ton père cachait un coffre dans la forêt, à l'est."]]:[[n,"Les Romlins obéissent à Torsious. Son château est au nord-est, derrière des rochers que seul un grand marteau peut briser."],[n,"Quand Torsious tourne sur lui-même, l'acier rebondit. Frappe-le au marteau !"]];
 
 // ---------- Le livre des animaux : un nom et une histoire pour chacun
-const SURNOM={chien:'Titan',chiot:'Rex',hamster:'Hercule',chat:'Tigre',chaton:'Éclair'};
+const SURNOM={chien:'Taiyo',chiot:'Mame',hamster:'Kurumi',chat:'Yuki',chaton:'Momo'};
 const LIVRE={
- chien:["Voici Titan. Un soir de pluie, papa l'a trouvé tout petit, caché sous un buisson.","Au début, il était si petit qu'il dormait dans une botte de papa.","Puis il a grandi, grandi... Il creusait des trous partout dans le jardin !","Aujourd'hui, Titan est un grand chien courageux. Il garde la maison et veille sur toi."],
- chiot:["Voici Rex, le petit de Titan. Il est né pendant ton aventure, bien au chaud dans le panier.","Les premiers jours, il gardait les yeux fermés. Il buvait du lait et il dormait.","Puis il a fait ses premiers pas. Boum ! Il tombait toujours sur le nez.","Maintenant, il court partout derrière Titan. Il veut devenir aussi grand que lui !"],
- hamster:["Voici Hercule. Quand il est né, il était plus petit qu'une noisette !","Il a mangé une graine, puis deux, puis dix... Ses joues sont devenues énormes.","Il a couru des nuits entières dans sa roue pour devenir très fort.","Et la nuit de Noël, il s'est glissé dans un paquet. C'est toi qui l'as ouvert !"],
- chat:["Voici Tigre. Il est né cet automne, dans le foin du grenier du Vieux Bastien.","Il était si petit qu'il dormait dans un bonnet de laine.","Il a appris à marcher, à sauter... et à voler les pelotes de laine !","Maintenant, il est à toi. Plus tu vis d'aventures, plus il grandit !"],
- chaton:["Un matin, au réveil, un tout petit chaton roux t'attendait à côté du lit. Il s'appelle Éclair !"]};
-function raconte(k,cb){st.f['h_'+k]=1;sauve();[72,76,79,84].forEach((n,i)=>note(f0(n),.3,'triangle',.08,i*.13));parle(LIVRE[k].map((t,i)=>["L'histoire "+(/^[HÉ]/.test(SURNOM[k])?"d'":"de ")+SURNOM[k],t,k+i]),cb)}
+ chien:["Voici Taiyo (たいよう), « soleil » en japonais. Papa l'a trouvé un soir de pluie, sous un buisson.","Au début, il était si petit qu'il dormait dans une botte de papa.","Puis il a grandi, grandi... Il creusait des trous partout dans le jardin !","Aujourd'hui, Taiyo est un grand chien courageux. Il garde la maison et veille sur toi."],
+ chiot:["Voici Mame (まめ), « petit haricot » en japonais. C'est le petit de Taiyo, né pendant ton aventure.","Les premiers jours, il gardait les yeux fermés. Il buvait du lait et il dormait.","Puis il a fait ses premiers pas. Boum ! Il tombait toujours sur le nez.","Maintenant, il court partout derrière Taiyo. Il veut devenir aussi grand que lui !"],
+ hamster:["Voici Kurumi (くるみ), « noix » en japonais. Bébé, il était plus petit qu'une noisette !","Il a mangé une graine, puis deux, puis dix... Ses joues sont devenues énormes.","Il a couru des nuits entières dans sa roue pour devenir très fort.","Et la nuit de Noël, il s'est glissé dans un paquet. C'est toi qui l'as ouvert !"],
+ chat:["Voici Yuki (ゆき), « neige » en japonais. Il est né dans le grenier du Vieux Bastien.","Il était si petit qu'il dormait dans un bonnet de laine.","Il a appris à marcher, à sauter... et à voler les pelotes de laine !","Maintenant, il est à toi. Plus tu vis d'aventures, plus il grandit !"],
+ chaton:["Un matin, un tout petit chaton roux t'attendait à côté du lit. C'est Momo (もも), « pêche » en japonais !"]};
+function raconte(k,cb){st.f['j_'+k]=1;sauve();[72,76,79,84].forEach((n,i)=>note(f0(n),.3,'triangle',.08,i*.13));parle(LIVRE[k].map((t,i)=>["L'histoire de "+SURNOM[k],t,k+i]),cb)}
 // tes animaux, dans l'ordre où tu les as eus ; ceux dont tu n'as pas encore vu l'histoire
-const miens=()=>Object.keys(LIVRE).filter(k=>k=='chien'||k!='chaton'&&st.f[k]||k=='chaton'&&st.f.bebe),inconnus=()=>miens().filter(k=>!st.f['h_'+k]);
+const miens=()=>Object.keys(LIVRE).filter(k=>k=='chien'||k!='chaton'&&st.f[k]||k=='chaton'&&st.f.bebe),inconnus=()=>miens().filter(k=>!st.f['j_'+k]);
 function raconteTout(){const k=inconnus()[0];if(k)raconte(k,raconteTout)}
 let page=0;
 function litLivre(){const l=miens(),k=l[page++%l.length];parle([[monNom(),"Le livre de mes animaux ! Voyons cette page..."]],()=>raconte(k,()=>{if(l.length>1)annonce('Relis le livre pour voir un autre animal',2600)}))}
@@ -642,27 +677,27 @@ function dessinePage(f){g.fillStyle='#0d0a12d8';g.fillRect(0,0,W,H);R('#4a2818',
 // Le chat : il se promène, s'assoit, et répond quand on lui parle
 const MIAOU=["Miaou !","Mrrrou... miaou ?","Prrr... prrr... prrr...","Miaou ! (Il frotte sa tête contre le foulard rouge.)"];
 const MII=["Mii !","Miii... (Il s'endort dans ta main.)","Mii mii ! (Il attaque ton lacet.)"],JEUNE=["Miaou !","Mrrrou ! (Il a grimpé jusqu'en haut du sapin.)","Prrr... prrr..."];
-function mii(o){if(!st.f.h_chaton)return raconte('chaton',()=>mii(o));vers(o);note(1300,.1,'sawtooth',.045,0,2100);note(2100,.2,'triangle',.06,.1,1200);parle([['Éclair',["Mii !","Mii mii ! (Il attrape la queue de Tigre.)","Miii... (Il bâille. Il est minuscule.)"][o.n%3]]])}
+function mii(o){if(!st.f.j_chaton)return raconte('chaton',()=>mii(o));vers(o);note(1300,.1,'sawtooth',.045,0,2100);note(2100,.2,'triangle',.06,.1,1200);parle([['Momo',["Mii !","Mii mii ! (Il attrape la queue de Yuki.)","Miii... (Il bâille. Il est minuscule.)"][o.n%3]]])}
 const ronron=()=>{for(let i=0;i<14;i++)note(i%2?58:46,.12,'sawtooth',.08,i*.12)};
 // ---------- La pêche dans l'étang, au printemps
-function lanceLigne(o){if(st.f.poisson)return parle([[monNom(),"J'ai déjà un poisson. Vite, Tigre attend !"]]);h.mv=false;h.peche={e:'attend',t:rnd(3.6,1.4),x:o.x*T+8,y:o.y*T+8};SON.lame();note(300,.15,'sine',.1,.2,120);pouf(h.peche.x,h.peche.y,'#bfe4f5',6);if(!st.f.nourri)annonce('Attends que le bouchon plonge...',1800)}
+function lanceLigne(o){if(st.f.poisson)return parle([[monNom(),"J'ai déjà un poisson. Vite, Yuki attend !"]]);h.mv=false;h.peche={e:'attend',t:rnd(3.6,1.4),x:o.x*T+8,y:o.y*T+8};SON.lame();note(300,.15,'sine',.1,.2,120);pouf(h.peche.x,h.peche.y,'#bfe4f5',6);if(!st.f.nourri)annonce('Attends que le bouchon plonge...',1800)}
 function majPeche(dt,bouge){const q=h.peche;q.t-=dt;q.n=(q.n??0)+dt;if(bouge&&q.n>.5){h.peche=null;return}
  if(q.t<=0){if(q.e=='attend'){q.e='mord';q.t=1.2;note(180,.18,'sine',.2,0,70);note(760,.09,'square',.06,.05);pouf(q.x,q.y,'#fff',9)}else{q.e='attend';q.t=rnd(3,1.2);annonce('Raté ! Il va revenir...',1300)}}}
 function ferre(){const q=h.peche;if(q.n<.3)return;h.peche=null;if(q.e!='mord'){annonce('Trop tôt ! Attends le « ! »',1500);SON.feuille();return}
  st.f.poisson=1;h.leve='poisson';SON.tresor();pouf(q.x,q.y,'#bfe4f5',18);sauve();hud();parle([[monNom(),"Je l'ai ! Un beau petit poisson !"],[monNom(),"Je connais quelqu'un qui va se régaler..."]],()=>{h.leve=null})}
-function regale(o){const f=st.f,n=monNom();vers(o);f.poisson=0;f.nourri=1;note(620,.16,'sawtooth',.06,0,1050);sauve();hud();parle([['Tigre',"Miaou ?! (Ses yeux brillent. Il a senti le poisson !)"],['Tigre',"Miam, miam, miam..."]],()=>{ronron();for(let i=0;i<3;i++)pouf(o.x*T+8,o.y*T,'#ff9fb0',8);parle([['Tigre',"Prrrrr... prrrrr... prrrrr... (Il se frotte contre toi et ronronne très fort.)"],...f.bebe?[]:[[n,"Il a l'air si heureux ! Bon, il se fait tard. Au lit !"]]])})}
-function miaou(o){if(!st.f.h_chat)return raconte('chat',()=>miaou(o));if(st.f.poisson)return regale(o);const n=age();if(n<3){vers(o);const f=n?1.35:1.9;note(620*f,.12,'sawtooth',.05,0,1000*f);note(1000*f,.25,'triangle',.07,.11,560*f);const l=n?JEUNE:MII;return parle([['Tigre',l[o.n%l.length]]])}const t=MIAOU[(o.n=(o.n??-1)+1)%MIAOU.length];o.g=h.x<o.x*T+8;o.w=0;o.t=1.5;if(t[0]=='P')for(let i=0;i<9;i++)note(i%2?62:48,.09,'sawtooth',.07,i*.1);else{note(620,.16,'sawtooth',.06,0,1050);note(1050,.34,'sawtooth',.06,.15,480);note(1240,.3,'triangle',.05,.15,560)}pouf(o.x*T+8,o.y*T,'#ff9fb0',7);parle([['Tigre',t]])}
+function regale(o){const f=st.f,n=monNom();vers(o);f.poisson=0;f.nourri=1;note(620,.16,'sawtooth',.06,0,1050);sauve();hud();parle([['Yuki',"Miaou ?! (Ses yeux brillent. Il a senti le poisson !)"],['Yuki',"Miam, miam, miam..."]],()=>{ronron();for(let i=0;i<3;i++)pouf(o.x*T+8,o.y*T,'#ff9fb0',8);parle([['Yuki',"Prrrrr... prrrrr... prrrrr... (Il se frotte contre toi et ronronne très fort.)"],...f.bebe?[]:[[n,"Il a l'air si heureux ! Bon, il se fait tard. Au lit !"]]])})}
+function miaou(o){if(!st.f.j_chat)return raconte('chat',()=>miaou(o));if(st.f.poisson)return regale(o);const n=age();if(n<3){vers(o);const f=n?1.35:1.9;note(620*f,.12,'sawtooth',.05,0,1000*f);note(1000*f,.25,'triangle',.07,.11,560*f);const l=n?JEUNE:MII;return parle([['Yuki',l[o.n%l.length]]])}const t=MIAOU[(o.n=(o.n??-1)+1)%MIAOU.length];o.g=h.x<o.x*T+8;o.w=0;o.t=1.5;if(t[0]=='P')for(let i=0;i<9;i++)note(i%2?62:48,.09,'sawtooth',.07,i*.1);else{note(620,.16,'sawtooth',.06,0,1050);note(1050,.34,'sawtooth',.06,.15,480);note(1240,.3,'triangle',.05,.15,560)}pouf(o.x*T+8,o.y*T,'#ff9fb0',7);parle([['Yuki',t]])}
 const WOUF=["Wouf !","Wouf wouf ! (Il remue la queue.)","Waf ! (Il te tend la patte.)","Wouuuf... (Il se couche sur le dos : il veut des caresses.)"],WIF=["Wif !","Wif wif ! (Il mordille ton lacet.)","Wif... (Il s'endort une seconde, puis repart.)"];
 const aboie=(f,n=2)=>{for(let i=0;i<n;i++){note(f,.13,'sawtooth',.11,i*.2,f*.42);note(f*.5,.1,'square',.06,i*.2,f*.25)}};
 const vers=o=>{o.g=h.x<o.x*T+8;o.w=0;o.t=1.5;o.n=(o.n??-1)+1;pouf(o.x*T+8,o.y*T,'#ff9fb0',7)};
-function wouf(o){if(!st.f.h_chien)return raconte('chien',()=>wouf(o));vers(o);aboie(330);const nom=monNom();
+function wouf(o){if(!st.f.j_chien)return raconte('chien',()=>wouf(o));vers(o);aboie(330);const nom=monNom();
  // surprise : une fois Torsious vaincu, le chien présente son chiot
- if(st.f.fin&&!st.f.chiot)return parle([['Titan',"Wouf ! Wouf wouf ! (Il se pousse et regarde derrière lui.)"],[nom,"Qu'est-ce que tu caches là ?"]],()=>{st.f.chiot=1;const c=o.g?1:-1,[px,py]=[[c,.2],[0,.8],[0,-.8],[-c,.2],[0,0]].map(([i,j])=>[o.x+i,o.y+j]).find(([x,y])=>y<9&&libre({hw:6,hh:3},x*T+8,y*T+11));objs.push({k:'chiot',x:px,y:py,la:true,g:!o.g,n:-1});SON.tresor();aboie(820,2);pouf(px*T+8,py*T+8,'#ffe27a',18);sauve();hud();parle([['Le chiot',"Wif !"],[nom,"Oh ! Un petit chiot ! Bienvenue dans la famille, toi."]],()=>raconte('chiot'))});
- parle([['Titan',WOUF[o.n%WOUF.length]]])}
-function wif(o){if(!st.f.h_chiot)return raconte('chiot',()=>wif(o));vers(o);aboie(820);parle([['Rex',WIF[o.n%WIF.length]]])}
+ if(st.f.fin&&!st.f.chiot)return parle([['Taiyo',"Wouf ! Wouf wouf ! (Il se pousse et regarde derrière lui.)"],[nom,"Qu'est-ce que tu caches là ?"]],()=>{st.f.chiot=1;const c=o.g?1:-1,[px,py]=[[c,.2],[0,.8],[0,-.8],[-c,.2],[0,0]].map(([i,j])=>[o.x+i,o.y+j]).find(([x,y])=>y<9&&libre({hw:6,hh:3},x*T+8,y*T+11));objs.push({k:'chiot',x:px,y:py,la:true,g:!o.g,n:-1});SON.tresor();aboie(820,2);pouf(px*T+8,py*T+8,'#ffe27a',18);sauve();hud();parle([['Le chiot',"Wif !"],[nom,"Oh ! Un petit chiot ! Bienvenue dans la famille, toi."]],()=>raconte('chiot'))});
+ parle([['Taiyo',WOUF[o.n%WOUF.length]]])}
+function wif(o){if(!st.f.j_chiot)return raconte('chiot',()=>wif(o));vers(o);aboie(820);parle([['Mame',WIF[o.n%WIF.length]]])}
 const BETES={chat:1,chien:1,chiot:1,hamster:1,chaton:1};
 // avance une bête dans la direction a ; rend false si un meuble la bloque
-function trotte(o,a,v,dt){const e={x:o.x*T+8,y:o.y*T+11,hw:6,hh:3},vx=Math.cos(a),vy=Math.sin(a),bas=e.y+vy>9.4*T;const ok=bouge(e,vx*v*dt,bas?0:vy*v*dt);if(Math.abs(vx)>.2)o.g=vx<0;o.x=(e.x-8)/T;o.y=(e.y-11)/T;o.w=1;return ok&&!bas}
+function trotte(o,a,v,dt){const e={x:o.x*T+8,y:o.y*T+11,hw:6,hh:3},vx=Math.cos(a),vy=Math.sin(a),bas=e.y+vy>9.4*T;const ok=bouge(e,vx*v*dt,bas?0:vy*v*dt);if(tu(e.x-6,e.y)=='e'){o.g=false;return false}if(Math.abs(vx)>.2)o.g=vx<0;o.x=(e.x-8)/T;o.y=(e.y-11)/T;o.w=1;return ok&&!bas}
 function flane(o,dt){o.t=(o.t??1)-dt;if(o.t<=0){o.w=o.w?0:1;o.t=rnd(2.2,.8);o.a=rnd(6.28)}if(o.w&&!trotte(o,o.a??0,24,dt))o.a+=2}
 let jeuB={t:5,on:false};
 function suitB(o,x,y,v,dt,pres){const dx=x-o.x*T-8,dy=y-o.y*T-11;if(Math.hypot(dx,dy)<pres){o.w=0;return true}if(o.det>0){o.det-=dt;trotte(o,o.da,v,dt)}else if(!trotte(o,Math.atan2(dy,dx),v,dt)){const e=o.x+o.y;if(Math.abs(e-(o.av??9))<.02){o.det=.45;o.da=Math.atan2(dy,dx)+(Math.random()<.5?1.5:-1.5)}o.av=e}return false}
@@ -673,6 +708,15 @@ function majBetes(dt){const c=objs.find(o=>o.k=='chat'),d=objs.find(o=>o.k=='chi
   if(!trotte(fuit,fuit.a??0,54,dt))fuit.a+=1.9;if(suitB(suit,fuit.x*T+8,fuit.y*T+11,50,dt,15)&&tic%24==0)pouf((c.x+d.x)*T/2+8,Math.min(c.y,d.y)*T,'#ff9fb0',3)}
  else{if(c)flane(c,dt);const l=Math.hypot(h.x-d.x*T-8,h.y-d.y*T-11);if(l<95&&l>26&&!(d.las>0)){suitB(d,h.x,h.y,42,dt,24);if((d.f=(d.f??0)+dt)>5){d.f=0;d.las=5;d.t=.5}}else{d.las=(d.las??0)-dt;l<=26?d.w=0:flane(d,dt)}}
  if(p)suitB(p,d.x*T+8+(d.g?14:-14),d.y*T+12,jeuB.on?46:38,dt,9)}
+
+// ---------- L'arbre à chat, à l'étage : on saute de plateau en plateau
+const PERCHE=[[12.9,1],[14.1,1.94],[12.75,2.94]];
+function saute(o,p){const[c,d]=p<0?[rnd(13.5,11.5),5.2]:PERCHE[p];o.p=p;o.s={a:o.x,b:o.y,c,d,t:0};o.g=c<o.x;o.w=1;o.r=p<0?rnd(8,5):rnd(9,4);note(500,.09,'sine',.05,0,900)}
+function majArbre(dt){for(const k of['chat','chaton']){const o=objs.find(o=>o.k==k);if(!o)continue;const q=objs.find(q=>q!=o&&(q.k=='chat'||q.k=='chaton')),pris=i=>q&&(q.p??(q.k=='chat'?0:2))==i;o.p??=k=='chat'?0:2;o.r??=rnd(5,2);
+ if(o.s){const s=o.s,t=s.t=Math.min(1,s.t+dt/.5);o.x=s.a+(s.c-s.a)*t;o.y=s.b+(s.d-s.b)*t-Math.sin(t*Math.PI)*.8;if(t==1){o.s=null;o.w=0;o.t=1}continue}
+ o.r-=dt;if(o.p<0){if(o.r>0)flane(o,dt);else if(!pris(2)&&(suitB(o,214,95,42,dt,16)||o.r<-5))saute(o,2);else if(pris(2))flane(o,dt)}
+ else if(o.r<=0){const l=[o.p-1,o.p+1].filter(i=>i>=0&&i<3&&!pris(i));if(o.p==2)l.push(-1);if(l.length)saute(o,l[Math.random()*l.length|0]);else o.r=2}}}
+function grimpe(){const c=objs.find(o=>o.k=='chat');if(!c)return parle([[monNom(),"Un arbre plein de corde et de coussins. On dirait qu'il attend quelqu'un..."]]);if(st.f.poisson||c.p>=0||c.s)return miaou(c);parle([[monNom(),"L'arbre à chat de Yuki. Ses griffes l'adorent !"]])}
 
 /* ---------- Mise à jour ---------- */
 function majHeros(dt){h.inv-=dt;h.cd-=dt;if(h.terre){h.mv=false;return}const K_=cur?J[cur].K:K,tac_=cur?J[cur].tac:tac;let x=0,y=0;if(K_.has('g'))x--;if(K_.has('d'))x++;if(K_.has('h'))y--;if(K_.has('b'))y++;if(tac_){x=tac_[0];y=tac_[1]}
@@ -698,6 +742,7 @@ function majHeros(dt){h.inv-=dt;h.cd-=dt;if(h.terre){h.mv=false;return}const K_=
  for(let i=drops.length;i--;){const d=drops[i];d.t+=dt;if(d.t>.3&&Math.hypot(d.x-h.x,d.y-h.y)<13){drops.splice(i,1);if(d.k=='vie')tous(plusVie);else{st.vie=Math.min(st.max,st.vie+2);SON.coeur();hud()}}else if(d.t>12&&d.k!='vie')drops.splice(i,1)}
  const c=objs.find(o=>o.k=='vie'&&o.la&&Math.hypot(o.x*T+8-h.x,o.y*T+8-h.y)<14);if(c){objs.splice(objs.indexOf(c),1);st.f['vie_'+st.lieu]=1;tous(plusVie);sauve()}
  if(tu(h.x,h.y-2)=='d'){if(st.lieu=='maison'&&!st.f.lu){h.y=9*T+8;return parle([[monNom(),"Quelqu'un a glissé le journal sous la porte. Je devrais le lire avant de sortir."]])}SON.porte();return passe(...salle.porte,0,0)}
+ if(salle.marches&&tu(h.x,h.y)=='e'){[0,1,2,3].forEach(i=>note(salle.marches[0]=='etage'?170+i*30:260-i*30,.08,'square',.06,i*.09));return passe(...salle.marches,0,0)}
  const va=(c,x,y,dx,dy)=>{const l=salle.l?.[c];if(!l)return;Array.isArray(l)?passe(...l,0,0):passe(l,x,y,dx,dy)};
  if(h.x<1)va('w',W-9,h.y,-1,0);else if(h.x>W-1)va('e',9,h.y,1,0);else if(h.y<1)va('n',h.x,H-9,0,-1);else if(h.y>H-1)va('s',h.x,9,0,1);
  h.x=Math.max(0,Math.min(W,h.x));h.y=Math.max(0,Math.min(H,h.y))}
@@ -757,7 +802,7 @@ function maj(dt){tic++;if(mode=='jeu'&&!trans&&st.f.fin&&st.f.carte&&st.lieu=='m
  if(fini>0){fini-=dt;ens=ens.filter(e=>e.pv>0);if(fini<=0)gagne();return}
  if(gel>0){gel-=dt;return}
  if(st.lieu=='village')rentreChat(dt);
- if(st.lieu=='maison'){const c=objs.find(o=>o.k=='chien');pour(Math.max(0,c?proche({x:c.x*T,y:c.y*T}):0),()=>majBetes(dt))}
+ if(st.lieu=='etage')majArbre(dt);if(st.lieu=='maison'){const c=objs.find(o=>o.k=='chien');pour(Math.max(0,c?proche({x:c.x*T,y:c.y*T}):0),()=>majBetes(dt))}
  for(let i=0;i<J.length;i++){pour(i,()=>majHeros(dt));if(mode!='jeu'||trans)return}
  ens.slice().forEach(e=>{const i=proche(e,p=>!p.invisible);e.aveugle=i<0;pour(Math.max(0,i),()=>majEn(e,dt))});majTirs(dt);for(let i=bombes.length;i--;){const b=bombes[i];if((b.t-=dt)<=0){bombes.splice(i,1);explose(b)}}
  const n=ens.length;ens=ens.filter(e=>e.pv>0);if(n&&!ens.length&&st.lieu!='trone')nettoye();
@@ -823,9 +868,9 @@ function dessineE(e){const dos=e.dir==1&&SP[e.k].u;let f=(dos?SP[e.k].u:SP[e.k].
  if(e.k=='brute'){g.save();g.translate(e.x+12,e.y-4);g.rotate(e.e=='masse'?-1.2+(.65-e.t)*2:.5);R('#2c170c',-3,-24,8,26);R('#8a5228',-2,-23,6,24);R('#b9c3d0',-4,-19,3,3);R('#b9c3d0',4,-14,3,3);g.restore()}
  if(e.e=='sonne'||e.stun>.3)for(let i=0;i<3;i++)R('#ffe27a',e.x+Math.cos(tic/8+i*2.1)*9,Y-3+Math.sin(tic/8+i*2.1)*3,2,2)}
 function scene(){const f=(tic>>4)%3;map.forEach((r,y)=>r.forEach((c,x)=>c!='T'&&c!='P'&&c!='H'&&c!='q'?tuile(c,x,y,f,salle.base):sol(salle.base,x,y)));
- if(st.lieu=='maison')meubles();
+ if(st.lieu=='maison')meubles();if(st.lieu=='etage')chambre();
  const L=[];map.forEach((r,y)=>r.forEach((c,x)=>{if(c=='T')L.push([y*T+13,()=>arbre(x,y)]);if(c=='P')L.push([y*T+13,()=>pilier(x,y)])}));
- if(st.lieu=='village'){L.push([5*T-6,()=>chaume(48,16,hiver()?['#f4f8fb','#d9e5ee','#fff']:['#b0443a','#9a352f','#d2685a'])],[5*T-6,()=>chaume(208,16,hiver()?['#f4f8fb','#d9e5ee','#fff']:['#c98f3c','#b27a2c','#e8b766'])])}
+ if(st.lieu=='village'){L.push([5*T-6,()=>chaume(48,16,hiver()?['#f4f8fb','#d9e5ee','#fff']:['#b0443a','#9a352f','#d2685a'],1)],[5*T-6,()=>chaume(208,16,hiver()?['#f4f8fb','#d9e5ee','#fff']:['#c98f3c','#b27a2c','#e8b766'])])}
  if(st.lieu=='mine')map.forEach((r,y)=>r.forEach((c,x)=>{if(c=='#'&&hash(x*3,y*7)>.72){const X=x*T+4,Y=y*T+2,q=['#6fd0ff','#c79be0','#7be0c0'][x%3];R('#1b2740',X,Y+2,9,11);R(q,X+1,Y+4,3,8);R(q,X+4,Y+1,2,11);R(q,X+6,Y+6,2,6);R('#fff',X+4,Y+2,1,4);if((tic>>4)%9==(x+y)%9)R('#fff',X+6,Y+3,2,2)}}));
  if(st.lieu=='trone')L.push([44,()=>{R('#160a1c',146,24,28,30);R('#c9a24a',148,20,24,30);R('#7c1230',151,24,18,22);R('#c9a24a',146,16,5,8);R('#c9a24a',169,16,5,8)}]);
  const dort=mode=='nuit'&&dodo>=1;objs.forEach(o=>o.la&&!(dort&&BETES[o.k])&&L.push([o.k=='journal'?0:o.y*T+12,()=>objet(o)]));
@@ -872,8 +917,8 @@ $('cont').onclick=()=>{const s=lire();if(s){if(s.vie<1)s.vie=s.max;demarre(s)}};
 $('retry').onclick=()=>role=='invite'?envoie({t:'retry'}):relance();
 function relance(){$('mort').hidden=true;tous(()=>{st.vie=st.max;h.terre=false;h.inv=1.5});mode='jeu';entre(st.lieu,st.ex,st.ey);document.activeElement?.blur()}
 // ---------- La carte, offerte à la fin : seulement les lieux déjà explorés
-const PLAN={trone:[5,0],cachots:[5,1],forges:[5,2],hall:[5,3],grotte:[0,4],riviere:[1,4],montagne:[2,4],neige:[3,4],lac:[4,4],cour:[5,4],profonde:[0,5],clairiere:[1,5],marais:[2,5],jardin:[3,5],village:[0,6],foret:[1,6],colline:[2,6],mine:[3,6],taniere:[4,6],maison:[0,7]};
-const CHEMINS='foret colline,colline mine,mine taniere,maison village,village foret,foret clairiere,clairiere profonde,clairiere riviere,riviere grotte,riviere montagne,montagne marais,marais jardin,marais clairiere,montagne neige,neige lac,lac cour,cour hall,hall forges,forges cachots,cachots trone'.split(',').map(c=>c.split(' '));
+const PLAN={trone:[5,0],cachots:[5,1],forges:[5,2],hall:[5,3],grotte:[0,4],riviere:[1,4],montagne:[2,4],neige:[3,4],lac:[4,4],cour:[5,4],profonde:[0,5],clairiere:[1,5],marais:[2,5],jardin:[3,5],village:[0,6],foret:[1,6],colline:[2,6],mine:[3,6],taniere:[4,6],maison:[0,7],etage:[1,7]};
+const CHEMINS='foret colline,colline mine,mine taniere,maison etage,maison village,village foret,foret clairiere,clairiere profonde,clairiere riviere,riviere grotte,riviere montagne,montagne marais,marais jardin,marais clairiere,montagne neige,neige lac,lac cour,cour hall,hall forges,forges cachots,cachots trone'.split(',').map(c=>c.split(' '));
 // anciennes parties : on retrouve les lieux visités grâce aux traces laissées
 function souvenirs(){const f=st.f;if(Object.keys(f).some(k=>k.startsWith('vu_')))return;const v=['maison',st.lieu],a=x=>!f.secret&&st.armes.includes(x);
  for(const id in S)if(f['net_'+id]||f['vie_'+id]||f[PONT(id)]||Object.keys(st.casse).some(k=>k.startsWith(id)))v.push(id);
@@ -886,7 +931,7 @@ function dessineCarte(){const c=$('vuecarte').firstChild,LA=344,HA=256,X=id=>24+
   for(const id of ids){const a=X(id),b=Y(id);x.fillStyle=vu(id)?'#6b3f22':'#1c3a2d';x.fillRect(a-5,b-5,330,242);x.textBaseline='middle';
    if(!vu(id)){x.fillStyle='#3f6653';x.font='110px VT323,monospace';x.textAlign='center';x.fillText('?',a+160,b+118);continue}
    x.fillStyle='#ecd7a4';x.fillRect(a,b,320,40);x.fillStyle='#2c170c';x.font='36px VT323,monospace';x.textAlign='left';x.fillText(S[id].nom,a+8,b+21,304);
-   ({map,objs}=lieuActuel(id));salle={...decor(id),sombre:0};st.lieu=id;x.save();x.beginPath();x.rect(a,b+40,320,192);x.clip();x.translate(a,b+40);scene();x.restore()}
+   ({map,objs}=lieuActuel(id));if(id=='etage')objs=objs.filter(o=>!BETES[o.k]);salle={...decor(id),sombre:0};st.lieu=id;x.save();x.beginPath();x.rect(a,b+40,320,192);x.clip();x.translate(a,b+40);scene();x.restore()}
  }finally{st.lieu=ici;[map,objs,ens,tirs,eff,drops,bombes,salle,mode,g]=garde;J.forEach((p,i)=>[p.h.x,p.h.y]=pos[i])}
  const a=X(st.lieu),b=Y(st.lieu);x.strokeStyle='#c8252b';x.lineWidth=8;x.strokeRect(a-5,b-5,330,242);
  for(const i of vus()){const p=J[i].h;x.fillStyle='#fff';x.fillRect(a+p.x-11,b+36+p.y-11,22,22);x.fillStyle='#c8252b';x.fillRect(a+p.x-7,b+36+p.y-7,14,14)}
@@ -925,7 +970,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);acc-=1/60}if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-29-16';
+const VERSION='2026-12-29-17';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
