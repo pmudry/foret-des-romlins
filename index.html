@@ -566,7 +566,8 @@ $('nomer').querySelector('form').onsubmit=e=>{e.preventDefault();const s=neuf(qu
  // nom secret : toutes les armes dès le début
  if(/^b?iboule?2015$/.test(n.toLowerCase().replace(/\s/g,''))){s.armes=[...ORDRE];s.arme='epee';s.f.secret=s.f.invisible=1}
  $('nomer').hidden=true;demarre(s)};
-function demarre(s){initSon();st=s;h={x:0,y:0,hw:5,hh:4,dir:0,an:0,inv:0,cd:0,kx:0,ky:0};trans=null;fini=0;file=[];$('dit').hidden=true;$('titre').hidden=true;document.activeElement?.blur?.();mode='jeu';entre(s.lieu,s.ex,s.ey);taille();if(s.f.secret&&!s.temps)SON.tresor();
+function demarre(s){initSon();if(s.f.secret)s.f.invisible??=1; // anciennes parties « nom secret »
+ st=s;h={x:0,y:0,hw:5,hh:4,dir:0,an:0,inv:0,cd:0,kx:0,ky:0};trans=null;fini=0;file=[];$('dit').hidden=true;$('titre').hidden=true;document.activeElement?.blur?.();mode='jeu';entre(s.lieu,s.ex,s.ey);taille();if(s.f.secret&&!s.temps)SON.tresor();
  if(!s.f.lu)parle([...(s.f.secret&&!s.temps?[['Nom légendaire',"Toutes les armes d'Aldric sont à toi ! Touches 1 à 5 pour en changer."],['Nom légendaire',"Et les monstres ne te voient plus ! Le bouton « Invisible » (touche I) active ou coupe ce pouvoir."]]:[]),[monNom(),"Papa n'est pas rentré de la nuit..."],[monNom(),"Tiens, le journal vient d'arriver."]])}
 function titre(){mode='titre';joue(null);$('titre').hidden=false;$('pcont').hidden=!lire()}
 $('cont').onclick=()=>{const s=lire();if(s){if(s.vie<1)s.vie=s.max;demarre(s)}};
@@ -592,6 +593,9 @@ function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(ac
 const hot=window.claude?.hot;hot?.snapshot?.(()=>st&&mode!='titre'?JSON.parse(JSON.stringify(st)):{});
 const debut=d=>{titre();if(d&&S[d.lieu]&&d.qui){if(d.vie<1)d.vie=d.max;demarre(d)}requestAnimationFrame(boucle)};
 hot?.ready?hot.ready(debut):debut(hot?.data??{});
+// GitHub Pages garde la page en cache 10 minutes : on recharge si une version plus récente existe
+const VERSION='2026-12-29-6';
+if(location.hostname.endsWith('.github.io'))fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const v=t.match(/const VERSION='([\w-]+)'/)?.[1];if(v&&v!=VERSION&&mode=='titre'&&$('nomer').hidden&&!location.search.includes(v))location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 // Pour les tests automatiques
 window.__jeu={S,SOLIDE,maj,entre,agit,K,dessine,etat:()=>({st,h,mode,ens,objs,map,trans,tirs}),demarre,neuf,cree};
 }
