@@ -65,6 +65,7 @@ h1,.boite h2,#choix button{font-family:"Pixelify Sans",monospace}h1{margin:0;fon
 #doigts{position:fixed;left:0;right:0;bottom:8px;max-width:none;padding:0 12px;pointer-events:none;opacity:.8;z-index:3}#doigts>*{pointer-events:auto}#croix{transform:scale(.85);transform-origin:0 100%}}
 @media(max-width:640px){#jeu{padding:8px 4px}#cadre{border-width:3px}#dit{position:fixed;left:8px;right:8px;bottom:8px;min-height:150px}#jeu{justify-content:flex-start}#but{flex-basis:100%;order:3}}
 #hud2{display:flex;flex:1 1 100%;align-items:center;gap:8px 14px;flex-wrap:wrap;border-top:2px solid #b8925a;padding-top:6px;order:4}#hud2 canvas:last-of-type{width:32px;height:32px}
+.nom{position:absolute;transform:translate(-50%,0);background:#2c170ce6;color:#fff3cf;padding:0 6px 1px;font-size:clamp(14px,1.9vw,20px);line-height:1.1;white-space:nowrap;pointer-events:none;z-index:3}.nom.aime{background:#c8252b;color:#fff}
 .bulle{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#2c170c;border:3px solid #2c170c;padding:2px 8px;font-size:clamp(16px,2.2vw,22px);line-height:1.1;white-space:nowrap;pointer-events:none;z-index:4}
 #phrases{position:absolute;left:3%;right:3%;bottom:3%;z-index:6;background:#fff3cf;border:4px solid #6b3f22;outline:3px solid #2c170c;padding:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px}
 #phrases button{min-height:44px;text-align:left;background:#ecd7a4;color:#2c170c;border:2px solid #b8925a;padding:2px 10px}#phrases button:hover{background:#ffd9a0}
@@ -81,7 +82,7 @@ h1,.boite h2,#choix button{font-family:"Pixelify Sans",monospace}h1{margin:0;fon
 #vuecarte{overflow:auto;max-height:calc(100dvh - 190px);background:#12291f;border:3px solid #6b3f22}#vuecarte canvas{display:block;margin:auto;width:max(820px,min(100%,calc(100dvh - 200px)));height:auto}
 #boutique .boite{max-width:860px;padding:14px 18px}#boutique p{margin:0 0 6px}#boutique #infobout{position:sticky;bottom:0;background:#ecd7a4;padding:6px 0;margin:4px 0}#rayons h3{margin:8px 0 4px;text-align:left;font:600 22px/1.1 "Pixelify Sans",monospace}
 #rayons div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}#rayons button{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:0 8px;min-height:60px;padding:3px 8px 3px 4px;text-align:left;background:#fff3cf;color:#2c170c;border:3px solid #7a5230;line-height:1}
-#rayons .coeurs3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}#rayons .coeurs3 button{min-height:104px}
+#rayons .coeurs3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}#rayons .coeurs3 button{min-height:112px;grid-template-columns:84px 1fr}#rayons .coeurs3 canvas{width:80px;height:80px}#rayons .coeurs3 b{font-size:26px}
 #rayons canvas{width:52px;height:52px;grid-row:1/3}#rayons b{align-self:end}#rayons small{align-self:start;font-size:19px;color:#6b3f22}#rayons .pris{background:#dfe8b8}#rayons .loin{opacity:.6}#rayons .porte{background:#ffd9a0;border-color:#c8252b}#rayons button:hover{background:#ffe9b0}#rayons button:focus{outline:4px solid #c8252b;outline-offset:0}
 @media(max-width:640px){#boutique{padding:6px}#boutique .boite{padding:10px 8px}#rayons div{grid-template-columns:1fr 1fr}#rayons button{grid-template-columns:40px 1fr;padding:3px 4px 3px 2px;font-size:19px}#rayons canvas{width:40px;height:40px}#rayons small{font-size:17px}}
 @media(prefers-reduced-motion:reduce){#lieu{transition:none}}
@@ -90,7 +91,7 @@ h1,.boite h2,#choix button{font-family:"Pixelify Sans",monospace}h1{margin:0;fon
   <div id="cadre"><canvas id="ecran" width="320" height="192" aria-label="Écran de jeu"></canvas>
     <div id="boss" hidden><span></span><div><i></i></div></div><div id="lieu"></div>
     <div id="dit" role="dialog" aria-live="polite" hidden><strong></strong><span></span><small>Suite ▸</small></div>
-    <div id="bulles"></div><div id="attente" hidden></div><div id="phrases" hidden></div></div>
+    <div id="noms"></div><div id="bulles"></div><div id="attente" hidden></div><div id="phrases" hidden></div></div>
   <div id="barre"><canvas id="coeurs" width="66" height="10" aria-label="Vie" style="width:165px;height:25px"></canvas><div id="armes"></div><div id="but"></div>
     <button class="petit" id="bparle" hidden>Parler</button><button class="petit" id="bcarte" hidden>Carte</button><button class="petit" id="binv" hidden></button><button class="petit" id="bpause">Pause</button>
     <div id="hud2" hidden><strong></strong><canvas height="10"></canvas><canvas width="32" height="32"></canvas><span></span><button class="petit" id="binv2" hidden></button></div></div>
@@ -856,6 +857,10 @@ f:[{nom:'Hana',spr:perso(1,{k:'#2a1420',h:'#3a2030',H:'#6a3a56',s:'#f6cfa8',e:'#
  {nom:'Emi',spr:coiffe(perso(1,{k:'#120c10',h:'#2a1a1c',H:'#4a2a24',s:'#a86a42',e:'#120c10',r:'#f0c04a',t:'#3f9a4c',b:'#fff',p:'#24603a',o:'#33241a'}),chignons),dit:'La plus rigolote. Elle fait rire tout le monde, même les grenouilles.',salut:["Salut ! Moi, c'est Emi. Ça veut dire « joli sourire » en japonais. Toc toc !","Qui est là ? ... C'est toi, puisque tu viens d'entrer ! Ha ha ha !"],apres:["Pourquoi les Romlins ne jouent jamais à cache-cache avec toi ? Parce que tu les trouves toujours !","J'ai plein de blagues, mais quand tu souris, je les oublie toutes."],ami:"Tu veux une blague ? Deux brioches sont dans un four... Ah non, je l'ai mangée, la fin !"},
  {nom:'Tsubame',spr:coiffe(perso(1,{k:'#5a3608',h:'#d09a34',H:'#ffd96a',s:'#f6c79b',e:'#2a1420',r:'#fff',t:'#2c7fc9',b:'#fff',p:'#24406e',o:'#fff'}),serre),dit:'La championne de foot. Elle court plus vite que le vent.',salut:["Hé, salut ! Moi, c'est Tsubame. Ça veut dire « hirondelle » en japonais. Tu joues au foot ?","Je m'entraîne tous les jours derrière la maison. Un jour, tout le Val viendra me voir jouer !"],apres:["J'ai marqué trois buts ce matin. Je te les offre tous les trois !","Avec toi, je forme la meilleure équipe du monde."],ami:"On fait la course jusqu'à l'étang ? Attention, je suis très rapide !"}]};
 const duGarcon=()=>J[0].qui=='fille',lui=(a,b)=>duGarcon()?a:b,troisV=()=>VOISINS[lui('m','f')],cherV=(v=st.f.cq)=>troisV()[v]||troisV()[0],sprV=v=>cherV(v).spr,nomV=()=>cherV().nom,coeurs=()=>nomV()+' '+'♥'.repeat(Math.max(0,(st.f.am||1)-1))+'♡'.repeat(7-(st.f.am||1));
+// le nom des gens, écrit sous leurs pieds
+let nomsE='';
+function peintNoms(){const l=mode!='jeu'||trans?[]:objs.filter(o=>o.la&&(o.k=='pnj'||o.k=='gens'||o.k=='voisin')).map(o=>{const a=o.k=='voisin'&&st.f.am&&(o.v??st.f.cq)==st.f.cq;return[(a?'♥ ':'')+(o.k=='voisin'?cherV(o.v).nom:o.n||o.nom),o.x,o.y,a?1:0]}),e=JSON.stringify(l);if(e==nomsE)return;nomsE=e;
+ $('noms').replaceChildren(...l.map(([t,x,y,a])=>{const d=document.createElement('div');d.className='nom'+(a?' aime':'');d.textContent=t;d.style.left=(x*T+8)/W*100+'%';d.style.top=(y*T+15)/H*100+'%';return d}))}
 // le choix : trois cartes, dans la même fenêtre que la boutique (elle marche déjà en ligne, au clavier et au doigt)
 function peintChoix(){const D=$('rayons');$('bourse').textContent='';if(D.firstChild)return;const G=document.createElement('div');G.className='coeurs3';D.append(G);troisV().forEach((q,i)=>{const b=document.createElement('button'),n=document.createElement('b'),p=document.createElement('small');b.dataset.k='am:'+i;n.textContent=q.nom;p.textContent=q.dit;b.append(into(mk(40,40),()=>{g.imageSmoothingEnabled=false;g.translate(4,6);g.scale(2,2);g.drawImage(q.spr[0][0],0,0)}),n,p);b.onclick=()=>{if(performance.now()-boutT>350)role=='invite'?envoie({t:'bt',id:'am:'+i}):pour(client(),()=>choisitCoeur(i))};G.append(b)})}
 function choisitCoeur(i){const f=st.f;if(mode!='boutique'||boutP!='c'||!troisV()[i]||f.am>1||f.brioche)return;f.cq=i;f.am=1;fermeBoutique();SON.tresor();sauve();hud();const n=nomV();parle([[coeurs(),`Moi ? Vraiment ? ${lui('Je suis tout content','Je suis toute contente')} !`],[coeurs(),"Dis, j'ai un petit creux... Il paraît que la boulangère du hameau fait des brioches incroyables. C'est au nord du village."],[nomDe(0),"Je vais t'en chercher une !"]])}
@@ -1254,6 +1259,7 @@ function dessine(){if(mode=='titre')return;g=main;$('lieu').style.visibility=mod
  if(trans){const t=trans.t,k=t*t*(3-2*t);if(trans.dx||trans.dy){g.save();g.translate(Math.round(trans.dx*W*(1-k)),Math.round(trans.dy*H*(1-k)));scene();g.restore();g.drawImage(trans.a,Math.round(-trans.dx*W*k),Math.round(-trans.dy*H*k))}else{if(t<.5)g.drawImage(trans.a,0,0);else scene();g.globalAlpha=1-Math.abs(t-.5)*2;R('#0d0a12',0,0,W,H)}}
  else{if(secousse>.4)g.translate(Math.round(rnd(secousse,-secousse)),Math.round(rnd(secousse,-secousse)));scene()}if(mode=='dit'&&Object.hasOwn(PAGES,image))dessinePage(PAGES[image]);if(mode=='dodo')dessineNuit();if(mode=='nuit'){if(dodo>=1)dessineDormeurs();else{g.fillStyle=`rgba(5,5,16,${.62*dodo})`;g.fillRect(0,0,W,H)}}g.restore();
  const b=boss(),B=$('boss');B.hidden=!b||b.e=='attend';if(b){B.firstElementChild.textContent=b.k=='golem'?'Golem de glace':b.k=='crapaud'?'Le Roi Crapaud':b.k=='grandloup'?'Le Grand Loup blanc':b.k=='brute'?'Gros Romlin':'Torsious';B.querySelector('i').style.width=Math.max(0,b.pv/b.max*100)+'%'}
+ peintNoms();
  const C=$('bulles');while(C.children.length<2){const e=document.createElement('div');e.className='bulle';C.append(e)}[...C.children].forEach((e,i)=>{const p=J[i],o=p?.bulle;e.hidden=!o;if(o){e.textContent=PHRASES[o[0]];const m=e.offsetWidth/2/Math.max(1,cv.offsetWidth);e.style.left=Math.max(m,Math.min(1-m,p.h.x/W))*100+'%';const q=J[0].h,haut=i&&J[0].bulle&&Math.abs(q.x-p.h.x)<110&&Math.abs(q.y-p.h.y)<18?9:0;e.style.top=Math.max(8+(i?0:9),(Math.min(p.h.y,haut?q.y:p.h.y)-16)/H*100-haut)+'%'}})}
 
 /* ---------- Écran titre ---------- */
@@ -1337,7 +1343,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);acc-=1/60}if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-29-29';
+const VERSION='2026-12-29-30';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
