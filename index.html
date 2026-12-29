@@ -669,7 +669,7 @@ const fe=()=>{const F=st.f.ferme??={};for(const k of['ble','farine','pomme','oeu
 const etape=k=>{const m=fe().mur[k];if(!m)return 0;const q=(st.temps-m[0])/(m[1]-m[0]);return q>=1?4:q<.3?1:q<.65?2:3},pret=k=>etape(k)%4==0;
 const stock=()=>Object.keys(PRIX).reduce((a,k)=>a+fe()[k],0),
  // le nom secret donne aussi des pièces sans fin : elles ne sont pas enregistrées, l'ami garde donc ses vraies pièces
- riche=()=>J.some(p=>p.secret),infini=()=>riche()&&!st.f.ferme?.dep,bourse=()=>infini()?999999:st.f.ferme?.or||0,nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' '),
+ riche=()=>J.some(p=>p.secret),bourse=()=>riche()?999999:st.f.ferme?.or||0,nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' '),
  veutVendre=()=>riche()||st.f.ferme&&(stock()||fe().ble||fe().or||fe().ach||Object.keys(fe().a).length)>0; // il vient dès la première récolte, puis il reste
 const toutPousse=()=>{for(const m of Object.values(st.f.ferme?.mur||{}))m[1]=Math.min(m[1],st.temps)};
 const cueille=(o,c,k,n)=>{fe()[k]+=n;note(660,.08,'triangle',.12);note(990,.14,'triangle',.12,.08);pouf(o.x*T+8,o.y*T+6,c,12);sauve();annonce(`+${n} ${k=='ble'?'blé':PRIX[k][n>1?2:1]}`,1000)};
@@ -715,14 +715,14 @@ function peintBoutique(){pour(client(),()=>{const F=st.f.ferme,e=JSON.stringify(
 function choisitArticle(id,c,a){if(performance.now()-boutT<350)return;pour(client(),()=>{if(c=='v'){const v=gain(a[0]);if(!v)return ditB('Déjà vendu !');ditB(`Merci ! Voilà ${v} pièce${v>1?'s':''} d'or.`);return role=='invite'?envoie({t:'bt',id}):achete(id)}const o=aMoi(a[0]),n=!a[3];if(o&&a[1]==2)return ditB('Déjà à ta ferme !');if(porte(c,a))return ditB(n?'C’est déjà normal.':'Déjà porté ! Pour l’enlever, choisis « Normal ».');if(!o&&boutP)return ditB(`« ${a[2]} » s'achète chez le marchand, au village : ${a[3]} pièces.`);if(!o&&bourse()<a[3])return ditB(st.f.ferme?.dep?'Tes 999 999 pièces sont près de ton lit ! Va les reprendre à la maison.':`Il te manque ${a[3]-bourse()} pièces. Vends des produits de la ferme !`);
  ditB(a[1]==2?'Merci ! C’est livré à ta ferme.':n?a[1]?'Pelage enlevé : tout est normal.':'Tenue enlevée : te voilà comme avant.':a[1]&&!c?'Quelle allure ! Pour choisir animal par animal : Pause, puis « Tenues et pelages ».':'Quelle allure !');role=='invite'?envoie({t:'bt',id}):achete(id)})}
 function achete(id){if(id.startsWith('v:'))return vend(id.slice(2));const[k,c='']=id.split(':').reverse(),a=[...NORMAL,...ARTICLES].find(a=>a[0]==k),F=fe();if(!a||mode!='boutique')return;if(c&&(a[1]==0?!J[joueurDe(c)]||joueurDe(c)!=cur&&role!='local':!mesBetes().includes(c)))return;
- if(aMoi(k)){if(a[1]==2)return}else{if(c||bourse()<a[3])return;if(!infini())F.or-=a[3];F.a[k]=1;SON.tresor()}
+ if(aMoi(k)){if(a[1]==2)return}else{if(c||bourse()<a[3])return;if(!riche())F.or-=a[3];F.a[k]=1;SON.tresor()}
  const n=!a[3];if(a[1]==0)J[joueurDe(c)].tenue=n?null:k;if(a[1]==1){const v=n?'normal1':k;if(c)(F.pel??={})[c]=v;else{F.pelage=v;F.pel={}}}note(880,.08,'triangle',.1);sauve();hud();peintBoutique()}
 const bougeBoutique=c=>{const l=[...$('boutique').querySelectorAll('button')],i=l.indexOf(document.activeElement),a=l[i]?.getBoundingClientRect(),dx=c=='g'?-1:c=='d'?1:0;let n=l[0];if(i>=0){if(dx)n=l[Math.max(0,Math.min(l.length-1,i+dx))];else{const v=c=='b'?1:-1,x=a.left+a.width/2;let m=1e9;n=l[i];l.forEach(b=>{const q=b.getBoundingClientRect(),d=(q.top-a.top)*v;if(d>8){const t=d*20+Math.abs(q.left+q.width/2-x);if(t<m){m=t;n=b}}})}}n.focus();n.scrollIntoView({block:'nearest'})};
 // le marchand arrive par la route avec sa charrette et s'installe entre les deux maisons
 // le trésor au pied du lit : dep vaut 2 pour les pièces infinies, 1 pour des pièces gagnées
-function poseTresor(){const F=fe(),n=monNom();if(F.dep){if(F.dep==1)F.or+=999999;F.dep=0;note(1500,.08,'square',.05,0,900);sauve();return parle([[n,"Je reprends mes 999 999 pièces. Oh là là, que c'est lourd !"]])}
+function poseTresor(){const F=fe(),n=monNom();if(F.dep){if(F.dep==1)F.or+=999999;F.dep=0;note(1500,.08,'square',.05,0,900);sauve();return parle([[n,riche()?"Je vide le coffre. J'ai toujours 999 999 pièces sur moi !":"Je reprends mes 999 999 pièces. Oh là là, que c'est lourd !"]])}
  if(bourse()<999999)return parle([[n,"Un grand coffre vide, au pied de mon lit. Le jour où j'aurai 999 999 pièces, je les mettrai dedans !"]]);
- if(riche())F.dep=2;else{F.dep=1;F.or-=999999}for(let i=0;i<14;i++)note(1100+(i*37%9)*110,.07,'square',.045,i*.06);for(const x of[20,32,44])pouf(x,86,'#ffe27a',12);sauve();parle([[n,"Et voilà ! 999 999 pièces, juste à côté de mon lit !"],[n,"Je vais dormir comme un dragon sur son trésor. Pour les reprendre, il suffit de revenir ici."]])}
+ if(riche())F.dep=2;else{F.dep=1;F.or-=999999}for(let i=0;i<14;i++)note(1100+(i*37%9)*110,.07,'square',.045,i*.06);for(const x of[20,32,44])pouf(x,86,'#ffe27a',12);sauve();parle([[n,"Et voilà ! 999 999 pièces, juste à côté de mon lit !"],[n,riche()?"Et j'en ai encore 999 999 dans mes poches ! C'est magique !":"Je vais dormir comme un dragon sur son trésor. Pour les reprendre, il suffit de revenir ici."]])}
 function dessineTresor(X,Y){const plein=st.f.ferme?.dep;R('#0003',X,Y+14,33,3);R('#2c170c',X,Y+1,32,15);R('#5a3218',X+1,Y+2,30,5);
  if(plein){for(let y=0;y<11;y++){const l=[6,12,16,20,22,25,27,28,30,30,30][y];R('#a8701c',X+16-l/2-1,Y-4+y,l+2,1);R('#f0c04a',X+16-l/2,Y-4+y,l,1)}for(let i=0;i<24;i++){const y=1+i%5*2,l=[12,20,25,28,30][i%5]-4,x=16-l/2+hash(i*7,i*3)*l;R(i%3?'#ffe27a':'#c98a1c',X+x,Y-4+y,2,1)}R('#e4383f',X+8,Y+2,3,2);R('#4db0e0',X+20,Y,3,2);R('#58c48a',X+15,Y+4,2,2);for(const[a,b]of[[-2,14],[33,13]]){R('#a8701c',X+a-1,Y+b,4,3);R('#ffd23c',X+a,Y+b,3,2)}
   const q=tic/14|0;if(tic%14<8){const x=X+4+hash(q,3)*24,y=Y-2+hash(q,9)*8;R('#fff',x-1,y,3,1);R('#fff',x,y-1,1,3)}}else R('#1c0f08',X+2,Y+3,28,4);
@@ -1161,7 +1161,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);acc-=1/60}if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-29-26';
+const VERSION='2026-12-29-27';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
