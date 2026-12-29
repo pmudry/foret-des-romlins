@@ -79,6 +79,10 @@ h1,.boite h2,#choix button{font-family:"Pixelify Sans",monospace}h1{margin:0;fon
 @media(max-width:640px){#phrases{position:fixed;left:8px;right:8px;bottom:8px;grid-template-columns:1fr 1fr}#hud2{order:5}}
 #carte .boite{max-width:1180px;padding:14px}#carte h2{margin:0 0 4px}#carte p{margin:0 0 8px}
 #vuecarte{overflow:auto;max-height:calc(100dvh - 190px);background:#12291f;border:3px solid #6b3f22}#vuecarte canvas{display:block;margin:auto;width:max(820px,min(100%,calc(100dvh - 200px)));height:auto}
+#boutique .boite{max-width:860px;padding:14px 18px}#boutique p{margin:0 0 6px}#rayons h3{margin:8px 0 4px;text-align:left;font:600 22px/1.1 "Pixelify Sans",monospace}
+#rayons div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}#rayons button{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:0 8px;min-height:60px;padding:3px 8px 3px 4px;text-align:left;background:#fff3cf;color:#2c170c;border:3px solid #7a5230;line-height:1}
+#rayons canvas{width:52px;height:52px;grid-row:1/3}#rayons b{align-self:end}#rayons small{align-self:start;font-size:19px;color:#6b3f22}#rayons .pris{background:#dfe8b8}#rayons .porte{background:#ffd9a0;border-color:#c8252b}#rayons button:hover{background:#ffe9b0}#rayons button:focus{outline:4px solid #c8252b;outline-offset:0}
+@media(max-width:640px){#boutique{padding:6px}#boutique .boite{padding:10px 8px}#rayons div{grid-template-columns:1fr 1fr}#rayons button{grid-template-columns:40px 1fr;padding:3px 4px 3px 2px;font-size:19px}#rayons canvas{width:40px;height:40px}#rayons small{font-size:17px}}
 @media(prefers-reduced-motion:reduce){#lieu{transition:none}}
 </style></head><body>
 <main id="jeu">
@@ -112,6 +116,7 @@ h1,.boite h2,#choix button{font-family:"Pixelify Sans",monospace}h1{margin:0;fon
 <div class="ligne" style="justify-content:center"><button class="gros" id="salok">Commencer en attendant</button><button class="petit" id="salcopie">Copier le lien</button><button class="petit" id="salferme">Fermer la partie en ligne</button></div></div></div>
 <div class="voile" id="carte" hidden><div class="boite"><h2>La carte du Val</h2><p id="ncarte"></p><div id="vuecarte" tabindex="0" role="group" aria-label="Carte des lieux explorés"><canvas role="img"></canvas></div><p style="margin-top:10px"><button class="gros" id="fcarte">Fermer</button></p></div></div>
 <div class="voile" id="demande" hidden><div class="boite"><h2></h2><p>Accepte seulement si tu connais cette personne.</p><div class="ligne" style="justify-content:center"><button class="gros" id="doui">Accepter</button><button class="petit" id="dnon">Refuser</button></div></div></div>
+<div class="voile" id="boutique" hidden><div class="boite"><h2>La boutique du marchand</h2><p id="bourse"></p><div id="rayons"></div><p class="info" id="infobout" role="status"></p><button class="gros" id="fbout">Fermer</button></div></div>
 <div class="voile" id="journal" hidden><article id="une"><header>Le Courrier du Val</header><div class="date"><span></span><span></span></div><h2></h2><canvas width="280" height="90" aria-hidden="true"></canvas><div class="col"></div><div><button class="gros"></button></div></article></div>
 <div class="voile" id="mort" hidden><div class="boite"><h2></h2><p>Le foulard rouge de ton père est toujours autour de ton cou. Relève-toi.</p><button class="gros" id="retry">Se relever</button></div></div>
 <div class="voile" id="pause" hidden><div class="boite"><h2>Pause</h2>
@@ -146,7 +151,14 @@ const perso=(fille,pal)=>{const D=fille?HF:HB,S=fille?HSF:HS,d=spr(D,pal,1),u=sp
   return[[d,pas(d,0),d,pas(d,1)],[u,pas(u,0),u,pas(u,1)],[flip(s),flip(s2),flip(s),flip(s2)],[s,s2,s,s2]]};
 const PF={k:'#2a1420',h:'#c9502b',H:'#e87a3f',s:'#f6c79b',e:'#2a1420',r:'#d8262d',t:'#6a4bc4',b:'#f0c04a',p:'#3b2a6d',o:'#6b3f22'};
 const PG={k:'#1c1826',h:'#6a3d1f',H:'#94592c',s:'#eebb8c',e:'#1c1826',r:'#d8262d',t:'#2c7fc9',b:'#f0c04a',p:'#24406e',o:'#5a3620'};
-const HERO={fille:perso(1,PF),garcon:perso(0,PG),fille2:perso(1,{...PF,h:'#33263c',H:'#5f4a78',s:'#b87a4e',t:'#e0a030',b:'#fff',p:'#7a4a1a'}),garcon2:perso(0,{...PG,h:'#d09a34',H:'#f0c65a',t:'#3f9a4c',b:'#fff',p:'#23582c'})};
+const PALS={fille:PF,garcon:PG,fille2:{...PF,h:'#33263c',H:'#5f4a78',s:'#b87a4e',t:'#e0a030',b:'#fff',p:'#7a4a1a'},garcon2:{...PG,h:'#d09a34',H:'#f0c65a',t:'#3f9a4c',b:'#fff',p:'#23582c'}},HERO=Object.fromEntries(Object.entries(PALS).map(([k,p])=>[k,perso(k[0]=='f'?1:0,p)]));
+// les tenues de la boutique : les couleurs changent, et un chapeau se dessine par-dessus
+const TENUES={chevalier:{h:'#8d97a8',H:'#e2e9f2',t:'#a4abb8',b:'#6b7180',p:'#7d8796',o:'#4a5060'},ninja:{h:'#1f2433',H:'#39415c',t:'#262c40',b:'#c8252b',p:'#1a1e2c',o:'#0f121c'},magicien:{t:'#6a35b0',b:'#f0c04a',p:'#45207c',o:'#2a1450'},royal:{t:'#b3202c',b:'#f0c04a',p:'#f4ead8',o:'#7a4a1a'}},HABITS={};
+const habit=(k,t)=>TENUES[t]?HABITS[k+t]??=perso(k[0]=='f'?1:0,{...PALS[k],...TENUES[t],...k.endsWith('2')?{b:'#4db0e0'}:{}}):HERO[k];
+function chapeau(t,X,Y){if(t=='chevalier'){R('#2a1420',X+6,Y-6,5,7);R('#d8262d',X+7,Y-5,3,6);R('#ff7a6a',X+7,Y-5,1,4);R('#e2e9f2',X+4,Y+4,8,1)}
+ if(t=='ninja'){R('#c8252b',X+3,Y+4,10,2);R('#e4585a',X+3,Y+4,10,1);R('#c8252b',X+13,Y+5+pas2(),3,1);R('#c8252b',X+13,Y+7-pas2(),2,1)}
+ if(t=='magicien'){R('#1c0f30',X,Y+2,16,3);R('#6a35b0',X+1,Y+3,14,1);for(let i=0;i<6;i++){const w=11-i*2;R('#1c0f30',X+8-(w>>1)-1+(i>3),Y+1-i*2,w+2,2);R(i==0?'#f0c04a':'#7e46c8',X+8-(w>>1)+(i>3),Y+1-i*2,w,2)}R('#ffe27a',X+7,Y-4,2,2);R('#ffe27a',X+5,Y-1,1,1);R('#ffe27a',X+10,Y-2,1,1)}
+ if(t=='royal'){R('#5a3608',X+3,Y-4,10,6);for(const a of[3,7,11])R('#5a3608',X+a-(a>3),Y-6,3,4);R('#f0c04a',X+4,Y-1,8,2);for(const a of[4,7,10])R('#f0c04a',X+a,Y-5,2,5);R('#e4383f',X+7,Y-1,2,2);R('#4db0e0',X+4,Y-1,1,1);R('#4db0e0',X+11,Y-1,1,1)}}
 const VIEUX=perso(0,{k:'#2a2020',h:'#e9e4da',H:'#fff',s:'#dba77d',e:'#2a2020',r:'#e9e4da',t:'#8a6a3a',b:'#4a3018',p:'#4a3a2a',o:'#33241a'});
 const DAME=perso(1,{k:'#2a2020',h:'#3a2a3a',H:'#5a4050',s:'#a86a42',e:'#1a1010',r:'#f0e0b0',t:'#c0703a',b:'#fff',p:'#7a4020',o:'#33241a'});
 
@@ -200,6 +212,9 @@ const SP={romlin:romlin('#b56ac9','#d79be6','#7a4a24','#9c6434'),archer:romlin('
  feu:(d=>({d:[d,flip(d),d,flip(d)]}))(spr(['.....k....','....kck.k.','.k.kcck.k.','.kkcccckk.','.kcccwcck.','kccwwwwcck','kcwewwewck','kcwewwewck','.kcwwwwck.','..kccccck.','...kkkk...'],{k:'#8e1f12',c:'#ff7a22',w:'#ffe27a',e:'#3a0f0a'})),
  chauve:(d=>{const b=into(mk(16,10),()=>{g.drawImage(d,0,0,16,5,0,4,16,3);g.drawImage(d,4,4,8,6,4,4,8,6)});return{d:[d,d,b,b]}})(spr(BA,{k:'#1a1024',m:'#6d5190',y:'#ff5a3a',w:'#fff'},1)),
  gelee:(d=>{const b=into(mk(16,8),()=>g.drawImage(d,1,2,14,6));return{d:[d,d,b,b]}})(spr(SL,{k:'#14302a',l:'#58c48a',d:'#2f8a62',w:'#e9fff2',e:'#14302a'},1))};
+// les pelages de la boutique : on repeint le poil, pas les yeux, le nez, le blanc ni le collier
+const GARDE=new Set(['241a26','fff3e0','1f8a4a','ff8fa0','d8262d','ffffff','1c1826','3a2114','ff9fb0','fff6e6','4a2818']),PELAGES={arcenciel:(x,y,c,w)=>`hsl(${Math.round(x/w*300)} 85% ${c>120?66:48}%)`,etoile:(x,y,c)=>hash(x*3,y*5)>.86?'#fff3a0':c>120?'#5358b8':'#30307c',dore:(x,y,c)=>hash(x*3,y*5)>.88?'#fffbe0':c>120?'#ffd23c':'#c98a1c'},POIL=new Map();
+function peau(c,p=st?.f.ferme?.pelage){if(!Object.hasOwn(PELAGES,p||''))return c;let m=POIL.get(c);if(!m)POIL.set(c,m={});return m[p]??=into(mk(c.width,c.height),()=>{g.drawImage(c,0,0);const d=g.getImageData(0,0,c.width,c.height).data;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;if(!d[i+3]||GARDE.has([d[i],d[i+1],d[i+2]].map(v=>v.toString(16).padStart(2,'0')).join('')))continue;R(PELAGES[p](x,y,d[i]*.3+d[i+1]*.59+d[i+2]*.11,c.width),x,y,1,1)}})}
 const BLANC=new Map();const enBlanc=c=>{if(!BLANC.has(c))BLANC.set(c,blanc(c));return BLANC.get(c)};
 
 const CH=["...........k..k.","kk........kckkck","kck.......kcccck","kck.......kcecek","kck..kkkkkkccnck",".kckkcgcgcckwwk.",".kcccgcgcccckk..","..kcccccccccck..","..kcwwwwwccck...","..kckckkkckck...","..kwkwk.kwkwk...","...k.k...k.k...."];
@@ -259,7 +274,7 @@ village:{nom:'Village du Val',base:'.',mus:'calme',porte:['maison',160,162],l:{e
 "TTTTTTTTTTTTTTTTTTTT","T,.HHHHH.,...HHHHH.T","T..HHHHH..,..HHHHH.T","T..HHHHH.....HHHHH.T","T.,HHdHH...,.HHHHH.T","T....:::::::::::::::","T,...:::::::::::::::","T......::....,.....T","Tfffff.::..~~~~..,.T","T,.,.f.::.~~~~~~...T","T.,.,...,..~~~~.,..T","TTTTTTTTTTTTTTTTTTTT"],
  obj:[{k:'pnj',x:10,y:4,spr:VIEUX,nom:'Vieux Bastien'},{k:'pnj',x:15,y:8,spr:DAME,nom:'Maïa'},{k:'panneau',x:18,y:4,txt:"À l'est : la ferme, puis la forêt. Les Romlins y rôdent. N'y va pas les mains vides."},{k:'marchand',x:11,y:4},{k:'etal',x:12,y:4}]},
 ferme:{nom:'La ferme du Val',base:'.',mus:'calme',l:{w:'village',e:'foret'},m:["TTTTTTTTTTTTTTTTTTTT","THHHHH...qqqq.HHH..T","THHHHH...qqqq.HHH..T","THHHHH...qqqq.HHH..T","THHHHH....qq..HHH..T","::::::::::::::::::::","::::::::::::::::::::","T.,......,.......,.T","T..............,...T","T.......,..........T","T,......,...,...,..T","TTTTTTTTTTTTTTTTTTTT"],
- obj:[{k:'champ',x:2,y:8,i:0},{k:'champ',x:3,y:8,i:1},{k:'champ',x:4,y:8,i:2},{k:'champ',x:5,y:8,i:3},{k:'champ',x:2,y:9,i:4},{k:'champ',x:3,y:9,i:5},{k:'champ',x:4,y:9,i:6},{k:'champ',x:5,y:9,i:7},{k:'pommier',x:9,y:8,i:0},{k:'pommier',x:11,y:9,i:1},{k:'pommier',x:13,y:8,i:2},{k:'fumier',x:7,y:4},{k:'moulin',x:14,y:4},{k:'moulin',x:15,y:4},{k:'moulin',x:16,y:4},{k:'detail',x:10,y:4,t:"Le plus vieil arbre du Val. Papa disait qu'il était déjà grand quand son grand-père était petit."},{k:'detail',x:11,y:4,t:"Le plus vieil arbre du Val. Papa disait qu'il était déjà grand quand son grand-père était petit."},{k:'detail',x:2,y:4,t:"La grange. Ça sent le foin et la bonne terre."},{k:'detail',x:3,y:4,t:"La grange. Ça sent le foin et la bonne terre."},{k:'detail',x:4,y:4,t:"La grange. Ça sent le foin et la bonne terre."},{k:'epouvantail',x:7,y:8},{k:'poule',x:17,y:7},{k:'vache',x:15,y:9},{k:'vache',x:16,y:9},{k:'panneau',x:18,y:4,txt:["La ferme du Val. 1 : plante du blé dans la terre. 2 : ajoute du fumier, il poussera plus vite !","3 : quand le blé est doré, récolte-le et porte-le au moulin. 4 : vends la farine et les pommes au marchand, au village."]}]},
+ obj:[{k:'champ',x:2,y:8,i:0},{k:'champ',x:3,y:8,i:1},{k:'champ',x:4,y:8,i:2},{k:'champ',x:5,y:8,i:3},{k:'champ',x:2,y:9,i:4},{k:'champ',x:3,y:9,i:5},{k:'champ',x:4,y:9,i:6},{k:'champ',x:5,y:9,i:7},{k:'pommier',x:9,y:8,i:0},{k:'pommier',x:11,y:9,i:1},{k:'pommier',x:13,y:8,i:2},{k:'fumier',x:7,y:4},{k:'moulin',x:14,y:4},{k:'moulin',x:15,y:4},{k:'moulin',x:16,y:4},{k:'detail',x:10,y:4,t:"Le plus vieil arbre du Val. Papa disait qu'il était déjà grand quand son grand-père était petit."},{k:'detail',x:11,y:4,t:"Le plus vieil arbre du Val. Papa disait qu'il était déjà grand quand son grand-père était petit."},{k:'detail',x:2,y:4,t:"La grange. Ça sent le foin et la bonne terre."},{k:'detail',x:3,y:4,t:"La grange. Ça sent le foin et la bonne terre."},{k:'detail',x:4,y:4,t:"La grange. Ça sent le foin et la bonne terre."},{k:'epouvantail',x:7,y:8},{k:'poule',x:17,y:7},{k:'vache',x:15,y:9},{k:'vache',x:16,y:9},{k:'mouton',x:13,y:10},{k:'ruche',x:18,y:9},{k:'tracteur',x:7,y:10},{k:'tracteur',x:8,y:10},{k:'panneau',x:18,y:4,txt:["La ferme du Val. 1 : plante du blé dans la terre. 2 : ajoute du fumier, il poussera plus vite !","3 : quand le blé est doré, récolte-le et porte-le au moulin. 4 : vends la farine et les pommes au marchand, au village."]}]},
 foret:{nom:'Orée de la forêt',base:'.',mus:'foret',l:{w:'ferme',n:'clairiere',e:'colline'},m:[
 "TTTTTTTTT..TTTTTTTTT","TTTT..TTTbbTTTT..TTT","TT,.....TbbTT......T","T....TT..::..TT....T","T.TT.TT..::...T....T","::::....,::......,TT","::::::::::::....TTTT","TT..,.T...:::..T..TT","T..TT....T..::.....T","T..TT.,..TT..::::..T","TT.......TT....,..TT","TTTTTTTTTTTTTTTTTTTT"],
  obj:[{k:'coffre',x:17,y:2,item:'epee'},{k:'panneau',x:8,y:3,txt:"Le chemin du nord est mangé par les buissons. Il faudrait une bonne lame."}]},
@@ -463,8 +478,8 @@ function chambre(){let X,Y;
 // coin cuisine, photo de famille, fauteuil, porte-manteau et jouets
 // les gens de la photo : papa, toi (et ton ami), le Vieux Bastien et Maïa ; y = le bas des pieds
 const papa=(x,y)=>{y-=19;R('#241a26',x+3,y,10,19);R('#241a26',x+2,y+9,12,8);R('#6a3d1f',x+4,y+1,8,4);R('#eebb8c',x+4,y+4,8,5);R('#6a3d1f',x+4,y+7,8,3);R('#1c1826',x+5,y+5,1,1);R('#1c1826',x+10,y+5,1,1);R('#d8262d',x+3,y+10,10,2);R('#5a4a3a',x+3,y+12,10,4);R('#f0c04a',x+7,y+14,2,1);R('#3a2f28',x+4,y+16,3,2);R('#3a2f28',x+9,y+16,3,2)},
- nous=()=>J.map((p,i)=>(x,y)=>pour(i,()=>pose(sprites()[0][0],x,y))),famille=()=>[papa,nous()[0],(x,y)=>pose(VIEUX[0][0],x,y),(x,y)=>pose(DAME[0][0],x,y)],
- betes=()=>{const f=st.f;return[CHIEN.d[0],f.chiot&&CHIOT.d[0],f.hamster&&HAMSTER.d[0],f.chat&&CHATS[age()].d[0],f.bebe&&BEBE.d[0]].filter(Boolean)};
+ nous=()=>J.map((p,i)=>(x,y)=>pour(i,()=>{pose(sprites()[0][0],x,y);chapeau(st.tenue,x,y-16)})),famille=()=>[papa,nous()[0],(x,y)=>pose(VIEUX[0][0],x,y),(x,y)=>pose(DAME[0][0],x,y)],
+ betes=()=>{const f=st.f;return[CHIEN.d[0],f.chiot&&CHIOT.d[0],f.hamster&&HAMSTER.d[0],f.chat&&CHATS[age()].d[0],f.bebe&&BEBE.d[0]].filter(Boolean).map(c=>peau(c))};
 function regardePhoto(o){const n=monNom();if(o.b)return parle([[n,st.f.chiot?"La photo de tous nos animaux ! Ils n'ont pas bougé... enfin, presque.":"La photo de Taiyo ! Il reste de la place pour d'autres amis.",'animaux']]);
  parle([[n,"La photo de famille ! Papa, moi, le Vieux Bastien et Maïa.",'famille']])}
 function cuisine(){let X=96,Y=48;
@@ -516,17 +531,17 @@ let mode='titre',tic=0,st,h,map,salle,ens=[],tirs=[],eff=[],drops=[],objs=[],bom
 // J : les joueurs. « h », st.vie, st.armes... désignent toujours le joueur courant (cur) ; pour(i,f) change de joueur le temps de f.
 let J=[],cur=0,moi=0,role='solo',ev=[],conn=null,peer=null,nid=1;
 const K=new Set();let tac=null;
-const PERSO=['qui','nom','vie','max','armes','arme'],POUV=['secret','invisible'];
+const PERSO=['qui','nom','vie','max','armes','arme','tenue'],POUV=['secret','invisible'];
 function pour(i,f){const o=cur;cur=i;h=J[i].h;try{return f()}finally{cur=J[o]?o:0;h=J[cur].h}}
 const tous=f=>J.forEach((p,i)=>pour(i,()=>f(p,i)));
 const vus=()=>role=='local'?J.map((_,i)=>i):[moi];
 const evt=(k,a)=>{if(conn&&role=='hote'&&ev.length<60)ev.push([k,...a])};
 const lie=(o,cles)=>{cles.forEach(k=>Object.defineProperty(o,k,{get:()=>J[cur][k],set:v=>{J[cur][k]=v},enumerable:true,configurable:true}));return o};
 const corps=()=>({hero:true,x:0,y:0,hw:5,hh:4,dir:0,an:0,inv:0,cd:0,kx:0,ky:0,gx:0,gy:0,sx:0,sy:0});
-const joueur=d=>({qui:d.qui,nom:d.nom||'',vie:d.vie>0?d.vie:d.max||6,max:d.max||6,armes:[...d.armes||[]],arme:d.arme||null,secret:d.secret,invisible:d.secret?d.invisible??1:0,K:new Set(),tac:null,h:corps()});
+const joueur=d=>({qui:d.qui,nom:d.nom||'',vie:d.vie>0?d.vie:d.max||6,max:d.max||6,armes:[...d.armes||[]],arme:d.arme||null,tenue:TENUES[d.tenue]?d.tenue:null,secret:d.secret,invisible:d.secret?d.invisible??1:0,K:new Set(),tac:null,h:corps()});
 const estSecret=n=>/^b?iboule?2015$/.test((n||'').toLowerCase().replace(/\s/g,''));
 const debutant=(qui,nom)=>estSecret(nom)?{qui,nom,armes:[...ORDRE],arme:'epee',secret:1,invisible:1}:{qui,nom};
-const sac=p=>({qui:p.qui,nom:p.nom,vie:p.vie,max:p.max,armes:p.armes,arme:p.arme,secret:p.secret,invisible:p.invisible});
+const sac=p=>({qui:p.qui,nom:p.nom,vie:p.vie,max:p.max,armes:p.armes,arme:p.arme,tenue:p.tenue,secret:p.secret,invisible:p.invisible});
 const nomDe=i=>pour(i,monNom);
 const neuf=qui=>({qui,armes:[],arme:null,vie:6,max:6,f:{},casse:{},lieu:'maison',ex:160,ey:90,temps:0,tues:0});
 const CLE='romlins-v1';
@@ -580,7 +595,7 @@ function lieuActuel(id){
  const salle=decor(id),map=salle.m.map(r=>[...r].map(c=>hiver()&&S[id].base=='.'?c==','?'.':c=='~'&&id=='village'?'g':c:c)),net=st.f['net_'+id];
  if(id=='foret'&&st.f.chat)for(const[i,j]of[[18,5],[19,5],[16,6],[17,6],[18,6],[19,6]])map[j][i]=':'; // le sentier de l'est
  for(let j=0;j<LH;j++)for(let i=0;i<LW;i++){if(map[j][i]=='r'&&st.casse[id+i+'_'+j])map[j][i]=salle.base;if(map[j][i]=='X'&&st.f[PONT(id)])map[j][i]='=';if(map[j][i]=='G'&&net)map[j][i]=salle.base=='_'?'R':salle.base}
- const fa=st.f.ferme||{},objs=(salle.obj||[]).filter(o=>!((o.k=='marchand'||o.k=='etal')&&!fa.march)&&!(o.k in ACHN&&!(fa.ach>=ACHN[o.k]))&&!(o.k=='chiot'&&!st.f.chiot)&&!(o.k=='journal'&&st.f.lu)&&!((o.k=='sapin'||o.k=='cadeau')&&!hiver())&&!(o.k=='chaton'&&!st.f.bebe)&&!(o.k=='hamster'&&!st.f.hamster)&&!(o.k=='chat'&&!st.f.chat)&&!(o.k=='vie'&&st.f['vie_'+id])).map(o=>({...o,la:!o.cache||net,ouvert:o.k=='coffre'&&st.armes.includes(o.item),fait:o.k=='cible'&&st.f[PONT(id)]}));
+ const fa=st.f.ferme||{},objs=(salle.obj||[]).filter(o=>!((o.k=='marchand'||o.k=='etal')&&!fa.march)&&!(o.k in ACHN&&!aLa(o.k))&&!(o.k=='chiot'&&!st.f.chiot)&&!(o.k=='journal'&&st.f.lu)&&!((o.k=='sapin'||o.k=='cadeau')&&!hiver())&&!(o.k=='chaton'&&!st.f.bebe)&&!(o.k=='hamster'&&!st.f.hamster)&&!(o.k=='chat'&&!st.f.chat)&&!(o.k=='vie'&&st.f['vie_'+id])).map(o=>({...o,la:!o.cache||net,ouvert:o.k=='coffre'&&st.armes.includes(o.item),fait:o.k=='cible'&&st.f[PONT(id)]}));
  return{map,objs}}
 function entre(id,x,y){salle=decor(id);st.lieu=id;st.ex=x;st.ey=y;
  ({map,objs}=lieuActuel(id));const net=st.f['net_'+id];st.f['vu_'+id]=1;
@@ -640,41 +655,62 @@ function agit(){if(mode=='nuit'){if(dodo>3&&dodo<FINN-1)dodo=FINN-1;return}if(mo
 const ITEM={epee:["L'épée de ton père !","Espace pour frapper. Elle tranche les buissons et renvoie les boules de magie."],arc:["L'arc de ton père !","Touche 2. Ses flèches passent au-dessus de l'eau."],lance:["La lance de ton père !","Touche 3. Elle va loin et traverse les boucliers."],marteau:["Le grand marteau de la forge !","Touche 4. Lent, mais très puissant : il brise les rochers et assomme les plus forts."],bombe:["Un sac de bombes !","Touche 5. Pose-la et recule vite."]};
 function ouvre(o){st.armes.push(o.item);st.armes.sort((a,b)=>ORDRE.indexOf(a)-ORDRE.indexOf(b));st.arme=o.item;h.leve=o.item;SON.tresor();const[a,b]=ITEM[o.item],l=[['Coffre',a],[NOMS[o.item],b]];if(o.item=='epee')l.splice(1,0,['Un mot, au fond du coffre',"« Si tu lis ceci, c'est que la forêt n'est plus sûre. J'ai caché mes meilleures pièces. Trouve-les toutes. Papa. »"]);hud();parle(l,()=>{h.leve=null;st.ex=h.x;st.ey=h.y;sauve();hud()})}
 // ---------- La ferme : planter, récolter, moudre, vendre
-const ACHN={epouvantail:1,poule:2,vache:3},ACHATS=[["un épouvantail",20,"Avec lui, ton blé poussera deux fois plus vite !"],["deux poules",40,"Elles pondent de beaux œufs, que je t'achèterai."],["une vache",60,"Son lait vaut cher. Et elle est très gentille."]],
- PRIX={farine:[2,'sac de farine','sacs de farine'],pomme:[1,'pomme','pommes'],oeuf:[2,'œuf','œufs'],lait:[4,'bidon de lait','bidons de lait']},
- PROD={pommier:['pomme',3,50,'Les pommes repoussent...'],poule:['oeuf',2,40,"Cot cot ! Pas encore d'œuf"],vache:['lait',1,60,'Meuuuh ! Elle mange encore']};
-const fe=()=>st.f.ferme??={ble:0,farine:0,pomme:0,oeuf:0,lait:0,fumier:0,or:0,ach:0,mur:{}};
+const ACHN={epouvantail:1,poule:2,vache:3,mouton:99,ruche:99,tracteur:99};
+// ce que vend le marchand : [clé, rayon, nom, prix, explication]
+const RAYONS=['Pour toi','Pour tes animaux','Pour la ferme'],ARTICLES=[['chevalier',0,'Armure de chevalier',40,'Une armure brillante, avec une plume rouge.'],['ninja',0,'Tenue de ninja',40,'Toute noire, avec un bandeau rouge.'],['magicien',0,'Robe de magicien',60,'Avec un grand chapeau pointu plein d’étoiles.'],['royal',0,'Couronne royale',80,'Une couronne en or et un beau manteau rouge.'],
+ ['arcenciel',1,'Pelage arc-en-ciel',40,'Tous tes animaux prennent les couleurs de l’arc-en-ciel.'],['etoile',1,'Pelage étoilé',50,'Tes animaux sont bleus comme la nuit, avec des étoiles.'],['dore',1,'Pelage en or',80,'Tes animaux brillent comme un trésor.'],
+ ['epouvantail',2,'Épouvantail',20,'Le blé pousse deux fois plus vite.'],['poule',2,'Deux poules',40,'Elles pondent des œufs à vendre.'],['mouton',2,'Mouton',50,'Il donne de la laine à vendre.'],['vache',2,'Vache',60,'Elle donne du lait à vendre.'],['ruche',2,'Ruche',70,'Les abeilles font du miel à vendre.'],['tracteur',2,'Tracteur',120,'Il récolte et replante tout le champ d’un seul coup !']];
+const aLa=k=>{const F=st.f.ferme;return!!F&&(!!F.a?.[k]||F.ach>=(ACHN[k]||99))};
+const PRIX={farine:[2,'sac de farine','sacs de farine'],pomme:[1,'pomme','pommes'],oeuf:[2,'œuf','œufs'],lait:[4,'bidon de lait','bidons de lait'],laine:[5,'pelote de laine','pelotes de laine'],miel:[6,'pot de miel','pots de miel']},
+ PROD={pommier:['pomme',3,50,'Les pommes repoussent...'],poule:['oeuf',2,40,"Cot cot ! Pas encore d'œuf"],vache:['lait',1,60,'Meuuuh ! Elle mange encore'],mouton:['laine',1,50,'Bêêê ! Sa laine repousse'],ruche:['miel',1,60,'Bzzz... Les abeilles travaillent']};
+const fe=()=>{const F=st.f.ferme??={};for(const k of['ble','farine','pomme','oeuf','lait','laine','miel','fumier','or','ach'])F[k]??=0;F.mur??={};F.a??={};return F};
 // mur[clé] = [début, fin] de la pousse, en secondes de jeu ; etape : 0 vide, 1 graine, 2 pousse, 3 vert, 4 mûr
 const etape=k=>{const m=fe().mur[k];if(!m)return 0;const q=(st.temps-m[0])/(m[1]-m[0]);return q>=1?4:q<.3?1:q<.65?2:3},pret=k=>etape(k)%4==0;
 const stock=()=>Object.keys(PRIX).reduce((a,k)=>a+fe()[k],0),
  // le nom secret donne aussi des pièces sans fin : elles ne sont pas enregistrées, l'ami garde donc ses vraies pièces
  riche=()=>J.some(p=>p.secret),bourse=()=>riche()?999999:st.f.ferme?.or||0,nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' '),
- veutVendre=()=>riche()||st.f.ferme&&(stock()||fe().ble||fe().or||fe().ach)>0; // il vient dès la première récolte, puis il reste
+ veutVendre=()=>riche()||st.f.ferme&&(stock()||fe().ble||fe().or||fe().ach||Object.keys(fe().a).length)>0; // il vient dès la première récolte, puis il reste
 const toutPousse=()=>{for(const m of Object.values(st.f.ferme?.mur||{}))m[1]=Math.min(m[1],st.temps)};
 const cueille=(o,c,k,n)=>{fe()[k]+=n;note(660,.08,'triangle',.12);note(990,.14,'triangle',.12,.08);pouf(o.x*T+8,o.y*T+6,c,12);sauve();annonce(`+${n} ${k=='ble'?'blé':PRIX[k][n>1?2:1]}`,1000)};
-function produit(o){const[k,n,d,non]=PROD[o.k],c=o.k+(o.i??'');if(o.k=='vache')note(150,.7,'sawtooth',.09,0,105);if(o.k=='poule')for(let i=0;i<3;i++)note(700+i%2*200,.06,'square',.06,i*.11,500);if(!pret(c))return annonce(non,1100);fe().mur[c]=[st.temps,st.temps+d];cueille(o,o.k=='pommier'?'#e4585a':'#fff',k,n)}
-const TRAVAUX={pommier:produit,poule:produit,vache:produit,marchand:marchande,etal:marchande,
+function produit(o){const[k,n,d,non]=PROD[o.k],c=o.k+(o.i??'');if(o.k=='vache')note(150,.7,'sawtooth',.09,0,105);if(o.k=='mouton')for(let i=0;i<4;i++)note(330-i*8,.1,'sawtooth',.07,i*.1);if(o.k=='ruche')note(210,.5,'sawtooth',.04,0,235);if(o.k=='poule')for(let i=0;i<3;i++)note(700+i%2*200,.06,'square',.06,i*.11,500);if(!pret(c))return annonce(non,1100);fe().mur[c]=[st.temps,st.temps+d];cueille(o,o.k=='pommier'?'#e4585a':'#fff',k,n)}
+const dureeBle=()=>aLa('epouvantail')?20:40;
+function laboure(){const F=fe();let n=0,p=0;for(let i=0;i<8;i++){const k='b'+i,e=etape(k),X=(2+i%4)*T+8,Y=(8+(i>>2))*T+8;if(e%4)continue;if(e==4){n+=F.mur[k][2]?2:1;pouf(X,Y,'#f0c04a',6)}F.mur[k]=[st.temps,st.temps+dureeBle()];p++;pouf(X,Y,'#8a5a34',5)}
+ for(let i=0;i<9;i++)note(70+i%2*14,.09,'sawtooth',.1,i*.08);if(!p)return annonce('Vroum ! Le blé pousse encore',1300);if(n)F.ble+=n;sauve();annonce(n?`Vroum ! +${n} blé, et tout est replanté`:'Vroum ! Tout le champ est planté',1700)}
+const TRAVAUX={pommier:produit,poule:produit,vache:produit,mouton:produit,ruche:produit,tracteur:laboure,marchand:marchande,etal:marchande,
  epouvantail:()=>parle([[monNom(),"L'épouvantail. Il porte un vieux chapeau. Les corbeaux ont peur, mais les papillons l'adorent."]]),
  champ(o){const F=fe(),k='b'+o.i,e=etape(k),X=o.x*T+8,Y=o.y*T+8;
-  if(!e){F.mur[k]=[st.temps,st.temps+(F.ach?20:40)];note(240,.08,'sine',.2,0,130);pouf(X,Y,'#8a5a34',7);sauve();return}
+  if(!e){F.mur[k]=[st.temps,st.temps+dureeBle()];note(240,.08,'sine',.2,0,130);pouf(X,Y,'#8a5a34',7);sauve();return}
   if(e==4){const n=F.mur[k][2]?2:1;delete F.mur[k];SON.feuille();return cueille(o,'#f0c04a','ble',n)}
   if(F.mur[k][2])return annonce('Le blé pousse très vite !',1000);if(!F.fumier)return annonce('Du fumier aiderait ce blé à pousser',1300);
   F.fumier--;F.mur[k]=[F.mur[k][0],st.temps+(F.mur[k][1]-st.temps)*.25,1];bruit(.12,.12,700);pouf(X,Y,'#6b4a2a',9);pouf(X,Y,'#9be07a',6);sauve()},
  fumier(o){const F=fe(),prem=!F.pouah;F.fumier=8;F.pouah=1;bruit(.18,.12,500);pouf(o.x*T+8,o.y*T+6,'#6b4a2a',10);sauve();if(!prem)return annonce('Fumier : 8',900);parle([[monNom(),"Pouah ! Le fumier, ça sent très mauvais !"],[monNom(),"Mais les plantes adorent ça. J'en prends pour mon blé : il poussera plus vite, et il y en aura deux fois plus."]])},
  moulin(o){const F=fe(),n=F.ble;if(!n)return parle([['Le moulin',"Crrr... crrr... Le moulin tourne à vide. Apporte-lui du blé bien doré !"]]);F.farine+=n;F.ble=0;F.tour=st.temps+4;for(let i=0;i<6;i++){bruit(.15,.1,400+i*60);note(90+i%2*20,.16,'triangle',.12,i*.17)}pouf(15*T+8,4*T+10,'#fff',22);sauve();parle([['Le moulin',"Crrr... crrr... crrr... Les grandes ailes tournent à toute vitesse !"],[monNom(),(n>1?n+' sacs':'Un sac')+' de farine ! Je peux les vendre au marchand, au village.']])}};
-function marchande(){const F=fe(),M='Le marchand',a=ACHATS[F.ach],l=Object.keys(PRIX).filter(k=>F[k]);
- if(l.length){const g=l.reduce((t,k)=>t+F[k]*PRIX[k][0],0),d=l.map(k=>F[k]+' '+PRIX[k][F[k]>1?2:1]);for(const k of l)F[k]=0;F.or+=g;F.prop=0;for(let i=0;i<6;i++)note(1200+i*130,.07,'square',.05,i*.07);pouf(h.x,h.y-10,'#ffe27a',16);sauve();
-  return parle([[M,`Oh, les beaux produits ! ${d.length>1?d.slice(0,-1).join(', ')+' et '+d.at(-1):d[0]}...`],[M,`Voilà ${g} pièce${g>1?'s':''} d'or ! Tu en as ${nb(bourse())} en tout.`],...a&&bourse()>=a[1]?[[M,`Tu es riche ! Reparle-moi : j'ai quelque chose pour ta ferme.`]]:[]])}
- if(!a)return parle([[M,F.ble?"Oh, du blé ! Porte-le d'abord au moulin de la ferme, il en fera de la farine. Et la farine, je l'achète !":"Ta ferme est la plus belle du Val ! Reviens vite avec de bons produits."]]);
- if(bourse()<a[1])return parle([[M,F.ble?"Oh, du blé ! Porte-le d'abord au moulin de la ferme, il en fera de la farine. Et la farine, je l'achète !":`J'achète la farine, les pommes, les œufs et le lait. Et je vends ${a[0]} pour ${a[1]} pièces. Tu en as ${F.or}.`]]);
- if(!F.prop){F.prop=1;return parle([[M,`Je te propose ${a[0]}, pour ${a[1]} pièces. ${a[2]}`],[M,"Si tu es d'accord, parle-moi encore une fois."]])}
- if(!riche())F.or-=a[1];F.ach++;F.prop=0;SON.tresor();pouf(h.x,h.y-10,'#ffe27a',24);sauve();parle([[M,`Marché conclu ! J'ai fait livrer ${a[0]} à ta ferme.`],[monNom(),"Merci ! Je vais vite voir ça !"]])}
+function marchande(){const F=fe(),M='Le marchand',l=Object.keys(PRIX).filter(k=>F[k]);if(!l.length)return ouvreBoutique();
+ const g=l.reduce((t,k)=>t+F[k]*PRIX[k][0],0),d=l.map(k=>F[k]+' '+PRIX[k][F[k]>1?2:1]);for(const k of l)F[k]=0;F.or+=g;for(let i=0;i<6;i++)note(1200+i*130,.07,'square',.05,i*.07);pouf(h.x,h.y-10,'#ffe27a',16);sauve();
+ parle([[M,`Oh, les beaux produits ! ${d.length>1?d.slice(0,-1).join(', ')+' et '+d.at(-1):d[0]}...`],[M,`Voilà ${g} pièce${g>1?'s':''} d'or ! Tu en as ${nb(bourse())} en tout. Regarde ma boutique !`]],ouvreBoutique)}
+// La boutique. En ligne, les deux joueurs la voient ; chacun achète et porte ses propres tenues.
+let boutQui=0,boutT=0,boutE='';
+const client=()=>role=='local'?Math.min(boutQui,J.length-1):moi,ditB=t=>$('infobout').textContent=t;
+function ouvreBoutique(){boutQui=cur;mode='boutique';J.forEach(p=>{p.K.clear();p.tac=null});SON.porte();montreBoutique()}
+function montreBoutique(){boutT=performance.now();boutE='';K.clear();tac=null;$('phrases').hidden=true;$('boutique').hidden=false;$('rayons').replaceChildren();ditB(st.f.ferme?.ble?"Du blé ? Porte-le au moulin de la ferme : j'achète la farine !":"J'achète la farine, les pommes, les œufs, le lait, la laine et le miel.");peintBoutique();$('rayons').querySelector('button').focus({preventScroll:true});$('boutique').scrollTop=0}
+const fermeBoutique=()=>{if(role=='invite')return envoie({t:'btf'});$('boutique').hidden=true;if(mode=='boutique')mode='jeu';document.activeElement?.blur()};
+$('fbout').onclick=fermeBoutique;
+const porte=([k,r])=>r==0?st.tenue==k:r==1&&st.f.ferme?.pelage==k;
+function icone([k,r]){return into(mk(40,40),()=>{g.imageSmoothingEnabled=false;if(r==0){g.translate(4,8);g.scale(2,2);g.drawImage(habit(st.qui,k)[0][0],0,0);chapeau(k,0,0)}else if(r==1){g.translate(2,7);g.scale(2,2);g.drawImage(peau(CHIEN.d[0],k),0,0)}else dessineFerme({k,x:{vache:15,tracteur:7}[k]??0,y:0},{vache:9,tracteur:5}[k]??12,{epouvantail:22,tracteur:20}[k]??16)})}
+// ne repeint que ce qui a changé, pour garder le bouton choisi au clavier
+function peintBoutique(){pour(client(),()=>{const e=JSON.stringify([st.tenue,st.f.ferme?.pelage,st.f.ferme?.a,bourse(),J.length]);if(e==boutE)return;boutE=e;$('bourse').textContent=`${J.length>1?monNom()+', tu':'Tu'} as ${nb(bourse())} pièce${bourse()>1?'s':''} d'or.`;const D=$('rayons');
+ if(!D.firstChild)RAYONS.forEach((t,r)=>{const H=document.createElement('h3'),G=document.createElement('div');H.textContent=t;D.append(H,G);ARTICLES.filter(a=>a[1]==r).forEach(a=>{const b=document.createElement('button'),n=document.createElement('b'),p=document.createElement('small');b.dataset.k=a[0];n.textContent=a[2];b.append(icone(a),n,p);b.onfocus=()=>{if(performance.now()-boutT>300)ditB(a[4])};b.onclick=()=>choisitArticle(a);G.append(b)})});
+ for(const a of ARTICLES){const b=D.querySelector(`[data-k=${a[0]}]`),o=aLa(a[0]),w=porte(a);b.className=w?'porte':o?'pris':'';b.lastChild.textContent=!o?a[3]+' pièces':a[1]==2?'À la ferme':w?'Porté':'Porter'}})}
+function choisitArticle(a){if(performance.now()-boutT<350)return;pour(client(),()=>{const o=aLa(a[0]);if(o&&a[1]==2)return ditB('Déjà à ta ferme !');if(!o&&bourse()<a[3])return ditB(`Il te manque ${a[3]-bourse()} pièces. Vends des produits de la ferme !`);ditB(o?(porte(a)?'Enlevé.':'Ça te va très bien !'):a[1]==2?'Merci ! C’est livré à ta ferme.':'Merci ! Quelle allure !');role=='invite'?envoie({t:'bt',id:a[0]}):achete(a[0])})}
+function achete(id){const a=ARTICLES.find(a=>a[0]==id),F=fe();if(!a||mode!='boutique')return;if(aLa(id)){if(a[1]==2)return}else{if(bourse()<a[3])return;if(!riche())F.or-=a[3];F.a[id]=1;SON.tresor()}
+ if(a[1]==0)st.tenue=st.tenue==id?null:id;if(a[1]==1)F.pelage=F.pelage==id?null:id;note(880,.08,'triangle',.1);sauve();hud();peintBoutique()}
+const bougeBoutique=c=>{const l=[...$('boutique').querySelectorAll('button')],i=l.indexOf(document.activeElement),a=l[i]?.getBoundingClientRect(),dx=c=='g'?-1:c=='d'?1:0;let n=l[0];if(i>=0){if(dx)n=l[Math.max(0,Math.min(l.length-1,i+dx))];else{const v=c=='b'?1:-1,x=a.left+a.width/2;let m=1e9;n=l[i];l.forEach(b=>{const q=b.getBoundingClientRect(),d=(q.top-a.top)*v;if(d>8){const t=d*20+Math.abs(q.left+q.width/2-x);if(t<m){m=t;n=b}}})}}n.focus();n.scrollIntoView({block:'nearest'})};
 // le marchand arrive par la route avec sa charrette et s'installe entre les deux maisons
 function majMarchand(dt){if(!st.f.ferme&&!riche())return;let o=objs.find(o=>o.k=='marchand');if(!o){if(!veutVendre())return;objs.push(o={k:'marchand',x:20,y:5.2,la:true,g:true,w:1,route:1});annonce('Un marchand arrive !',2000);for(let i=0;i<6;i++)note(i%2?1500:1900,.1,'triangle',.08,i*.14)}
  if(!o.route)return;const v=3.4*dt;if(o.x>11){o.x=Math.max(11,o.x-v);if(tic%14==0)note(130,.05,'triangle',.08);return}o.y-=v;if(o.y>4)return;o.y=4;o.route=o.w=0;fe().march=1;objs.push({k:'etal',x:12,y:4,la:true});pouf(200,74,'#ffe27a',18);SON.porte();tous(()=>{if(!libre(h,h.x,h.y))h.y=88});sauve();annonce('Le marchand est installé',1600)}
 const MARCHAND=perso(0,{k:'#2a2020',h:'#8a4a22',H:'#b06a34',s:'#e8b48a',e:'#2a2020',r:'#f0c04a',t:'#2f7f7a',b:'#f0c04a',p:'#5a3a5a',o:'#33241a'});
 let ailes=0;
-function dessineFerme(o,X,Y){const e=o.k=='champ'?etape('b'+o.i):0,v=(tic>>5)%2;
+function dessineFerme(o,X,Y){dessineNeufs(o,X,Y);const e=o.k=='champ'?etape('b'+o.i):0,v=(tic>>5)%2;
  if(o.k=='champ'){R('#5a3820',X,Y,16,16);for(let j=0;j<4;j++){R('#7a4e2c',X,Y+j*4,16,2);R('#472a16',X,Y+j*4+3,16,1)}if(fe().mur['b'+o.i]?.[2])for(const[a,b]of[[2,3],[9,6],[4,11],[12,13]])R('#3a2412',X+a,Y+b,3,2);
   for(let i=0;i<8;i++){const x=X+1+i%4*4,y=Y+7+(i>>2)*8;if(e==1)R('#e8cf7a',x+1,y-1,1,1);if(e==2){R('#7cc05c',x+1,y-3,1,3);R('#a8e07a',x,y-4,1,1);R('#a8e07a',x+2,y-4,1,1)}if(e==3){R('#4d9a4c',x+1,y-8,1,8);R('#7cc05c',x,y-7,1,4);R('#7cc05c',x+2,y-6,1,4)}if(e==4){const w=((tic>>4)+o.x+i)%4==0?1:0;R('#c98f3c',x+1,y-7,1,7);R('#8a5a1c',x-1+w,y-12,4,6);R('#f0c04a',x+w,y-12,2,6);R('#ffe99a',x+w,y-11,1,2)}}}
  if(o.k=='pommier'){R('#0003',X-2,Y+12,20,4);R('#3a2114',X+4,Y+3,8,12);R('#7a4a2a',X+6,Y+4,4,11);const n=hiver()?['#8fa6b8','#dfe9f1','#fff']:['#1c4a34','#3b8a3f','#6fbf52'];R(n[0],X-4,Y-14,24,17);R(n[0],X-1,Y-17,18,22);R(n[1],X-3,Y-13,22,14);R(n[1],X,Y-16,16,18);R(n[2],X-1,Y-13,9,5);R(n[2],X+4,Y-15,8,3);R(n[2],X+11,Y-6,5,3);if(pret('pommier'+o.i))for(const[a,b]of[[-1,-7],[5,-10],[12,-11],[3,-2],[10,-3],[15,-5]]){R('#7a1217',X+a,Y+b,4,4);R('#e4383f',X+a,Y+b,3,3);R('#ffb0a8',X+a,Y+b,1,1)}else for(const[a,b]of[[0,-6],[6,-10],[12,-8]])R('#ffd0dc',X+a,Y+b,2,2)}
@@ -685,6 +721,11 @@ function dessineFerme(o,X,Y){const e=o.k=='champ'?etape('b'+o.i):0,v=(tic>>5)%2;
  if(o.k=='vache'&&o.x==15){const y=Y-4;R('#0003',X+2,Y+13,28,3);for(const a of[5,10,20,25]){R('#2c1a18',X+a,y+11,4,8);R('#fff',X+a+1,y+11,2,6)}R('#2c1a18',X+3,y,27,14);R('#fff',X+4,y+1,25,12);R('#4a322c',X+8,y+1,7,6);R('#4a322c',X+18,y+5,8,7);R('#ff9fb0',X+18,y+12,6,3);R('#2c1a18',X+30,y+1+v,1,10);R('#4a322c',X+29,y+10+v,3,3);const d=v*2;R('#2c1a18',X-6,y-5+d,12,13);R('#fff',X-5,y-4+d,10,11);R('#4a322c',X+1,y-4+d,4,5);R('#ffb0b8',X-5,y+3+d,10,4);R('#8a4a4a',X-3,y+4+d,1,2);R('#8a4a4a',X+2,y+4+d,1,2);R('#1c1826',X-3,y-1+d,2,2);R('#1c1826',X+2,y-1+d,2,2);R('#e8dcc8',X-6,y-8+d,2,4);R('#e8dcc8',X+4,y-8+d,2,4);R('#2c1a18',X-9,y-3+d,3,3);R('#2c1a18',X+6,y-3+d,3,3);if(pret('vache')){R('#4a5468',X+21,Y+8,9,10);R('#b9c3d0',X+22,Y+9,7,8);R('#fff',X+22,Y+9,7,2)}}
  if(o.k=='marchand'){if(o.w)charrette(X+20,Y-3,0);R('#0003',X+3,Y+13,10,2);const x=X|0,y=(Y|0)-2+(o.w?(tic>>3)%2:v);g.drawImage(MARCHAND[o.w?2:0][o.w?(tic>>3)%4:0],x,y);R('#2c170c',x+1,y+1,14,3);R('#2c170c',x+3,y-4,10,6);R('#7a3a6a',x+4,y-3,8,5);R('#9a5a8a',x+2,y+2,12,1);R('#f0c04a',x+4,y+1,8,1);R('#ff9fb0',x+11,y-6,2,5)}
  if(o.k=='etal')charrette(X-1,Y-3,1)}
+function dessineNeufs(o,X,Y){const v=(tic>>5)%2;
+ if(o.k=='mouton'){Y-=5;R('#0003',X-1,Y+14,19,3);for(const a of[3,12])R('#2c1a18',X+a,Y+11,3,5);R('#8a8578',X-1,Y+2,18,10);R('#8a8578',X+1,Y,14,13);R('#fff6ea',X,Y+3,16,8);R('#fff6ea',X+2,Y+1,12,11);for(const[a,b]of[[3,3],[8,2],[12,5],[5,7],[10,9]])R('#ddd2c0',X+a,Y+b,3,1);if(pret('mouton')){R('#fff6ea',X+3,Y-2,10,4);R('#8a8578',X+3,Y-3,10,1)}R('#2c1a18',X-6,Y+1+v,9,9);R('#54423e',X-5,Y+2+v,7,7);R('#fff6ea',X-5,Y+v,7,3);R('#fff',X-4,Y+4+v,2,2);R('#fff',X,Y+4+v,2,2);R('#1c1826',X-4,Y+5+v,1,1);R('#1c1826',X,Y+5+v,1,1);R('#2c1a18',X+3,Y+3+v,3,2)}
+ if(o.k=='ruche'){R('#0003',X,Y+13,17,3);R('#5a3218',X+1,Y+12,14,3);R('#5a3608',X+1,Y+1,14,12);R('#5a3608',X+3,Y-3,10,5);R('#5a3608',X+5,Y-5,6,3);for(let i=0;i<5;i++){const l=[6,9,12,12,12][i];R(i%2?'#d89a2c':'#f0c04a',X+8-l/2,Y-4+i*3.4,l,3)}R('#2c170c',X+6,Y+7,4,4);if(pret('ruche')){R('#a8701c',X+3,Y+11,3,4);R('#ffb52c',X+3,Y+10,2,3)}for(let i=0;i<3;i++){const a=tic/22+i*2.1,x=X+8+Math.cos(a)*(11+i),y=Y+2+Math.sin(a*1.6)*8;R('#1c1826',x,y,3,2);R('#ffd23c',x+1,y,1,2);R('#fff',x+(tic>>2)%2,y-1,1,1)}}
+ if(o.k=='tracteur'&&o.x==7){Y-=6;R('#0003',X,Y+15,32,3);R('#1c1826',X+1,Y+3,30,9);R('#2f8a3f',X+2,Y+4,28,7);R('#58b858',X+2,Y+4,28,2);R('#1c1826',X+2,Y-9,16,13);R('#2f8a3f',X+3,Y-8,14,2);R('#bfe4f5',X+4,Y-6,12,9);R('#fff',X+5,Y-5,2,6);R('#1c1826',X+24,Y-5,3,9);R('#8d97a8',X+25,Y-4,1,8);for(let i=0;i<2;i++){const q=(tic/70+i/2)%1;g.globalAlpha=.5*(1-q);R('#dfe6ee',X+24+q*4,Y-8-q*9,3,3);g.globalAlpha=1}
+  for(const[x,y,l]of[[0,1,15],[21,6,10]]){R('#1c1826',X+x+1,Y+y,l-2,l);R('#1c1826',X+x,Y+y+1,l,l-2);const m=l>>1;R('#f0c04a',X+x+m-2-(l>12),Y+y+m-2-(l>12),l>12?7:5,l>12?7:5);R('#a8701c',X+x+m-1,Y+y+m-1,2,2)}R('#ffe27a',X+29,Y+5,2,3)}}
 function charrette(X,Y,ouverte){R('#0003',X,Y+17,26,3);R('#2c170c',X,Y+4,26,10);R('#a8682e',X+1,Y+5,24,8);for(const a of[7,13,19])R('#7a4a2a',X+a,Y+5,1,8);for(const a of[2,16]){R('#2c170c',X+a,Y+10,8,8);R('#c98a4e',X+a+1,Y+11,6,6);R('#2c170c',X+a+3,Y+13,2,2)}
  for(const[a,c]of[[2,'#e4383f'],[6,'#f0c04a'],[10,'#7cc05c'],[14,'#fff3e0'],[18,'#e8863a'],[21,'#b9a4ff']]){R('#2c170c',X+a-1,Y,5,5);R(c,X+a,Y+1,3,4)}
  if(!ouverte){R('#a8682e',X-6,Y+7,7,2);return}R('#7a4a2a',X,Y-13,2,18);R('#7a4a2a',X+24,Y-13,2,18);R('#2c170c',X-3,Y-19,32,9);for(let i=0;i<5;i++){R(i%2?'#fff3e0':'#2f9a8a',X-2+i*6,Y-18,6,6);R(i%2?'#d8c8a8':'#1f6a60',X-1+i*6,Y-12,4,3)}}
@@ -703,7 +744,9 @@ function moulin(){const n=hiver(),X=224;R('#0003',X-2,74,54,8);for(let i=0;i<30;
  ailes+=st.f.ferme?.tour>st.temps?.11:.012;g.save();g.translate(248,25);g.rotate(ailes);for(let i=0;i<4;i++){g.rotate(Math.PI/2);R('#2c170c',-1,0,3,27);R('#2c170c',1,6,9,21);R('#fff6e6',2,7,7,19);for(const b of[11,16,21])R('#c98a4e',2,b,7,1)}R('#2c170c',-3,-3,7,7);R('#f0c04a',-1,-1,3,3);g.restore()}
 // le panier : ce que tu portes, en haut à gauche
 const CHIF=[[7,5,5,5,7],[2,6,2,2,7],[7,1,7,4,7],[7,1,7,1,7],[5,5,7,1,1],[7,4,7,1,7],[7,4,7,5,7],[7,1,1,2,2],[7,5,7,5,7],[7,5,7,1,7]];
-const ICONES={fumier:()=>{R('#6b4a2a',0,5,10,4);R('#6b4a2a',2,2,6,4);R('#d8b85a',2,5,3,1);R('#d8b85a',5,7,3,1)},ble:()=>{for(const a of[0,3,6]){R('#c98f3c',a+1,5,1,5);R('#f0c04a',a,0,3,6);R('#ffe99a',a,1,1,2)}},farine:()=>{R('#fff6e6',1,3,8,7);R('#fff6e6',3,0,4,3);R('#c8252b',2,2,6,1);R('#cbb894',4,5,3,3)},pomme:()=>{R('#e4383f',1,3,8,6);R('#e4383f',2,2,6,8);R('#ffb0a8',2,4,2,2);R('#5a3218',5,0,1,3);R('#7cc05c',6,0,3,2)},oeuf:()=>{R('#fff6e0',2,1,6,8);R('#fff6e0',1,3,8,5);R('#d8c8a8',6,6,2,2)},lait:()=>{R('#b9c3d0',1,3,8,7);R('#b9c3d0',3,0,4,3);R('#fff',2,4,2,5)},or:()=>{R('#a8701c',1,1,8,8);R('#f0c04a',2,0,6,10);R('#f0c04a',0,2,10,6);R('#fff0a0',3,3,2,4)}};
+const ICONES={fumier:()=>{R('#6b4a2a',0,5,10,4);R('#6b4a2a',2,2,6,4);R('#d8b85a',2,5,3,1);R('#d8b85a',5,7,3,1)},ble:()=>{for(const a of[0,3,6]){R('#c98f3c',a+1,5,1,5);R('#f0c04a',a,0,3,6);R('#ffe99a',a,1,1,2)}},farine:()=>{R('#fff6e6',1,3,8,7);R('#fff6e6',3,0,4,3);R('#c8252b',2,2,6,1);R('#cbb894',4,5,3,3)},pomme:()=>{R('#e4383f',1,3,8,6);R('#e4383f',2,2,6,8);R('#ffb0a8',2,4,2,2);R('#5a3218',5,0,1,3);R('#7cc05c',6,0,3,2)},oeuf:()=>{R('#fff6e0',2,1,6,8);R('#fff6e0',1,3,8,5);R('#d8c8a8',6,6,2,2)},lait:()=>{R('#b9c3d0',1,3,8,7);R('#b9c3d0',3,0,4,3);R('#fff',2,4,2,5)},laine:()=>{R('#8a5a9a',1,1,8,8);R('#c79be0',2,0,6,10);R('#c79be0',0,2,10,6);R('#f0dcff',2,3,6,1);R('#8a5a9a',2,6,6,1)},miel:()=>{R('#a8701c',1,2,8,8);R('#ffb52c',2,4,6,5);R('#fff3cf',1,0,8,3);R('#ffe27a',3,5,2,2)},or:()=>{R('#a8701c',1,1,8,8);R('#f0c04a',2,0,6,10);R('#f0c04a',0,2,10,6);R('#fff0a0',3,3,2,4)}};
+// le sac ne se montre qu'à la ferme, ou quand on parle au marchand
+const voitPanier=()=>$('carte').hidden&&(st.lieu=='ferme'&&(mode=='jeu'||mode=='dit')||st.lieu=='village'&&(mode=='boutique'||mode=='dit'&&objs.some(o=>o.k=='marchand'&&J.some(p=>Math.hypot(p.h.x-o.x*T-16,p.h.y-o.y*T-20)<34))));
 function dessinePanier(){const F={...st.f.ferme,or:bourse()};const l=Object.keys(ICONES).filter(k=>F[k]>0);if(!l.length)return;const larg=l.map(k=>14+nb(F[k]).length*8),t=larg.reduce((a,b)=>a+b,4);R('#f0c04a',2,1,t+2,15);R('#2c170c',3,2,t,13);let x=6;l.forEach((k,i)=>{g.save();g.translate(x,3);ICONES[k]();g.restore();[...nb(F[k])].forEach((c,j)=>CHIF[c]?.forEach((b,y)=>{for(let q=0;q<3;q++)if(b>>2-q&1)R('#fff3cf',x+12+j*8+q*2,3+y*2,2,2)}));x+=larg[i]})}
 // ---------- La nuit de Noël
 let dodo=0;
@@ -722,9 +765,9 @@ function bonneNuit(dt){const a=dodo;dodo+=dt;if(a<1&&dodo>=1){tous(()=>{h.terre=
 function dessineDormeurs(){const s=(tic>>5)%2,f=st.f;
  // dans le lit : les têtes sur l'oreiller, la couverture qui respire, le chat dessus
  J.forEach((p,i)=>pour(i,()=>{const x=J.length>1?16+i*12:22;g.drawImage(sprites()[0][0],0,0,16,10,x,45,16,10);R('#eebb8c',x+4,50,8,2);R('#5a3218',x+5,51,2,1);R('#5a3218',x+9,51,2,1)}));
- R('#c8252b',19,55-s,22,22+s);R('#e4585a',19,55-s,22,3);if(f.chat)g.drawImage(DORT.chat,f.bebe?19:23,60-s);if(f.bebe)g.drawImage(DORT.bebe,31,66-s);
+ R('#c8252b',19,55-s,22,22+s);R('#e4585a',19,55-s,22,3);if(f.chat)g.drawImage(peau(DORT.chat),f.bebe?19:23,60-s);if(f.bebe)g.drawImage(peau(DORT.bebe),31,66-s);
  // le chien dans le panier, le chiot sur le tapis
- g.drawImage(DORT.chien,22,101-s);if(f.chiot){R('#0004',170,84,13,2);g.drawImage(DORT.chiot,169,79-(1-s))}
+ g.drawImage(peau(DORT.chien),22,101-s);if(f.chiot){R('#0004',170,84,13,2);g.drawImage(peau(DORT.chiot),169,79-(1-s))}
  // le hamster dans le tiroir ouvert
  g.save();g.translate(-32,0);R('#1c1008',97,54,14,5);R('#e8cf7a',98,56,12,3);if(f.hamster){R('#eba24c',100,53-s,8,5);R('#fff6e6',105,55-s,3,3);R('#eba24c',101,52-s,2,1);R('#eba24c',105,52-s,2,1);R('#3a2114',104,54-s,2,1);R('#ff9fb0',108,55-s,1,1)}R('#2c170c',95,58,18,7);R('#c98a4e',96,59,16,5);R('#f0c04a',103,61,2,2);g.restore();
  const a=Math.max(0,Math.min(1,dodo/1.6,FINN-dodo));
@@ -954,22 +997,22 @@ function objet(o){const X=o.x*T,Y=o.y*T;if(TRAVAUX[o.k])return dessineFerme(o,X,
  if(o.k=='pnj'){R('#0003',X+3,Y+13,10,2);g.drawImage(o.spr[0][0],X,Y-2+((tic>>5)%2))}
  if(o.k=='cible'){R('#2c170c',X+6,Y+10,4,6);R('#1c1826',X+1,Y-2,14,14);R(o.fait?'#7bc35a':'#fff',X+2,Y-1,12,12);R(o.fait?'#3b8a3f':'#d8262d',X+4,Y+1,8,8);R('#fff',X+6,Y+3,4,4);R('#1c1826',X+7,Y+4,2,2)}
  if(o.k=='journal'){R('#0003',X+1,Y+12,15,2);R('#eee6d3',X+1,Y+3,14,10);R('#1d1915',X+3,Y+4,10,2);R('#8a8378',X+3,Y+8,4,3);R('#8a8378',X+8,Y+8,5,1);R('#8a8378',X+8,Y+10,5,1)}
- if(o.k=='chien'||o.k=='chiot'){const c=o.k=='chiot',s=o.w?(c?CHIOT:CHIEN):c?CHIOT:QUEUE,saut=jeuB.on&&(tic>>3)%2;R('#0003',X+(c?3:1),Y+13,c?9:14,2);g.drawImage(s[o.g?'g':'d'][o.w?(tic>>(c?2:3))%2:c?0:(tic>>3)%2],(X|0)+(c?3:-1),(Y|0)+(c?6:2)-saut)}
- if(o.k=='hamster'){R('#0003',X+4,Y+14,9,2);g.drawImage(HAMSTER[o.g?'g':'d'][o.w?(tic>>2)%2:0],(X|0)+3,(Y|0)+8)}
+ if(o.k=='chien'||o.k=='chiot'){const c=o.k=='chiot',s=o.w?(c?CHIOT:CHIEN):c?CHIOT:QUEUE,saut=jeuB.on&&(tic>>3)%2;R('#0003',X+(c?3:1),Y+13,c?9:14,2);g.drawImage(peau(s[o.g?'g':'d'][o.w?(tic>>(c?2:3))%2:c?0:(tic>>3)%2]),(X|0)+(c?3:-1),(Y|0)+(c?6:2)-saut)}
+ if(o.k=='hamster'){R('#0003',X+4,Y+14,9,2);g.drawImage(peau(HAMSTER[o.g?'g':'d'][o.w?(tic>>2)%2:0]),(X|0)+3,(Y|0)+8)}
  if(o.k=='commode'){R('#0003',X-1,Y+14,18,3);R('#2c170c',X-1,Y-2,18,18);R('#d8a263',X,Y-1,16,3);R('#a8682e',X,Y+2,16,13);R('#2c170c',X+1,Y+3,14,5);R('#c98a4e',X+2,Y+4,12,3);R('#2c170c',X+1,Y+9,14,5);R('#c98a4e',X+2,Y+10,12,3);R('#f0c04a',X+7,Y+5,2,1);R('#f0c04a',X+7,Y+11,2,1);if(J.length>1){const x=X-3,y=Y-15;R('#2c170c',x,y,22,15);R('#f0c04a',x+1,y+1,20,13);R('#ffd9a0',x+2,y+2,18,11);J.forEach((p,i)=>pour(i,()=>g.drawImage(sprites()[0][0],3,0,9,11,x+2+i*9,y+2,9,11)))}}
  if(o.k=='sapin'){R('#0003',X-6,Y+12,28,4);R('#7a4a2a',X+5,Y+8,6,7);R('#c8252b',X+2,Y+11,12,4);for(const[y,l]of[[-4,30],[-14,24],[-23,16]]){for(let i=0;i<5;i++){const w=l-(4-i)*4;R('#1c4a34',X+8-w/2,Y+y+i*3-2,w,4);R('#2f7a46',X+9-w/2,Y+y+i*3-2,w-2,2)}}
   [[-3,-1],[6,2],[14,-2],[1,-9],[10,-11],[4,-18],[9,2]].forEach(([a,b],i)=>R((tic>>4)%3==i%3?'#fff6c0':['#ffcf4a','#e24a4a','#6fd0ff'][i%3],X+a+1,Y+b+3,3,3));R('#ffe27a',X+7,Y-30,2,8);R('#ffe27a',X+4,Y-27,8,2);R('#fff',X+7,Y-27,2,2)}
  if(o.k=='cadeau'){const[a,b]=[['#c8252b','#ffe27a'],['#2c7fc9','#fff'],['#3f9a4c','#ff9fb0']][o.cad],v=st.f['cad_'+o.cad],m=!v&&[0,1,2].filter(i=>st.f['cad_'+i]).length==2&&(tic>>3)%6==0;R('#0003',X+1,Y+13,14,3);R('#1c1826',X+2-m,Y+5,12,10);R(a,X+3-m,Y+6,10,8);R(b,X+7-m,Y+6,2,8);if(v)R('#1a0f14',X+3,Y+5,10,3);else{R('#1c1826',X+1-m,Y+3,14,4);R(a,X+2-m,Y+4,12,2);R(b,X+7-m,Y+3,2,3);R(b,X+4-m,Y+1,3,2);R(b,X+9-m,Y+1,3,2)}}
- if(o.k=='chaton'){R('#0003',X+4,Y+13,8,2);g.drawImage(BEBE[o.g?'g':'d'][o.w?(tic>>2)%2:0],(X|0)+3,(Y|0)+6)}
- if(o.k=='chat'){const c=CHATS[age()][o.g?'g':'d'][o.w?(tic>>3)%2:0];R('#0003',X+9-c.width/2,Y+13,c.width-3,2);g.drawImage(c,(X|0)+(16-c.width>>1),(Y|0)+15-c.height)}
+ if(o.k=='chaton'){R('#0003',X+4,Y+13,8,2);g.drawImage(peau(BEBE[o.g?'g':'d'][o.w?(tic>>2)%2:0]),(X|0)+3,(Y|0)+6)}
+ if(o.k=='chat'){const c=peau(CHATS[age()][o.g?'g':'d'][o.w?(tic>>3)%2:0]);R('#0003',X+9-c.width/2,Y+13,c.width-3,2);g.drawImage(c,(X|0)+(16-c.width>>1),(Y|0)+15-c.height)}
  if(o.k=='vie')grosCoeur(X+8,Y+8)}
 const grosCoeur=(x,y)=>{const b=(tic>>4)%2;g.save();g.translate(x-8,y-7-b);g.scale(2,2);coeur(0,0,2);g.restore()};
-const sprites=()=>HERO[st.qui+(cur&&J[0].qui==st.qui?'2':'')];
+const sprites=()=>habit(st.qui+(cur&&J[0].qui==st.qui?'2':''),st.tenue);
 const coffreVide=o=>vus().every(i=>J[i]?.armes.includes(o.item));
 function dessineH(){const S_=sprites(),f=S_[h.dir][h.mv&&!h.leve?(h.an|0)%4:0],X=Math.round(h.x)-8,Y=Math.round(h.y)-12;R('#0004',X+3,Y+14,10,3);
  if(mode=='mort'||h.terre){g.save();g.translate(X+8,Y+12);g.rotate(Math.PI/2);g.drawImage(S_[0][0],-8,-8);g.restore();if(h.terre&&(tic>>4)%2)coeur(X+4,Y-6,1);return}
- if(h.leve){g.drawImage(S_[0][0],X,Y);const s=ARME[h.leve];g.drawImage(s,X+8-(s.width>>1),Y-s.height-2);return}
- const dos=h.dir==1;if(h.atk&&dos)arme();if(!(h.inv>0&&(tic>>2)%2)){g.globalAlpha=st.f.invisible?.45:1;g.drawImage(f,X,Y);g.globalAlpha=1}if(h.atk&&!dos)arme();if(h.peche)canne()}
+ if(h.leve){g.drawImage(S_[0][0],X,Y);chapeau(st.tenue,X,Y);const s=ARME[h.leve];g.drawImage(s,X+8-(s.width>>1),Y-s.height-2);return}
+ const dos=h.dir==1;if(h.atk&&dos)arme();if(!(h.inv>0&&(tic>>2)%2)){g.globalAlpha=st.f.invisible?.45:1;g.drawImage(f,X,Y);chapeau(st.tenue,X,Y);g.globalAlpha=1}if(h.atk&&!dos)arme();if(h.peche)canne()}
 function canne(){const q=h.peche,[vx,vy]=D[h.dir],a=h.x+(vx||.6)*5,b=h.y-6,u=h.x+(vx?vx*13:8),v=h.y-19+(vy>0?6:0),m=q.e=='mord',y=q.y+(m?3+(tic>>2)%2:Math.round(Math.sin(tic/14)));g.lineWidth=2;g.strokeStyle='#7a4a2a';g.beginPath();g.moveTo(a,b);g.lineTo(u,v);g.stroke();g.lineWidth=1;g.strokeStyle='#fffc';g.beginPath();g.moveTo(u,v);g.quadraticCurveTo((u+q.x)/2,(v+y)/2+(m?0:6),q.x,y-2);g.stroke();
  g.strokeStyle='#dff3fb';g.beginPath();g.ellipse(q.x,q.y+2,m?7:3+(tic>>3)%4,m?3.5:1.5+((tic>>3)%4)/2,0,0,7);g.stroke();if(!m)R('#fff',q.x-2,y-1,4,3);R('#d8262d',q.x-2,y-3,4,m?2:3);
  if(m){const X=Math.round(h.x)-5,Y=Math.round(h.y)-32-(tic>>2)%2;R('#2c170c',X,Y,10,13);R('#ffe27a',X+1,Y+1,8,11);R('#c8252b',X+4,Y+3,2,5);R('#c8252b',X+4,Y+9,2,2)}}
@@ -1007,7 +1050,7 @@ function scene(){const f=(tic>>4)%3;map.forEach((r,y)=>r.forEach((c,x)=>c!='T'&&
  if(salle.base=='n')for(let i=0;i<34;i++){const v=1+i%3;R('#fff',(hash(i,3)*W+Math.sin(tic/50+i)*10+tic*.15*v)%W,(hash(i,9)*H+tic*.3*v)%H,i%3?1:2,i%3?1:2)}
  if(salle.mus=='foret'&&salle.base!='n')for(let i=0;i<9;i++){const x=(hash(i,3)*W+Math.sin(tic/90+i)*24+W)%W,y=(hash(i,9)*H+tic*.1*(1+i%3))%H;if((tic>>4)+i&3)R('#fff3a0',x,y,1+(i%3==0),1)}
  if(mode=='jeu')for(const i of vus()){const o=!J[i].h.terre&&pour(i,devant);if(o){const x=o.x*T+4,y=o.y*T-13-(tic>>4)%2;R('#2c170c',x,y,9,10);R('#fff3cf',x+1,y+1,7,8);R('#c8252b',x+4,y+2,2,4);R('#c8252b',x+4,y+7,2,1)}}
- if((st.lieu=='ferme'||st.lieu=='village')&&mode!='pause')dessinePanier();
+ if(voitPanier())dessinePanier();
  if(rouge>0){g.fillStyle=`rgba(216,38,45,${rouge*1.4})`;g.fillRect(0,0,W,H)}}
 function dessine(){if(mode=='titre')return;g=main;$('lieu').style.visibility=mode=='dit'&&image?'hidden':'';g.save();
  if(trans){const t=trans.t,k=t*t*(3-2*t);if(trans.dx||trans.dy){g.save();g.translate(Math.round(trans.dx*W*(1-k)),Math.round(trans.dy*H*(1-k)));scene();g.restore();g.drawImage(trans.a,Math.round(-trans.dx*W*k),Math.round(-trans.dy*H*k))}else{if(t<.5)g.drawImage(trans.a,0,0);else scene();g.globalAlpha=1-Math.abs(t-.5)*2;R('#0d0a12',0,0,W,H)}}
@@ -1037,7 +1080,7 @@ function demarre(s,autre){initSon();moi=0;role=autre?'local':'solo';$('attente')
  // une partie reprise garde le sac de l'ami (autres) ; les anciennes parties « nom secret » deviennent invisibles
  J=[joueur({...s,...s.f})];cur=0;h=J[0].h;st=lie(s,PERSO);lie(s.f,POUV);souvenirs();if(autre)J.push(nouvelAmi(autre,'ici'));trans=null;fini=0;file=[];$('dit').hidden=true;$('titre').hidden=true;document.activeElement?.blur?.();mode='jeu';entre(s.lieu,s.ex,s.ey);taille();if(s.f.secret&&!s.temps)SON.tresor();
  if(!s.f.lu)parle([...(s.f.secret&&!s.temps?[['Nom légendaire',"Toutes les armes d'Aldric sont à toi ! Touches 1 à 5 pour en changer."],['Nom légendaire',"Tu as aussi 999 999 pièces d'or, et les monstres ne te voient plus ! Le bouton « Invisible » (touche I) active ou coupe ce pouvoir."]]:[]),[monNom(),"Papa n'est pas rentré de la nuit..."],[monNom(),"Tiens, le journal vient d'arriver."]])}
-function titre(){$('carte').hidden=true;mode='titre';joue(null);$('titre').hidden=false;$('pcont').hidden=!lire()}
+function titre(){$('carte').hidden=$('boutique').hidden=true;mode='titre';joue(null);$('titre').hidden=false;$('pcont').hidden=!lire()}
 $('cont').onclick=()=>{const s=lire();if(s){if(s.vie<1)s.vie=s.max;demarre(s)}};
 $('retry').onclick=()=>role=='invite'?envoie({t:'retry'}):relance();
 function relance(){$('mort').hidden=true;tous(()=>{st.vie=st.max;h.terre=false;h.inv=1.5});mode='jeu';entre(st.lieu,st.ex,st.ey);document.activeElement?.blur()}
@@ -1073,6 +1116,7 @@ const aDeux=()=>role=='local'&&J.length>1,fleche=c=>c.startsWith('Arrow');
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||mode=='titre'||mode=='journal'||mode=='mort'||e.target.matches?.('input'))return;
  const c=e.code,d2=aDeux();
  if(!$('phrases').hidden){if(/^(Digit|Numpad)\d$/.test(c)){choisit((+c.slice(-1)+9)%10);return}if(c=='Escape'){$('phrases').hidden=true;return}}
+ if(!$('boutique').hidden){if(c=='KeyP'||c=='Escape'){e.preventDefault();fermeBoutique()}else if(TOU[c]){e.preventDefault();bougeBoutique(TOU[c])}else if(e.repeat)e.preventDefault();return}
  if(!$('carte').hidden){if(c=='KeyC'||c=='KeyP'||c=='Escape'){e.preventDefault();fermeCarte()}return}
  if(c=='KeyP'||c=='Escape'){pause();return}if(c=='KeyM'){coupe();return}if(c=='KeyI'){invisibleMoi();return}if(mode=='pause')return;
  if(TOU[c]){(d2&&fleche(c)?J[1].K:K).add(TOU[c]);e.preventDefault()}
@@ -1095,7 +1139,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);acc-=1/60}if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-29-23';
+const VERSION='2026-12-29-24';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
@@ -1109,7 +1153,7 @@ const charge=u=>charge[u]??=new Promise((ok,non)=>{const e=document.createElemen
 // sac d'un ami : celui de la dernière fois ; s'il arrive en cours de route, une copie des armes déjà trouvées
 function nouvelAmi(d,clef){const v=st.autres?.[clef],p=joueur(v&&v.qui==d.qui&&!estSecret(d.nom)?{...v,nom:d.nom}:{...(st.f.net_clairiere?{armes:J[0].armes,arme:J[0].armes[0],max:J[0].max}:{}),...debutant(d.qui,d.nom)});p.clef=clef;return p}
 function ajoute(d,clef){J[1]=nouvelAmi(d,clef);const a=J[0].h;Object.assign(J[1].h,{x:a.x,y:a.y,sx:a.x,sy:a.y,inv:2});pouf(a.x,a.y-6,'#ffe27a',16);hud();sauve();annonce(nomDe(1)+' est là !',2200)}
-function retire(){if(J.length<2)return;const n=nomDe(1);sauve();J.length=1;cur=0;h=J[0].h;if(h.terre){h.terre=false;J[0].vie=2}$('phrases').hidden=true;if(role=='local')role='solo';hud();annonce(n+' a quitté la partie',2600)}
+function retire(){if(J.length<2)return;const n=nomDe(1);sauve();J.length=1;cur=0;h=J[0].h;if(h.terre){h.terre=false;J[0].vie=2}$('phrases').hidden=true;if(role=='local')role='solo';hud();if(mode=='boutique')peintBoutique();annonce(n+' a quitté la partie',2600)}
 
 /* --- fenêtres --- */
 const sexe={1:'fille',2:'garcon'};
@@ -1152,7 +1196,7 @@ function commande(m){vuA=Date.now();const p=J[1];if(!p)return;switch(m?.t){
  case'k':p.K=new Set(String(m.k).slice(0,4).split('').filter(c=>'gdhb'.includes(c)));p.tac=null;if(Array.isArray(m.a)&&m.a.every(Number.isFinite)){const n=Math.hypot(m.a[0],m.a[1]);if(n>.1)p.tac=[m.a[0]/n,m.a[1]/n]}break;
  case'act':if(mode=='jeu'||mode=='nuit')pour(1,agit);break;case'suite':if(mode=='dit'&&m.id==ditId)suite();break;
  case'arme':if(ORDRE.includes(m.a))pour(1,()=>prend(m.a));break;case'inv':pour(1,invisible);break;case'ph':dis(1,m.n|0);break;
- case'retry':if(mode=='mort')relance();break;case'lu':if(mode=='journal')fermeJournal();break;case'fin':{const c=conn;conn=null;c?.close();retire()}}}
+ case'retry':if(mode=='mort')relance();break;case'lu':if(mode=='journal')fermeJournal();break;case'bt':pour(1,()=>achete(String(m.id)));break;case'btf':if(mode=='boutique')fermeBoutique();break;case'fin':{const c=conn;conn=null;c?.close();retire()}}}
 const ar=n=>Math.round(n*10)/10,pris=(o,l)=>{const q={};for(const k of l)if(o[k]!==undefined&&o[k]!==null)q[k]=typeof o[k]=='number'?Math.round(o[k]*100)/100:o[k];return q};
 const CE=['id','k','x','y','vx','dir','e','t','u','fl','an','stun','pv','max','nu','aveugle'];
 function diffuse(){if(role!='hote'||!conn?.open||!st||J.length<2||mode=='titre'||conn.dataChannel?.bufferedAmount>60000)return;
@@ -1171,13 +1215,13 @@ async function rejoins(code){if(!bonCode(code)){dit_('Un code a 6 lettres ou chi
  c.on('data',m=>{if(c!=conn)return;vuA=Date.now();try{if(m?.t=='oui'){ajouteAmi(code,propre(m.nom));debutInvite()}else if(m?.t=='non')rate({refus:"Ton ami a refusé pour l'instant.",complet:'Cette partie est déjà complète.',version:'Vous n\'avez pas la même version du jeu. Rechargez la page tous les deux.'}[m.r]||'Impossible de rejoindre.');else if(m?.t=='fin')finInvite('Ton ami a fermé la partie.');else if(m?.t=='etat'&&role=='invite')recois(m)}catch(e){console.warn(e)}});
  c.on('close',()=>{if(c==conn){role=='invite'?finInvite('La connexion avec ton ami est coupée.'):rate(pannes())}})}
 function debutInvite(){role='invite';moi=1;map=null;st=null;J=[];envK='';ditId=0;ens=[];tirs=[];eff=[];objs=[];trans=null;fini=0;mode='attente';$('amis').hidden=$('titre').hidden=true;$('attente').hidden=true;document.activeElement?.blur();taille()}
-function finInvite(t){if(role!='invite')return;coupeLien();J=[];st=null;map=null;for(const i of['pause','journal','mort','dit','phrases','attente','hud2'])$(i).hidden=true;titre();ouvreAmis();dit_(t)}
+function finInvite(t){if(role!='invite')return;coupeLien();J=[];st=null;map=null;for(const i of['pause','journal','mort','dit','phrases','attente','hud2','boutique'])$(i).hidden=true;titre();ouvreAmis();dit_(t)}
 const suit=(vieux,neufs,fab)=>neufs.map(q=>{const o=vieux.find(o=>o.id==q.id),n=o||fab(q),x=n.x,y=n.y;Object.assign(n,{nu:0,fl:0,ami:0},q,{tx:q.x,ty:q.y});if(o&&Math.hypot(q.x-x,q.y-y)<40){n.x=x;n.y=y}return n});
 let envK='';
 function recois(m){if(!S[m.lieu]||!Array.isArray(m.J)||m.J.length!=2)return;const prem=!st,ch=prem||m.lieu!=st.lieu;
  if(ch&&!prem){const a=mk(W,H);a.getContext('2d').drawImage(cv,0,0);trans={a,dx:Math.sign(m.dirT[0]),dy:Math.sign(m.dirT[1]),t:0}}
  const vieAv=J[1]?.vie;
- J=m.J.map((q,i)=>{const p=J[i]||{K:new Set(),h:corps()},b=p.h,x=b.x,y=b.y;Object.assign(p,{qui:q.qui=='fille'?'fille':'garcon',nom:propre(q.nom),vie:+q.vie||0,max:Math.min(16,+q.max||6),armes:(q.armes||[]).filter(a=>ORDRE.includes(a)),arme:ORDRE.includes(q.arme)?q.arme:null,secret:q.secret,invisible:q.invisible,bulle:Array.isArray(q.bulle)&&PHRASES[q.bulle[0]]?q.bulle:null});
+ J=m.J.map((q,i)=>{const p=J[i]||{K:new Set(),h:corps()},b=p.h,x=b.x,y=b.y;Object.assign(p,{qui:q.qui=='fille'?'fille':'garcon',nom:propre(q.nom),vie:+q.vie||0,max:Math.min(16,+q.max||6),armes:(q.armes||[]).filter(a=>ORDRE.includes(a)),arme:ORDRE.includes(q.arme)?q.arme:null,tenue:Object.hasOwn(TENUES,q.tenue)?q.tenue:null,secret:q.secret,invisible:q.invisible,bulle:Array.isArray(q.bulle)&&PHRASES[q.bulle[0]]?q.bulle:null});
   Object.assign(b,{leve:null,peche:null},q.h,{tx:q.h.x,ty:q.h.y,dir:(q.h.dir|0)&3,atk:q.h.atk&&DUREE[q.h.atk.w]?q.h.atk:null});if(!ch&&Math.hypot(q.h.x-x,q.h.y-y)<40){b.x=x;b.y=y}return p});cur=1;h=J[1].h;
  if(prem)st=lie({casse:{}},PERSO);const lu=st.f?.lu;st.lieu=m.lieu;st.temps=m.temps;dodo=+m.dodo||0;st.tues=m.tues;st.casse=Object.fromEntries((Array.isArray(m.cs)?m.cs:[]).map(k=>[k,1]));st.f=lie({...m.f},POUV);salle=decor(m.lieu);
  if(typeof m.map=='string'&&m.map.length==LW*LH)map=Array.from({length:LH},(_,y)=>[...m.map.slice(y*LW,y*LW+LW)]);
@@ -1186,7 +1230,8 @@ function recois(m){if(!S[m.lieu]||!Array.isArray(m.J)||m.J.length!=2)return;cons
  ens=suit(ens,m.ens.filter(e=>PV[e.k]),q=>cree(q.k,q.x,q.y));tirs=suit(tirs,m.tirs,q=>({...q}));drops=m.drops;bombes=m.bombes;
  secousse=calme?0:Math.max(secousse,Math.min(10,+m.sec||0));if(MUS[m.mus]||!m.mus)joue(m.mus||null);if(vieAv>J[1].vie)rouge=.25;
  for(const[k,...a]of(m.ev||[]).slice(0,60)){if(k=='p')pouf(+a[0],+a[1],String(a[2]),Math.min(50,a[3]|0));else if(k=='a')annonce(String(a[0]).slice(0,60),Math.min(5000,+a[1]||1500));else if(k=='o')eff.push({onde:1,x:+a[0],y:+a[1],t:+a[2],r:+a[3]});else if(k=='n'){const[f,d,ty,v,t,fin]=a;if(f>0&&d>0&&d<2)note0(f,d,['square','sine','triangle','sawtooth'].includes(ty)?ty:'square',Math.min(.4,v??.08),Math.min(3,t||0),fin>0?fin:undefined)}else if(k=='b'&&a[0]>0&&a[0]<2)bruit0(a[0],Math.min(.5,a[1]??.15),a[2]||1200)}
- if(m.mode!=mode){const o=mode;mode=m.mode;if(o=='journal')$('journal').hidden=true;if(o=='mort')$('mort').hidden=true;if(mode=='journal'&&map)journal(m.jf);if(mode=='mort')ecranMort();$('attente').hidden=mode!='pause';$('attente').textContent=nomDe(0)+' a mis le jeu en pause'}
+ if(m.mode!=mode){const o=mode;mode=m.mode;if(o=='journal')$('journal').hidden=true;if(o=='mort')$('mort').hidden=true;if(o=='boutique'){$('boutique').hidden=true;document.activeElement?.blur()}if(mode=='boutique')montreBoutique();if(mode=='journal'&&map)journal(m.jf);if(mode=='mort')ecranMort();$('attente').hidden=mode!='pause';$('attente').textContent=nomDe(0)+' a mis le jeu en pause'}
+ if(mode=='boutique')peintBoutique();
  if(m.dit){if(m.dit[0]!=ditId){ditId=m.dit[0];texte=String(m.dit[2]).slice(0,400);image=String(m.dit[3]||'');lettres=0;$('dit').hidden=false;$('dit').querySelector('strong').textContent=String(m.dit[1]).slice(0,40);$('dit').querySelector('span').textContent=''}}else $('dit').hidden=true;
  const H_=JSON.stringify([J.map(sac),J.map(p=>p.h.terre),Object.keys(m.f).length]);if(H_!=recois.h||prem){recois.h=H_;hud()}}
 function majInvite(dt){tic++;const k=[...K].sort().join(''),q=JSON.stringify([k,tac]);if(q!=envK&&conn?.open){envK=q;envoie({t:'k',k,a:tac})}if(!st)return;
