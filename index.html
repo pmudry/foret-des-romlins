@@ -132,6 +132,14 @@ const BLANC=new Map();const enBlanc=c=>{if(!BLANC.has(c))BLANC.set(c,blanc(c));r
 const CH=["...........k..k.","kk........kckkck","kck.......kcccck","kck.......kcecek","kck..kkkkkkccnck",".kckkcgcgcckwwk.",".kcccgcgcccckk..","..kcccccccccck..","..kcwwwwwccck...","..kckckkkckck...","..kwkwk.kwkwk...","...k.k...k.k...."];
 const CHAT=(p=>{const a=spr(CH,p),b=spr([...CH.slice(0,9),"..kckkkkckck....",".kwk.kwkwkwk....","..k...k.k.k....."],p);return{d:[a,b],g:[flip(a),flip(b)]}})({k:'#241a26',c:'#9aa3b5',g:'#66708a',w:'#fff',e:'#1f8a4a',n:'#ff8fa0'});
 
+const CI=["..........kkkkk...","kk.......kocccck..","kck......koocecck.","kck......kooccccnk",".kckkkkkkkooccwwk.",".kcccccccckorwkk..","..kccoooccrrrk....","..kcooooocccwk....","..kcccccccccwk....","..kcckwwwkccck....","..kckk..kckkck....","..kwk...kwkkwk....","...k.....k..k....."];
+const CP=["......kkkk.","k....koccck","kk...kooeck","kckkkkoccnk",".kccccrrkk.",".kcoocccwk.",".kccccccwk.",".kckkkckck.",".kwk.kwkwk."];
+const PCI={k:'#241a26',c:'#c98444',o:'#7a4424',w:'#fff3e0',e:'#241a26',n:'#241a26',r:'#d8262d'};
+const deux=(a,b)=>({d:[a,b],g:[flip(a),flip(b)]});
+const CHIEN=deux(spr(CI,PCI),spr([...CI.slice(0,10),"...kckk.kckck.....","..kwk..kwk.kwk....","...k....k...k....."],PCI)),
+ QUEUE=deux(CHIEN.d[0],spr(CI.map((l,i)=>i==1?'...kk'+l.slice(5):i==2||i==3?'..kck'+l.slice(5):i==4?'.kckk'+l.slice(5):l),PCI)),
+ CHIOT=deux(spr(CP,{...PCI,c:'#e0a05c'}),spr([...CP.slice(0,7),"..kckkckk..",".kwk.kwkwk."],{...PCI,c:'#e0a05c'}));
+
 // armes : pointe vers le haut, poignée en bas
 const ARME={
  epee:into(mk(7,20),()=>{R('#1c1826',2,0,3,15);R('#1c1826',1,2,5,12);R('#dfe9f2',2,2,3,12);R('#fff',2,2,1,12);R('#dfe9f2',3,1,1,1);R('#1c1826',0,13,7,3);R('#f0c04a',1,14,5,1);R('#6b3f22',2,16,3,3);R('#d8262d',3,19,1,1)}),
@@ -146,8 +154,14 @@ const coeur=(x,y,v)=>COEUR.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='1')R(v>=
 /* ---------- Le monde : 20 x 12 cases par écran ---------- */
 const S={
 maison:{nom:'La maison',base:'i',mus:'calme',porte:['village',88,90],m:[
-"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiiiiqqiiqqIVVV","VVVIqqiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIiiiqqqiiiiiiIVVV","VVVIiiiqqqiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIIIIIIddIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
- obj:[{k:'journal',x:10,y:8},{k:'chat',x:12,y:6}]},
+"VVVVVVVVVVVVVVVVVVVV","VVVIIIIIIIIIIIIIIVVV","VVVIIIIIIIIIIIIIIVVV","VVVIqqiiiiqqqiqqIVVV","VVVIqqiiiiiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIiiiqqqiiiiiiIVVV","VVVIiiqqqqiiiiiiIVVV","VVVIiiiiiiiiiiiiIVVV","VVVIqiiiiiiiiiiiIVVV","VVVIIIIIIddIIIIIIVVV","VVVVVVVVVVVVVVVVVVVV"],
+ obj:[{k:'journal',x:10,y:8},{k:'chat',x:12,y:6},{k:'chien',x:13,y:7},{k:'chiot',x:13,y:7},
+ {k:'detail',x:7,y:2,t:"Le portrait de papa. Il porte son foulard rouge, celui que tu as autour du cou."},{k:'detail',x:8,y:2,t:"Le portrait de papa. Il porte son foulard rouge, celui que tu as autour du cou."},
+ {k:'detail',x:9,y:2,t:"Le crochet du grand marteau de la forge. Il est vide...",u:"Le grand marteau est de retour à sa place."},{k:'detail',x:6,y:2,t:"Tic, tac, tic, tac. Papa la remontait tous les dimanches."},
+ {k:'detail',x:10,y:3,t:"Le feu crépite. Ça sent bon le bois de pin."},{k:'detail',x:11,y:3,t:"Le feu crépite. Ça sent bon le bois de pin."},
+ {k:'detail',x:13,y:2,t:"Par la fenêtre, on voit la lisière de la forêt.",u:"Par la fenêtre, la forêt est enfin tranquille."},
+ {k:'detail',x:14,y:3,t:"« Manuel du forgeron », « Contes du Val »... et un livre sur les chiens, tout mordillé."},{k:'detail',x:15,y:3,t:"« Manuel du forgeron », « Contes du Val »... et un livre sur les chiens, tout mordillé."},
+ {k:'detail',x:4,y:9,t:"Une plante en pot. Le chat a grignoté une feuille."},{k:'detail',x:8,y:9,t:"Les grandes bottes de papa. Encore trop grandes pour toi."}]},
 village:{nom:'Village du Val',base:'.',mus:'calme',porte:['maison',160,146],l:{e:'foret'},m:[
 "TTTTTTTTTTTTTTTTTTTT","T,.HHHHH.,...HHHHH.T","T..HHHHH..,..HHHHH.T","T..HHHHH.....HHHHH.T","T.,HHdHH...,.HHHHH.T","T....:::::::::::::::","T,...:::::::::::::::","T......::....,.....T","Tfffff.::..~~~~..,.T","T,.,.f.::.~~~~~~...T","T.,.,...,..~~~~.,..T","TTTTTTTTTTTTTTTTTTTT"],
  obj:[{k:'pnj',x:10,y:4,spr:VIEUX,nom:'Vieux Bastien'},{k:'pnj',x:15,y:8,spr:DAME,nom:'Maïa'},{k:'panneau',x:18,y:4,txt:"À l'est : la forêt. Les Romlins y rôdent. N'y va pas les mains vides."}]},
@@ -222,10 +236,27 @@ function chaume(X,Y,toit){R('#0003',X-2,Y+58,86,8);R('#2c170c',X,Y+22,80,42);R('
  R('#2c170c',X+31,Y+42,18,22);R('#5a3218',X+33,Y+44,14,20);R('#f0c04a',X+44,Y+54,2,2);
  for(let i=0;i<7;i++){const o=Math.max(0,3-i)*3;R('#2c170c',X-5+o,Y-6+i*5,90-2*o,6);R(toit[i%2],X-4+o,Y-5+i*5,88-2*o,4);R(toit[2],X-4+o,Y-5+i*5,88-2*o,1)}
  R('#2c170c',X+58,Y-14,11,14);R('#a08a80',X+59,Y-13,9,12)}
-function meubles(){let X=4*T,Y=3*T;R('#2c170c',X+1,Y-4,26,35);R('#fff3e0',X+3,Y-2,22,9);R('#c8252b',X+3,Y+8,22,21);R('#e4585a',X+3,Y+8,22,3);
+function deco(){let X,Y;
+ // au sol : tapis, lumière de la fenêtre, panier, gamelles, paillasson
+ R('#7c1f2e',146,66,60,28);R('#7c1f2e',142,69,68,22);R('#c8453f',146,69,60,22);R('#f0c04a',149,72,54,16);R('#a82a3c',151,74,50,12);for(let i=0;i<5;i++)R('#f0c04a',156+i*10,79,2,2);for(let i=0;i<7;i++){R('#e9d9b0',139,70+i*3,3,1);R('#e9d9b0',210,70+i*3,3,1)}
+ g.fillStyle='#ffe9a030';g.beginPath();g.moveTo(208,48);g.lineTo(226,48);g.lineTo(218,82);g.lineTo(192,82);g.fill();
+ R('#4a2818',222,132,32,18);R('#4a2818',225,129,26,24);R('#a8682e',224,133,28,15);R('#7a4a2a',226,131,24,3);R('#e9d9b0',228,135,20,10);R('#c8252b',231,137,14,6);
+ for(const[x,c]of[[66,'#2c7fc9'],[80,'#c8252b']]){R('#1c1826',x,130,11,7);R(c,x+1,131,9,5);R(c=='#c8252b'?'#8a5228':'#bfe4f5',x+2,131,7,2)}
+ R('#6d5a34',158,152,36,7);R('#8f7a4a',160,153,32,5);for(let i=0;i<8;i++)R('#6d5a34',162+i*4,153,1,5);
+ // au mur : horloge, crochet du marteau, fenêtre, guirlande de lavande
+ X=99;Y=18;R('#2c170c',X-1,Y-1,13,28);R('#8a5228',X,Y,11,26);R('#fff3cf',X+1,Y+1,9,9);R('#1c1826',X+5,Y+3,1,3);R('#1c1826',X+5,Y+5,3,1);R('#1a0f14',X+2,Y+12,7,12);const q=Math.round(Math.sin(tic/16)*2);R('#f0c04a',X+5+(q>>1),Y+12,1,7);R('#f0c04a',X+4+q,Y+19,3,3);
+ R('#4a2818',137,22,20,4);R('#b9c3d0',141,25,1,4);R('#b9c3d0',151,25,1,4);if(st.f.fin)g.drawImage(ARME.marteau,138,24);else{R('#5a3018',141,28,11,6);R('#5a3018',145,34,3,10)}
+ X=206;Y=17;R('#2c170c',X,Y,20,25);R('#d29457',X+1,Y+1,18,23);R('#8fd0f0',X+3,Y+3,14,18);R('#fff',X+4+((tic/40|0)%9),Y+6,4,2);R('#3e8440',X+3,Y+15,14,6);R('#246038',X+5,Y+12,4,6);R('#246038',X+11,Y+13,4,5);R('#d29457',X+9,Y+3,2,18);R('#d29457',X+3,Y+11,14,1);R('#c8252b',X-2,Y,4,20);R('#c8252b',X+18,Y,4,20);R('#e4585a',X-1,Y,1,18);R('#e4585a',X+19,Y,1,18);
+ for(let i=0;i<3;i++){const x=70+i*8;R('#5c8a4a',x,16,2,9);R('#a58ae0',x-1,23,4,6);R('#8468c4',x,28,2,2)}
+ // bûches, plante, bottes, tabouret
+ X=193;Y=48;for(const[a,b]of[[0,8],[7,8],[3,2]]){R('#2c170c',X+a,Y+b,8,7);R('#d29457',X+a+1,Y+b+1,6,5);R('#8a5228',X+a+3,Y+b+2,2,3)}
+ X=64;Y=144;R('#0003',X+1,Y+13,14,2);R('#2c170c',X+3,Y+6,10,9);R('#c0703a',X+4,Y+7,8,7);R('#dd8f55',X+3,Y+6,10,2);R('#246038',X+2,Y-3,12,9);R('#246038',X+5,Y-7,6,6);R('#4d9a4c',X+3,Y-2,4,3);R('#4d9a4c',X+8,Y,4,3);R('#67ae55',X+6,Y-6,3,4);
+ X=128;Y=144;for(const a of[0,7]){R('#1c1826',X+a+1,Y+2,6,12);R('#1c1826',X+a+1,Y+10,8,4);R('#6b3f22',X+a+2,Y+3,4,10);R('#8a5a34',X+a+2,Y+3,4,2)}
+ X=97;Y=114;R('#0003',X,Y+10,13,3);R('#2c170c',X,Y,13,11);R('#c98a4e',X+1,Y+1,11,5);R('#7a4a2a',X+1,Y+7,2,4);R('#7a4a2a',X+10,Y+7,2,4)}
+function meubles(){deco();let X=4*T,Y=3*T;R('#2c170c',X+1,Y-4,26,35);R('#fff3e0',X+3,Y-2,22,9);R('#c8252b',X+3,Y+8,22,21);R('#e4585a',X+3,Y+8,22,3);
  X=10*T;R('#2c170c',X,Y-22,32,36);R('#8a7f86',X+2,Y-20,28,32);R('#1a0f14',X+6,Y-6,20,18);R('#ff7a22',X+10,Y+1+(tic>>3)%2,12,10);R('#ffe27a',X+13,Y+5,6,6);
  X=14*T;R('#2c170c',X+2,Y-20,24,32);R('#7a4a2a',X+4,Y-18,20,28);R('#2c170c',X+4,Y-8,20,2);R('#2c170c',X+4,Y+1,20,2);['#c8252b','#2c7fc9','#f0c04a','#4f9a4a'].forEach((c,i)=>{R(c,X+5+i*5,Y-15,3,7);R(c,X+19-i*4,Y-5,3,6)});
- X=7*T;Y=6*T;R('#0003',X,Y+28,48,4);R('#2c170c',X,Y,48,28);R('#c98a4e',X+2,Y+1,44,20);R('#8a5228',X+2,Y+21,44,5);R('#e9e4da',X+9,Y+6,10,7);R('#2c7fc9',X+30,Y+7,6,7);
+ X=7*T;Y=6*T;R('#0003',X,Y+28,48,4);R('#2c170c',X,Y,48,28);R('#c98a4e',X+2,Y+1,44,20);R('#8a5228',X+2,Y+21,44,5);R('#e9e4da',X+9,Y+6,10,7);R('#2c7fc9',X+30,Y+7,6,7);R('#fff3e0',X+22,Y+3,3,7);R('#ffb347',X+22,Y-1-(tic>>3)%2,3,4);R('#fff1a0',X+23,Y,1,2);R('#8a5228',X+37,Y+9,8,4);R('#e0a860',X+37,Y+7,8,4);R('#a8682e',X+39,Y+8,1,2);R('#a8682e',X+42,Y+8,1,2);
  // portrait du père
  X=7*T;Y=T+4;R('#f0c04a',X,Y,20,24);R('#3d5a6e',X+2,Y+2,16,20);R('#6a3d1f',X+6,Y+4,8,5);R('#eebb8c',X+6,Y+7,8,6);R('#6a3d1f',X+6,Y+11,8,4);R('#1c1826',X+7,Y+9,1,1);R('#1c1826',X+12,Y+9,1,1);R('#d8262d',X+4,Y+15,12,3);R('#5a4a3a',X+4,Y+18,12,4)}
 
@@ -253,7 +284,7 @@ const lire=()=>{try{const s=JSON.parse(localStorage.getItem(CLE));return s&&S[s.
 const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(st))}catch{}};
 const elle=(a,b)=>st.qui=='fille'?b:a;
 const but=()=>{const f=st.f,a=n=>st.armes.includes(n);
- return f.fin?'Torsious est vaincu. Le Val est libre.':!f.lu?'Lis le journal posé près de la porte.':!a('epee')?"Entre dans la forêt, à l'est du village. Un coffre y est caché.":!a('arc')?"Coupe les buissons au nord, puis fouille le bois à l'ouest de la clairière.":!f.pont?'Remonte à la rivière, au nord. Vise la cible avec ton arc.':!a('lance')?"Explore la grotte, à l'ouest de la rivière.":!a('marteau')?"Franchis le col à l'est, puis descends au marais.":"Brise les rochers du col, à l'est. Le château de Torsious est derrière."};
+ return f.fin?'Torsious est vaincu. '+(f.chiot?'Le Val est libre, et la maison bien remplie !':'Rentre à la maison : ton chien a quelque chose à te montrer.'):!f.lu?'Lis le journal posé près de la porte.':!a('epee')?"Entre dans la forêt, à l'est du village. Un coffre y est caché.":!a('arc')?"Coupe les buissons au nord, puis fouille le bois à l'ouest de la clairière.":!f.pont?'Remonte à la rivière, au nord. Vise la cible avec ton arc.':!a('lance')?"Explore la grotte, à l'ouest de la rivière.":!a('marteau')?"Franchis le col à l'est, puis descends au marais.":"Brise les rochers du col, à l'est. Le château de Torsious est derrière."};
 function hud(){const c=$('coeurs'),n=st.max/2;c.width=n*11;c.style.width=n*27+'px';into(c,()=>{for(let i=0;i<n;i++)coeur(i*11+1,2,st.vie-i*2)});
  ORDRE.forEach(a=>{const b=$('a-'+a);b.disabled=!st.armes.includes(a);b.setAttribute('aria-pressed',st.arme==a)});$('but').textContent=but()}
 ORDRE.forEach((a,i)=>{const b=document.createElement('button'),c=mk(32,32);b.id='a-'+a;b.title=NOMS[a];b.setAttribute('aria-label',NOMS[a]);into(c,()=>{const s=ARME[a],k=a=='bombe'||a=='arc'?1.6:1;g.translate(16,16);if(a!='bombe')g.rotate(Math.PI/4);g.imageSmoothingEnabled=false;g.scale(k,k);g.drawImage(s,-s.width/2|0,-s.height/2|0)});b.append(c);const t=document.createElement('b');t.textContent=i+1;b.append(t);b.onclick=()=>{prend(a);b.blur()};$('armes').append(b)});
@@ -274,7 +305,7 @@ const boss=()=>ens.find(e=>e.k=='torsious'||e.k=='brute');
 function entre(id,x,y){salle=S[id];st.lieu=id;st.ex=x;st.ey=y;h.x=x;h.y=y;h.atk=null;h.kx=h.ky=0;
  map=salle.m.map(r=>[...r]);const net=st.f['net_'+id];
  for(let j=0;j<LH;j++)for(let i=0;i<LW;i++){if(map[j][i]=='r'&&st.casse[id+i+'_'+j])map[j][i]=salle.base;if(map[j][i]=='X'&&st.f.pont)map[j][i]='=';if(map[j][i]=='G'&&net)map[j][i]=salle.base=='_'?'R':salle.base}
- objs=(salle.obj||[]).filter(o=>!(o.k=='journal'&&st.f.lu)&&!(o.k=='vie'&&st.f['vie_'+id])).map(o=>({...o,la:!o.cache||net,ouvert:o.k=='coffre'&&st.armes.includes(o.item),fait:o.k=='cible'&&st.f.pont}));
+ objs=(salle.obj||[]).filter(o=>!(o.k=='chiot'&&!st.f.chiot)&&!(o.k=='journal'&&st.f.lu)&&!(o.k=='vie'&&st.f['vie_'+id])).map(o=>({...o,la:!o.cache||net,ouvert:o.k=='coffre'&&st.armes.includes(o.item),fait:o.k=='cible'&&st.f.pont}));
  ens=net?[]:(salle.en||[]).map(([k,a,b])=>cree(k,a*T+8,b*T+10));tirs=[];eff=[];drops=[];bombes=[];combat=0;
  if(id=='trone'&&!st.f.fin)ens=[Object.assign(cree('torsious',160,74),{e:'attend'})];
  joue(salle.mus);sauve();hud();const L=$('lieu');L.textContent=salle.nom;L.classList.add('vu');clearTimeout(entre.t);entre.t=setTimeout(()=>L.classList.remove('vu'),1500)}
@@ -283,7 +314,7 @@ function nettoye(){const id=st.lieu;if(st.f['net_'+id]||!(salle.en||[]).length)r
  map.forEach((r,j)=>r.forEach((c,i)=>{if(c=='G'){r[i]=salle.base=='_'?'R':salle.base;bruitP=1;pouf(i*T+8,j*T+8,'#c5cedb')}}));
  objs.forEach(o=>{if(!o.la){o.la=true;pouf(o.x*T+8,o.y*T+8,'#ffe27a',16);bruitP=1;if(Math.abs(h.x-o.x*T-8)<14&&Math.abs(h.y-o.y*T-8)<13)h.y=o.y*T+24}});if(bruitP)SON.porte();sauve()}
 const tu=(x,y)=>map[Math.max(0,Math.min(LH-1,Math.floor(y/T)))][Math.max(0,Math.min(LW-1,Math.floor(x/T)))];
-const obA=(x,y)=>objs.find(o=>o.la&&o.k!='journal'&&o.k!='vie'&&o.k!='chat'&&o.x==Math.floor(x/T)&&o.y==Math.floor(y/T));
+const obA=(x,y)=>objs.find(o=>o.la&&o.k!='journal'&&o.k!='vie'&&!BETES[o.k]&&o.x==Math.floor(x/T)&&o.y==Math.floor(y/T));
 function bloque(x,y,e){if(e!=h&&(x<2||y<2||x>W-2||y>H-2))return true;if(e.vol)return'Ww#t'.includes(tu(x,y));return SOLIDE.has(tu(x,y))||!!obA(x,y)}
 const libre=(e,x,y)=>![[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]].some(([a,b])=>bloque(x+a*e.hw,y+b*e.hh,e));
 function bouge(e,dx,dy){let ok=true;const n=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/4)||1;for(let i=0;i<n;i++){if(dx&&libre(e,e.x+dx/n,e.y))e.x+=dx/n;else if(dx)ok=false;if(dy&&libre(e,e.x,e.y+dy/n))e.y+=dy/n;else if(dy)ok=false}return ok}
@@ -312,9 +343,9 @@ function casseT(i,j){const c=map[j][i];map[j][i]=salle.base;pouf(i*T+8,j*T+8,c==
 function explose(b){SON.boum();tremble(7);pouf(b.x,b.y,'#ff8a2a',26);pouf(b.x,b.y,'#ffe27a',16);eff.push({onde:1,x:b.x,y:b.y,t:.3,r:34});detruit(b.x,b.y,30,true);ens.forEach(e=>Math.hypot(e.x-b.x,e.y-b.y)<36&&blesse(e,10,b.x,b.y,'bombe'));if(Math.hypot(h.x-b.x,h.y-b.y)<26)frappeHeros(1,b.x,b.y)}
 const DUREE={epee:.27,lance:.36,marteau:.72,arc:.34,bombe:.25};
 function devant(){const[dx,dy]=D[h.dir];for(const d of[10,16]){const x=h.x+dx*d,y=h.y+dy*d,o=objs.find(o=>o.la&&Math.floor(x/T)==o.x&&Math.floor(y/T)==o.y&&!(o.k=='coffre'&&o.ouvert)&&o.k!='cible'&&o.k!='vie');if(o)return o}
- return objs.find(o=>o.k=='journal'&&Math.hypot(h.x-o.x*T-8,h.y-o.y*T-8)<20)||objs.find(o=>o.k=='chat'&&Math.hypot(h.x-o.x*T-8,h.y-o.y*T-10)<22)}
+ return objs.find(o=>o.k=='journal'&&Math.hypot(h.x-o.x*T-8,h.y-o.y*T-8)<20)||objs.filter(o=>BETES[o.k]).map(o=>[Math.hypot(h.x-o.x*T-8,h.y-o.y*T-10),o]).filter(a=>a[0]<22).sort((a,b)=>a[0]-b[0])[0]?.[1]}
 function agit(){if(mode=='dit'){avance();return}if(mode!='jeu'||trans||fini>0)return;const o=devant();
- if(o&&!h.atk){if(o.k=='journal')return journal(0);if(o.k=='chat')return miaou(o);if(o.k=='panneau')return parle([['Panneau',o.txt]]);if(o.k=='pnj')return parle(bavarde(o.nom));if(o.k=='coffre')return ouvre(o)}
+ if(o&&!h.atk){if(o.k=='journal')return journal(0);if(o.k=='chat')return miaou(o);if(o.k=='chien')return wouf(o);if(o.k=='chiot')return wif(o);if(o.k=='detail')return parle([[elle('Théo','Lina'),st.f.fin&&o.u||o.t]]);if(o.k=='panneau')return parle([['Panneau',o.txt]]);if(o.k=='pnj')return parle(bavarde(o.nom));if(o.k=='coffre')return ouvre(o)}
  if(!st.arme){if(st.lieu=='foret')note(200,.05);return}
  if(h.atk||h.cd>0)return;h.atk={w:st.arme,t:0,vus:new Set(),fait:false};if(st.arme=='epee'||st.arme=='lance')SON.lame()}
 const ITEM={epee:["L'épée de ton père !","Espace pour frapper. Elle tranche les buissons et renvoie les boules de magie."],arc:["L'arc de ton père !","Touche 2. Ses flèches passent au-dessus de l'eau."],lance:["La lance de ton père !","Touche 3. Elle va loin et traverse les boucliers."],marteau:["Le grand marteau de la forge !","Touche 4. Lent, mais très puissant : il brise les rochers et assomme les plus forts."],bombe:["Un sac de bombes !","Touche 5. Pose-la et recule vite."]};
@@ -324,7 +355,27 @@ const bavarde=n=>st.f.fin?[[n,elle('Tu es rentré ! Tout le Val parle de toi. Il
 // Le chat : il se promène, s'assoit, et répond quand on lui parle
 const MIAOU=["Miaou !","Mrrrou... miaou ?","Prrr... prrr... prrr...","Miaou ! (Il frotte sa tête contre le foulard rouge.)"];
 function miaou(o){const t=MIAOU[(o.n=(o.n??-1)+1)%MIAOU.length];o.g=h.x<o.x*T+8;o.w=0;o.t=1.5;if(t[0]=='P')for(let i=0;i<9;i++)note(i%2?62:48,.09,'sawtooth',.07,i*.1);else{note(620,.16,'sawtooth',.06,0,1050);note(1050,.34,'sawtooth',.06,.15,480);note(1240,.3,'triangle',.05,.15,560)}pouf(o.x*T+8,o.y*T,'#ff9fb0',7);parle([['Le chat',t]])}
-function majChat(o,dt){o.t=(o.t??1)-dt;if(o.t<=0){o.w=o.w?0:1;o.t=rnd(2.2,.8);o.a=rnd(6.28)}if(!o.w)return;const e={x:o.x*T+8,y:o.y*T+11,hw:6,hh:3},vx=Math.cos(o.a),vy=Math.sin(o.a);if(e.y+vy>9.4*T||!bouge(e,vx*24*dt,vy*24*dt)){o.a+=2;return}o.g=vx<0;o.x=(e.x-8)/T;o.y=(e.y-11)/T}
+const WOUF=["Wouf !","Wouf wouf ! (Il remue la queue.)","Waf ! (Il te tend la patte.)","Wouuuf... (Il se couche sur le dos : il veut des caresses.)"],WIF=["Wif !","Wif wif ! (Il mordille ton lacet.)","Wif... (Il s'endort une seconde, puis repart.)"];
+const aboie=(f,n=2)=>{for(let i=0;i<n;i++){note(f,.13,'sawtooth',.11,i*.2,f*.42);note(f*.5,.1,'square',.06,i*.2,f*.25)}};
+const vers=o=>{o.g=h.x<o.x*T+8;o.w=0;o.t=1.5;o.n=(o.n??-1)+1;pouf(o.x*T+8,o.y*T,'#ff9fb0',7)};
+function wouf(o){vers(o);aboie(330);const nom=elle('Théo','Lina');
+ // surprise : une fois Torsious vaincu, le chien présente son chiot
+ if(st.f.fin&&!st.f.chiot)return parle([['Le chien',"Wouf ! Wouf wouf ! (Il se pousse et regarde derrière lui.)"],[nom,"Qu'est-ce que tu caches là ?"]],()=>{st.f.chiot=1;const c=o.g?1:-1,[px,py]=[[c,.2],[0,.8],[0,-.8],[-c,.2],[0,0]].map(([i,j])=>[o.x+i,o.y+j]).find(([x,y])=>y<9&&libre({hw:6,hh:3},x*T+8,y*T+11));objs.push({k:'chiot',x:px,y:py,la:true,g:!o.g,n:-1});SON.tresor();aboie(820,2);pouf(px*T+8,py*T+8,'#ffe27a',18);sauve();hud();parle([['Le chiot',"Wif !"],[nom,"Oh ! Un petit chiot ! Bienvenue dans la famille, toi."]])});
+ parle([['Le chien',WOUF[o.n%WOUF.length]]])}
+function wif(o){vers(o);aboie(820);parle([['Le chiot',WIF[o.n%WIF.length]]])}
+const BETES={chat:1,chien:1,chiot:1};
+// avance une bête dans la direction a ; rend false si un meuble la bloque
+function trotte(o,a,v,dt){const e={x:o.x*T+8,y:o.y*T+11,hw:6,hh:3},vx=Math.cos(a),vy=Math.sin(a),bas=e.y+vy>9.4*T;const ok=bouge(e,vx*v*dt,bas?0:vy*v*dt);if(Math.abs(vx)>.2)o.g=vx<0;o.x=(e.x-8)/T;o.y=(e.y-11)/T;o.w=1;return ok&&!bas}
+function flane(o,dt){o.t=(o.t??1)-dt;if(o.t<=0){o.w=o.w?0:1;o.t=rnd(2.2,.8);o.a=rnd(6.28)}if(o.w&&!trotte(o,o.a??0,24,dt))o.a+=2}
+let jeuB={t:5,on:false};
+function suitB(o,x,y,v,dt,pres){const dx=x-o.x*T-8,dy=y-o.y*T-11;if(Math.hypot(dx,dy)<pres){o.w=0;return true}if(o.det>0){o.det-=dt;trotte(o,o.da,v,dt)}else if(!trotte(o,Math.atan2(dy,dx),v,dt)){const e=o.x+o.y;if(Math.abs(e-(o.av??9))<.02){o.det=.45;o.da=Math.atan2(dy,dx)+(Math.random()<.5?1.5:-1.5)}o.av=e}return false}
+function majBetes(dt){const c=objs.find(o=>o.k=='chat'),d=objs.find(o=>o.k=='chien'),p=objs.find(o=>o.k=='chiot');if(!c||!d)return;
+ jeuB.t-=dt;if(jeuB.t<=0){jeuB.on=!jeuB.on;jeuB.t=jeuB.on?rnd(7,5):rnd(12,6);c.w=d.w=0;c.t=d.t=.8;if(jeuB.on){jeuB.chat=Math.random()<.35;c.a=Math.atan2(c.y-d.y,c.x-d.x)}}
+ if(jeuB.on){ // le chien poursuit le chat, ou l'inverse
+  const[fuit,suit]=jeuB.chat?[d,c]:[c,d];jeuB.c=(jeuB.c??0)-dt;if(jeuB.c<=0){jeuB.c=rnd(1.3,.5);fuit.a=rnd(6.28)}
+  if(!trotte(fuit,fuit.a??0,54,dt))fuit.a+=1.9;if(suitB(suit,fuit.x*T+8,fuit.y*T+11,50,dt,15)&&tic%24==0)pouf((c.x+d.x)*T/2+8,Math.min(c.y,d.y)*T,'#ff9fb0',3)}
+ else{flane(c,dt);const l=Math.hypot(h.x-d.x*T-8,h.y-d.y*T-11);if(l<95&&l>26&&!(d.las>0)){suitB(d,h.x,h.y,42,dt,24);if((d.f=(d.f??0)+dt)>5){d.f=0;d.las=5;d.t=.5}}else{d.las=(d.las??0)-dt;l<=26?d.w=0:flane(d,dt)}}
+ if(p)suitB(p,d.x*T+8+(d.g?14:-14),d.y*T+12,jeuB.on?46:38,dt,9)}
 
 /* ---------- Mise à jour ---------- */
 const K=new Set();let tac=null;
@@ -392,7 +443,7 @@ function maj(dt){tic++;if(mode=='dit'&&lettres<texte.length){lettres=Math.min(te
  if(mode!='jeu')return;st.temps+=dt;
  if(fini>0){fini-=dt;ens=ens.filter(e=>e.pv>0);if(fini<=0)gagne();return}
  if(gel>0){gel-=dt;return}
- objs.forEach(o=>o.k=='chat'&&majChat(o,dt));majHeros(dt);if(mode!='jeu'||trans)return;
+ if(st.lieu=='maison')majBetes(dt);majHeros(dt);if(mode!='jeu'||trans)return;
  ens.slice().forEach(e=>majEn(e,dt));majTirs(dt);for(let i=bombes.length;i--;){const b=bombes[i];if((b.t-=dt)<=0){bombes.splice(i,1);explose(b)}}
  const n=ens.length;ens=ens.filter(e=>e.pv>0);if(n&&!ens.length&&st.lieu!='trone')nettoye();
  const t=ens.find(e=>e.e=='attend');if(t&&h.y<8*T){map[11][9]=map[11][10]='G';SON.porte();parle([['Torsious',elle('Le fils du forgeron. Tu portes son foulard...','La fille du forgeron. Tu portes son foulard...')],['Torsious',"Il a refusé de forger pour moi. Tu vas finir comme lui !"],[elle('Théo','Lina'),"Tu m'as pris mon père. Aujourd'hui, c'est terminé."]],()=>{t.e='marche';t.t=.8;joue('boss')})}}
@@ -419,6 +470,7 @@ function objet(o){const X=o.x*T,Y=o.y*T;
  if(o.k=='pnj'){R('#0003',X+3,Y+13,10,2);g.drawImage(o.spr[0][0],X,Y-2+((tic>>5)%2))}
  if(o.k=='cible'){R('#2c170c',X+6,Y+10,4,6);R('#1c1826',X+1,Y-2,14,14);R(o.fait?'#7bc35a':'#fff',X+2,Y-1,12,12);R(o.fait?'#3b8a3f':'#d8262d',X+4,Y+1,8,8);R('#fff',X+6,Y+3,4,4);R('#1c1826',X+7,Y+4,2,2)}
  if(o.k=='journal'){R('#0003',X+1,Y+12,15,2);R('#eee6d3',X+1,Y+3,14,10);R('#1d1915',X+3,Y+4,10,2);R('#8a8378',X+3,Y+8,4,3);R('#8a8378',X+8,Y+8,5,1);R('#8a8378',X+8,Y+10,5,1)}
+ if(o.k=='chien'||o.k=='chiot'){const c=o.k=='chiot',s=o.w?(c?CHIOT:CHIEN):c?CHIOT:QUEUE,saut=jeuB.on&&(tic>>3)%2;R('#0003',X+(c?3:1),Y+13,c?9:14,2);g.drawImage(s[o.g?'g':'d'][o.w?(tic>>(c?2:3))%2:c?0:(tic>>3)%2],(X|0)+(c?3:-1),(Y|0)+(c?6:2)-saut)}
  if(o.k=='chat'){R('#0003',X+2,Y+13,12,2);g.drawImage(CHAT[o.g?'g':'d'][o.w?(tic>>3)%2:0],X|0,(Y|0)+3)}
  if(o.k=='vie')grosCoeur(X+8,Y+8)}
 const grosCoeur=(x,y)=>{const b=(tic>>4)%2;g.save();g.translate(x-8,y-7-b);g.scale(2,2);coeur(0,0,2);g.restore()};
