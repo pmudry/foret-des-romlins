@@ -728,7 +728,7 @@ const prend=a=>{if(st&&st.armes.includes(a)&&!h.atk){st.arme=a;note(700,.05);hud
 let ditId=0,ditQ='',image='',apresQui=0,file=[],apres=null,lettres=0,texte='';
 function parle(l,cb){file=l.slice();apres=cb;apresQui=cur;mode='dit';suite()}
 function suite(){if(!file.length){$('dit').hidden=true;mode='jeu';const c=apres;apres=null;if(c)pour(J[apresQui]?apresQui:0,c);return}
- const[q,t,im]=file.shift();ditId++;ditQ=q;image=im||'';$('dit').hidden=false;$('dit').querySelector('strong').textContent=q;texte=t;lettres=0;$('dit').querySelector('span').textContent=''}
+ const[q,t,im]=file.shift();ditId++;ditQ=q;image=im||'';$('dit').hidden=false;$('dit').querySelector('strong').textContent=q;texte=String(t??'...');lettres=0;$('dit').querySelector('span').textContent=''}
 function avance(){if(lettres<texte.length){lettres=texte.length;$('dit').querySelector('span').textContent=texte}else suite()}
 const agitMoi=()=>{if(role!='invite'){pour(moi,agit);return}if(mode=='dit'){if(lettres<texte.length)avance();else envoie({t:'suite',id:ditId})}else envoie({t:'act'})};
 $('dit').onclick=()=>agitMoi();
@@ -1279,7 +1279,7 @@ let papotN=0,criT=0;const ACTES={
  manege:{dit(){const f=st.f;f.man={q:cur,t:0};f.mng=1;faitM('manege');sauve();parle([['Le manège',"Ding, ding, ding ! En selle ! Le manège démarre !"],[monNom(),alterne(["Hue, Nuage ! Plus vite ! On va rattraper le cheval rose !","Regarde ! Sans les mains ! ... Bon, avec une main.","Je suis le roi du galop ! Tagada, tagada !".replace('le roi',elle('le roi','la reine'))])],['Le manège',"Ding ! C'est fini ! Le tour suivant est gratuit. Celui d'après aussi."]])}},
  passetete:{dit(){st.f.pt={q:cur,d:J.length>1?2-cur:0,t:st.temps+7};SON.tresor();parle([[monNom(),J.length>1?"À deux ! Un dragon et un astronaute. Souris ! ... Clic !":alterne(["Je mets ma tête dans le trou... Et hop, je suis un dragon ! Grrr !","Clic ! Celle-là, je l'accroche au-dessus de mon lit."])]])}},
  enclos:{dit(){cause({n:'Noé'})}},deco:{dit(){cause({n:'Suzie'})}},bonbon:{dit(){cause({n:'Gustave'})}},simu3:{dit(){ouvreBoutique('a3')}},simu4:{dit(){ouvreBoutique('a4')}},simu5:{dit(){ouvreBoutique('a5')}},
- nac:{dit(o){const f=st.f,q=NACS[o.n],s=suite_().includes(o.n);if(!q)return;o.w=0;o.t=3;const cri={lapin:'Snif, snif, snif !',cobaye:'Couic ! Couic couic !',herisson:'Frrr... frrr...',tortue:'...',perroquet:'Bonjour ! Bonjour ! Biscuit !',poisson:'Bloup.'}[o.n];SON.coeur();if(o.n=='poisson'&&(o.pa=!o.pa))return parle([[q[0],cri],[monNom(),"Il me regarde. Je crois qu'il me demande comment s'est passée ma journée."]]);promeneA(o.n,!s);sauve();parle([[q[0],cri],[monNom(),s?`Repose-toi à la maison, ${q[0]}. Tu as bien marché !`:`Tu viens te promener, ${q[0]} ? Allez, on y va !`]],()=>annonce(s?`${q[0]} reste à la maison`:`${q[0]} te suivra dehors !`,2200))}},
+ nac:{dit(o){const f=st.f,q=NACS[o.n],s=suite_().includes(o.n);if(!q)return;o.w=0;o.t=3;const cri={lapin:'Snif, snif, snif !',cobaye:'Couic ! Couic couic !',herisson:'Frrr... frrr...',tortue:'...',perroquet:'Bonjour ! Bonjour ! Biscuit !',poisson:'Bloup.',hono:'Gniii ! Gniii ! (Il éternue une petite étincelle.)'}[o.n]||'...';SON.coeur();if(o.n=='poisson'&&(o.pa=!o.pa))return parle([[q[0],cri],[monNom(),"Il me regarde. Je crois qu'il me demande comment s'est passée ma journée."]]);promeneA(o.n,!s);sauve();parle([[q[0],cri],[monNom(),s?`Repose-toi à la maison, ${q[0]}. Tu as bien marché !`:`Tu viens te promener, ${q[0]} ? Allez, on y va !`]],()=>annonce(s?`${q[0]} reste à la maison`:`${q[0]} te suivra dehors !`,2200))}},
  bus:{dit(){ouvreBoutique('k1')}},tableau:{dit(){cause({n:'Madame Plume'})}},rayonl:{dit(){cause({n:'Iris'})}},siege:{dit(){cause({n:'Marius'})}},
  toboggan:{dit(){for(let i=0;i<8;i++)note(900-i*70,.09,'triangle',.07,.4+i*.07);parle([[monNom(),alterne(["Attention... Youhouuuuu !","Encore ! Encore ! Encore !","Cette fois, je ferme les yeux. Aaaaah !"]),'glisse'],[monNom(),"J'ai du sable dans les chaussures. Ça valait le coup !",'glisse']])}},
  tourniquet:{dit(){for(let i=0;i<9;i++)note(520+Math.sin(i)*160,.09,'triangle',.06,i*.1);parle([[monNom(),"Plus vite ! Plus viiiite !",'tourne'],[monNom(),"Oh là là... Pourquoi est-ce que les arbres dansent ?",'tourne']])}},
@@ -1998,7 +1998,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);majArc(1/60);majBal(1/60);majNac(1/60);majPlus(1/60);acc-=1/60}if(ARC)dessineArc();if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-30-52';
+const VERSION='2026-12-30-53';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
