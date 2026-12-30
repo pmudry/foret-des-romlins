@@ -3,6 +3,7 @@
 <title>La forêt des Romlins</title>
 <meta name="claude:search" content="Jeu d'aventure et d'action en pixel art, vu de haut, dans le style des premiers Zelda. On choisit une fille ou un garçon, on lit le journal, on choisit son nom, puis on traverse forêt, montagne enneigée et château pour trouver épée, arc, lance, marteau et bombes et affronter Torsious. Jouable seul, à deux sur le même ordinateur ou en ligne avec un ami, au clavier ou au doigt.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="theme-color" content="#12291f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Romlins">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=UnifrakturCook:wght@700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -34,6 +35,7 @@ canvas{image-rendering:pixelated;display:block}
 #dit small{position:absolute;right:12px;bottom:4px;font-size:18px}
 .voile{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;padding:16px;background:#0b1a13d9}
 .boite{background:#ecd7a4;color:#2c170c;border:5px solid #6b3f22;outline:3px solid #2c170c;padding:22px;max-width:520px;width:100%;text-align:center}
+#installe .boite{margin:auto;padding:16px}#installe{align-items:safe center}#installe li{margin:0 0 6px}#installe p{margin:6px 0 10px}
 .boite h2{margin:0 0 8px;font-size:34px;line-height:1.05}.boite p{margin:8px 0 14px}
 .boite ul{text-align:left;padding-left:20px;margin:0 0 16px}
 .gros{min-height:48px;padding:8px 22px;background:#c8252b;color:#fff;border:0;border-bottom:5px solid #7c1217;font-weight:600;font-size:20px}
@@ -105,7 +107,7 @@ h1,.boite h2,#choix button{font-family:"Pixelify Sans",monospace}h1{margin:0;fon
 <div class="voile" id="titre"><canvas id="fond" width="400" height="240" aria-hidden="true"></canvas><section>
   <div><h1>La forêt des Romlins</h1><p>Les Romlins ont pris ton père. Leur maître, Torsious, attend dans son château.</p></div>
   <div><div id="choix"><button id="fille">Une fille</button><button id="garcon">Un garçon</button></div>
-  <p><button class="petit" id="bamis" style="font-size:22px">Jouer avec un ami</button> <button class="petit" id="tapp" style="font-size:22px">Récupérer ma partie</button></p><p id="pcont" hidden><button class="gros" id="cont">Continuer la partie</button></p>
+  <p><button class="petit" id="bamis" style="font-size:22px">Jouer avec un ami</button> <button class="petit" id="tapp" style="font-size:22px">Récupérer ma partie</button> <button class="petit" id="tinst" style="font-size:22px">Installer l’application</button></p><p id="pcont" hidden><button class="gros" id="cont">Continuer la partie</button></p>
   <small id="aide">Flèches ou ZQSD pour marcher, Espace pour agir et frapper, 1 à 5 pour changer d'arme</small></div>
 </section></div>
 <div class="voile" id="nomer" hidden><form class="boite"><canvas width="16" height="16" aria-hidden="true"></canvas><h2><label for="nom">Comment t'appelles-tu ?</label></h2><input id="nom" maxlength="16" autocomplete="off" spellcheck="false"><p><button class="gros">Partir à l'aventure</button></p><button type="button" class="petit" id="retour">Retour</button></form></div>
@@ -122,6 +124,7 @@ h1,.boite h2,#choix button{font-family:"Pixelify Sans",monospace}h1{margin:0;fon
 <div class="voile" id="salon" hidden><div class="boite"><h2>Ta partie est ouverte</h2><p style="text-align:center">Donne ce code à ton ami, ou montre-lui le QR.</p><div class="code" id="salcode"></div><canvas id="qr" role="img" aria-label="QR pour rejoindre la partie"></canvas><p class="info" id="infosalon" role="status" style="text-align:center"></p>
 <div class="ligne" style="justify-content:center"><button class="gros" id="salok">Commencer en attendant</button><button class="petit" id="salcopie">Copier le lien</button><button class="petit" id="salferme">Fermer la partie en ligne</button></div></div></div>
 <div class="voile" id="carte" hidden><div class="boite"><h2>La carte du Val</h2><p id="ncarte"></p><div id="vuecarte" tabindex="0" role="group" aria-label="Carte des lieux explorés"><canvas role="img"></canvas></div><p style="margin-top:10px"><button class="gros" id="fcarte">Fermer</button></p></div></div>
+<div class="voile" id="installe" hidden><div class="boite"><h2>Installer l’application</h2><p id="intexte"></p><ol id="inetapes" style="text-align:left;margin:0 auto 12px;max-width:26em;padding-left:1.4em"></ol><p id="innote"></p><p><button class="gros" id="inoui" hidden>Installer</button> <button class="petit" id="inferme">Fermer</button></p></div></div>
 <div class="voile" id="appareil" hidden><div class="boite"><h2>Changer d’appareil</h2>
 <div id="apenvoi"><h3>Ma partie est ici, je veux l’envoyer</h3><div class="ligne"><button class="gros" id="apcode">Avoir un code</button><button class="petit" id="apcopie">Copier ma partie</button></div><div class="code" id="apmon" hidden></div></div>
 <h3>Je veux recevoir ma partie ici</h3><div class="ligne"><input id="aptexte" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code, ou partie copiée" placeholder="Code, ou partie copiée"><button class="petit" id="aprecoit">Recevoir</button></div>
@@ -133,7 +136,7 @@ h1,.boite h2,#choix button{font-family:"Pixelify Sans",monospace}h1{margin:0;fon
 <div class="voile" id="mort" hidden><div class="boite"><h2></h2><p>Le foulard rouge de ton père est toujours autour de ton cou. Relève-toi.</p><button class="gros" id="retry">Se relever</button></div></div>
 <div class="voile" id="pause" hidden><div class="boite"><h2>Pause</h2>
 <ul><li>Flèches ou ZQSD : marcher</li><li>Espace : parler, ouvrir, frapper</li><li>1 à 5, ou E : changer d'arme</li><li>T : dire une phrase à ton ami</li><li>H : monter à cheval, ou descendre</li><li>F : manger ce qu'il y a dans ton panier</li><li>C : regarder la carte, une fois le jeu fini</li><li>À deux ici, joueur 2 : flèches, Entrée pour agir, Maj droite pour l'arme, Retour arrière pour parler</li><li>M : couper le son</li><li>P ou Échap : pause</li></ul>
-<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="gros" id="reprendre">Reprendre</button><button class="petit" id="btenues">Tenues et pelages</button><button class="petit" id="bprom">Qui vient avec moi ?</button><button class="petit" id="bgens">Où est qui ?</button><button class="petit" id="balbum">Album</button><button class="petit" id="bson">Son : oui</button><button class="petit" id="pamis">Jouer avec un ami</button><button class="petit" id="papp">Changer d’appareil</button><button class="petit" id="recom">Écran titre</button></p></div></div>
+<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="gros" id="reprendre">Reprendre</button><button class="petit" id="btenues">Tenues et pelages</button><button class="petit" id="bprom">Qui vient avec moi ?</button><button class="petit" id="bgens">Où est qui ?</button><button class="petit" id="balbum">Album</button><button class="petit" id="bson">Son : oui</button><button class="petit" id="pamis">Jouer avec un ami</button><button class="petit" id="papp">Changer d’appareil</button><button class="petit" id="pinst">Installer l’application</button><button class="petit" id="recom">Écran titre</button></p></div></div>
 <script>
 {
 'use strict';
@@ -2138,7 +2141,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){role=='invite'?majInvite(1/60):maj(1/60);majArc(1/60);majBal(1/60);majNac(1/60);majPlus(1/60);acc-=1/60}if(ARC)dessineArc();if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-30-57';
+const VERSION='2026-12-30-58';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
@@ -2176,6 +2179,14 @@ $('jrejoint').onclick=()=>rejoins($('codeami').value.trim().toUpperCase());
 const CLAV='romlins-avant';let apPeer=null,apLu=null,apN=0;
 const apDit=t=>$('apinfo').textContent=t,apFin=()=>{apN++;const p=apPeer;apPeer=null;setTimeout(()=>p?.destroy(),600);$('apmon').hidden=true;$('apcode').disabled=$('aprecoit').disabled=false};
 function ouvreApp(){if(role=='invite')return;if(mode!='titre')sauve();apLu=null;$('apoui').hidden=true;$('aptexte').value='';$('apenvoi').hidden=!lire();$('apcode').hidden=!ENLIGNE;$('apancien').hidden=!localStorage.getItem(CLAV);$('apmon').hidden=true;apDit(ENLIGNE?'Garde les deux appareils allumés pendant l’envoi.':'Ici, utilise « Copier ma partie », puis colle le texte sur l’autre appareil.');$('pause').hidden=true;$('appareil').hidden=false}
+// ---------- L'application à installer (écran d'accueil, plein écran, sans internet)
+let invite_=null;const dansApp=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true,cacheInst=()=>{$('tinst').hidden=$('pinst').hidden=dansApp()};cacheInst();
+function ouvreInst(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1,and=/Android/.test(u),mac=!ios&&/Macintosh/.test(u)&&/Safari/.test(u)&&!/Chrom|Edg|Firefox/.test(u),L=!ENLIGNE?['Ouvre le jeu dans ton navigateur : pmudry.github.io/foret-des-romlins','Puis touche encore « Installer l’application ».']:invite_?[]:ios?['Ouvre cette page avec Safari.','Touche le bouton Partager : un carré avec une flèche vers le haut.','Choisis « Sur l’écran d’accueil », puis « Ajouter ».']:and?['Touche le menu du navigateur : les trois petits points.','Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».']:mac?['Dans le menu Fichier, choisis « Ajouter au Dock ».']:['Ouvre cette page avec Chrome ou Edge.','Clique sur la petite icône d’installation, à droite de l’adresse.'];
+ $('intexte').textContent=ENLIGNE?'Le jeu aura son icône, comme une vraie application. Il marche même sans internet !':'Ici, c’est la page d’à côté : on ne peut pas l’installer.';$('inetapes').replaceChildren(...L.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('inetapes').hidden=!L.length;$('innote').textContent=ENLIGNE&&(ios||mac)?'Important : l’application commence avec une partie vide. Avant, va dans « Changer d’appareil » et copie ta partie. Tu la colleras dans l’application.':'';$('inoui').hidden=!invite_;$('pause').hidden=true;$('installe').hidden=false;$(invite_?'inoui':'inferme').focus({preventScroll:true});$('installe').scrollTop=0}
+$('tinst').onclick=$('pinst').onclick=ouvreInst;$('inferme').onclick=()=>{$('installe').hidden=true;if(mode=='pause')$('pause').hidden=false};
+$('inoui').onclick=async()=>{const q=invite_;if(!q)return;invite_=null;$('inoui').hidden=true;q.prompt();const c=await q.userChoice.catch(()=>null);if(c?.outcome=='accepted')$('intexte').textContent='C’est parti ! Cherche l’icône du jeu sur ton écran.'};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite_=e});addEventListener('appinstalled',()=>{invite_=null;$('tinst').hidden=$('pinst').hidden=true});
+if(ENLIGNE&&'serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('papp').onclick=$('tapp').onclick=ouvreApp;$('apferme').onclick=()=>{apFin();$('appareil').hidden=true;if(mode=='pause')$('pause').hidden=false};
 $('apcode').onclick=async()=>{apFin();const n=apN;$('apcode').disabled=true;apDit('Je prépare ton code...');const code=[...crypto.getRandomValues(new Uint32Array(6))].map(x=>ALPHA[x%ALPHA.length]).join('');try{const p=await ouvrePeer('romlins-p-'+code);if(n!=apN)return p.destroy();apPeer=p;let pris_=0;p.on('error',()=>{});p.on('connection',c=>c.on('data',m=>{if(m?.t!='donne'||pris_)return;pris_=1;c.send({t:'partie',d:localStorage.getItem(CLE)});apDit('Ta partie est envoyée ! Regarde l’autre appareil.');$('apmon').hidden=true;$('apcode').disabled=false;setTimeout(()=>{if(apPeer==p)apFin()},4000)}));$('apmon').textContent=code;$('apmon').hidden=false;apDit('Tape ce code sur l’autre appareil : écran titre, « Récupérer ma partie ». Laisse cette fenêtre ouverte !')}catch(e){if(n==apN)apDit(pannes({}));$('apcode').disabled=false}};
 const enB64=u=>{let t='';for(const x of u)t+=String.fromCharCode(x);return btoa(t)},flux=async(u,F)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(F)).arrayBuffer());
@@ -2263,7 +2274,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>st&&mode!='titre'&&role!='invit
 const debut=d=>{titre();if(d&&S[d.lieu]&&d.qui){if(d.vie<1)d.vie=d.max;demarre(d)}requestAnimationFrame(boucle);const c=location.hash.match(/^#ami-([A-Z2-9]{6})$/);if(c&&mode=='titre'){ouvreAmis();$('codeami').value=c[1];dit_('Choisis ton nom, puis appuie sur Rejoindre.')}};
 hot?.ready?hot.ready(debut):debut(hot?.data??{});
 // GitHub Pages garde la page en cache 10 minutes : on recharge si une version plus récente existe
-if(location.hostname.endsWith('.github.io'))fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const v=t.match(/const VERSION='([\w-]+)'/)?.[1];if(v&&v!=VERSION&&mode=='titre'&&$('nomer').hidden&&!peer&&$('amis').hidden&&$('appareil').hidden&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});
+if(location.hostname.endsWith('.github.io'))fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const v=t.match(/const VERSION='([\w-]+)'/)?.[1];if(v&&v!=VERSION&&mode=='titre'&&$('nomer').hidden&&!peer&&$('amis').hidden&&$('appareil').hidden&&$('installe').hidden&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});
 // Pour les tests automatiques
 window.__jeu={get bal(){return bal},majBal,get arc(){return ARC},majArc,arcTouche,mange,VOISINS,GENS,S,SOLIDE,maj,entre,agit,K,dessine,etat:()=>({st,h,mode,ens,objs,map,trans,tirs}),demarre,neuf,cree,pour,get J(){return J},get role(){return role},SP,ARME};
 }

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "La forêt des Romlins",
+  "short_name": "Romlins",
+  "description": "Un jeu d'aventure en pixel art : la forêt, le village, la ville et un bébé dragon.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#12291f",
+  "theme_color": "#12291f",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-pleine.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
