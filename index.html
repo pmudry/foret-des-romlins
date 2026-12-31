@@ -2604,6 +2604,7 @@ function dessineLoup(t,pose,p){const LX=60*t|0,LY=44*t|0,c=mk(LX,LY),tete=pose==
   forme(p.m,[[11,15],[14,12.6],[20,12],[28,12],[34,10],[41,14],[42,20],[38,25],[36,23.6],[34,25],[31,22.6],[24,21],[19,21.4],[14,23],[11,20]]);
   forme(p.d,[[11,16],[14,12.4],[20,11.8],[25,12.4],[28,11.2],[31,11.4],[34,8.6],[40,11],[36,15],[32,14.4],[29,17],[25,15.4],[21,17.4],[17,15.6],[13,18.6]]);
   forme(p.b,[[21,20.4],[28,20.6],[34,22],[33,24],[30,23],[27,23.4],[24,21.6]]);
+  if(p.s){forme(p.s,[[13,14.6],[17,11.4],[25,11.6],[31,10.6],[33,12.4],[27,14.4],[19,14.4]]);forme(p.s,pose==2?[[-1,11],[4,10.6],[4,16],[-1,14.6]]:[[-1,29],[0,23.6],[5,24],[6,26.4],[2.5,30.4]])}
   patte(p.m,38,20,7,1,k);patte(p.m,14.5,18,10,0,-k);
   // collerette
   forme(p.d,[[31,11],[35,6],[39,3.6],[44,6],[42,12],[36,14]],tete*.5);
@@ -2617,7 +2618,7 @@ function dessineLoup(t,pose,p){const LX=60*t|0,LY=44*t|0,c=mk(LX,LY),tete=pose==
   forme(p.b,[[41,11],[46,10.4],[55.4,10.6],[54.8,11.9],[47,12.7],[43,15.4],[41.4,13.4]],tete);
   forme(p.b,[[44,14+ouv*.5],[47,12.7+ouv],[53.4,12+ouv],[52.4,13.6+ouv],[45.6,15.6+ouv]],tete);
   if(t>.8)for(const x of pose>1?[48.6,50.8,53]:[52.6])forme('#fff',[[x-.7,12],[x+.9,12],[x+.1,14]],tete);
-  forme(p.d,[[37.6,6.4],[37.8,-3],[39.6,-3],[43.8,4]],tete);forme(p.o,[[39.2,4],[39.4,-.6],[41.6,3.6]],tete);
+  forme(p.d,p.s?[[36.4,7],[35.6,-6],[37.8,-6],[44,4.4]]:[[37.6,6.4],[37.8,-3],[39.6,-3],[43.8,4]],tete);forme(p.o,p.s?[[38.4,4.4],[37.4,-3],[42,4]]:[[39.2,4],[39.4,-.6],[41.6,3.6]],tete);
   forme(p.n,[[54,7.8],[56.8,8.4],[57,10.2],[54.8,10]],tete);
   if(p.c)forme(p.c,[[45.3,4.2],[46.6,4.2],[49.9,11.6],[48.6,11.6]],tete); // la cicatrice
   if(t>.8){forme(p.f,p.c?[[44.4,6.4],[46,6.8],[46,7.8],[44.4,7.4]]:[[44.4,6],[49.4,7.6],[49.4,8.8],[44.4,7.6]],tete);forme(p.y,[[45.6,7.6],[49,8.4],[48.4,10],[46.4,9.6]],tete);if(pose!=3)forme(p.n,[[47,8],[48.1,8.2],[48.1,9.6],[47,9.6]],tete)}
@@ -2638,6 +2639,7 @@ const SP={momie:momie_(romlin('#e6dabb','#fbf5e2','#d2c4a0','#efe6cc')),biscuit:
  gardien:(d=>({d:[d,pas(d,0),d,pas(d,1)]}))(spr(BR,{k:'#2a1410',m:'#6a5a60',M:'#9a8a88',y:'#ffd23c',e:'#ff5a1a',w:'#fff',v:'#8e2a14',V:'#e8641e',g:'#ffb03a'},1)),
  golem:(d=>({d:[d,pas(d,0),d,pas(d,1)]}))(spr(BR,{k:'#1c2c4a',m:'#7db8dc',M:'#d8f2ff',y:'#fff',e:'#1f4fd0',w:'#fff',v:'#5a8fc0',V:'#a4d4ee',g:'#e8f8ff'},1)),
  grandloup:loups(1,{d:'#7488a6',m:'#a9b8cd',b:'#f4f8fc',f:'#5d6f8d',o:'#c9929c',g:'#8e2433',n:'#2b3448',y:'#ffc83a',c:'#e07a8c'}),
+ loupsable:loups(.56,{d:'#6b3f22',m:'#b0713a',b:'#f0d3a0',f:'#7a4a26',o:'#e0a078',g:'#8e2433',n:'#2c170c',y:'#ffd23c',s:'#3a2114'}),
  loup:loups(.56,{d:'#47526c',m:'#66738f',b:'#b9c4d6',f:'#363f56',o:'#7f6474',g:'#8e2433',n:'#262d3f',y:'#ffd23c'}),
  feu:(d=>({d:[d,flip(d),d,flip(d)]}))(spr(['.....k....','....kck.k.','.k.kcck.k.','.kkcccckk.','.kcccwcck.','kccwwwwcck','kcwewwewck','kcwewwewck','.kcwwwwck.','..kccccck.','...kkkk...'],{k:'#8e1f12',c:'#ff7a22',w:'#ffe27a',e:'#3a0f0a'})),
  chauve:(d=>{const b=into(mk(16,10),()=>{g.drawImage(d,0,0,16,5,0,4,16,3);g.drawImage(d,4,4,8,6,4,4,8,6)});return{d:[d,d,b,b]}})(spr(BA,{k:'#1a1024',m:'#6d5190',y:'#ff5a3a',w:'#fff'},1)),
@@ -4849,7 +4851,7 @@ function arme(){const a=h.atk,p=a.t/DUREE[a.w],[vx,vy]=D[h.dir],s=teinte(a.w);if
  if(a.w=='lance')o=-10+Math.sin(Math.min(1,p*1.1)*Math.PI)*17;
  if(a.w=='marteau')r+=p<.5?-1.9*(1-(p/.5)**4)*(h.dir==2?-1:1):0;
  if(a.w=='arc')o=3;g.rotate(r);if(niv(a.w)>2)for(let i=0;i<3;i++)R(i%2?'#ffe27a':'#ff7a3a',Math.round(rnd(7,-7)),-Math.round(rnd(s.height+6,4)),2,2);g.drawImage(s,-(s.width>>1),-s.height-o);if(a.w=='arc'&&!a.fait)g.drawImage(ARME.fleche,-2,-14);g.restore()}
-function dessineE(e){if(e.e=='vole'){const f=SP[e.k].d[0];g.save();g.translate(Math.round(e.x),Math.round(e.y-6));g.rotate(tic/2.5);g.drawImage(f,-f.width>>1,-f.height>>1);g.restore();return}const dos=e.dir==1&&SP[e.k].u;let f=(dos?SP[e.k].u:SP[e.k].l&&J[Math.max(0,proche(e))].h.x<e.x?SP[e.k].l:SP[e.k].d)[(e.an|0)%4];const w=f.width;if((e.k=='loup'||e.k=='grandloup')&&(e.e=='saut'||e.e=='charge'||e.e=='hurle'))f=SP[e.k][e.e=='hurle'?'hurle':'saut'][+(Math.abs(e.vx)>.01&&e.e!='hurle'?e.vx<0:f!=SP[e.k].d[(e.an|0)%4])];let X=Math.round(e.x)-w/2,Y=Math.round(e.y)+(e.gros?7:e.k=='torsious'?6:4)-f.height;
+function dessineE(e){const A=e.k=='loup'&&salle.desert?SP.loupsable:SP[e.k];if(e.e=='vole'){const f=A.d[0];g.save();g.translate(Math.round(e.x),Math.round(e.y-6));g.rotate(tic/2.5);g.drawImage(f,-f.width>>1,-f.height>>1);g.restore();return}const dos=e.dir==1&&A.u;let f=(dos?A.u:A.l&&J[Math.max(0,proche(e))].h.x<e.x?A.l:A.d)[(e.an|0)%4];const w=f.width;if((e.k=='loup'||e.k=='grandloup')&&(e.e=='saut'||e.e=='charge'||e.e=='hurle'))f=A[e.e=='hurle'?'hurle':'saut'][+(Math.abs(e.vx)>.01&&e.e!='hurle'?e.vx<0:f!=A.d[(e.an|0)%4])];let X=Math.round(e.x)-w/2,Y=Math.round(e.y)+(e.gros?7:e.k=='torsious'?6:4)-f.height;
  R('#0004',e.x-w*.35,e.y+(e.k=='torsious'?7:2),w*.7,3);if(e.k=='chauve')Y-=8;if(e.k=='feu'||e.k=='drone')Y-=(e.k=='drone'?7:4)+Math.round(Math.sin(tic/10)*2);if(e.k=='gelee'&&e.e=='saut')Y-=5;if(e.e=='arme'||e.e=='masse')X+=(tic>>1)%2*2-1;if(e.e=='saut'&&/^(romlin|momie|biscuit)$/.test(e.k))Y-=4;if(e.k=='crapaud'){if(e.e=='saut')Y-=Math.round(Math.sin(Math.PI*Math.max(0,Math.min(1,1-e.t/.75)))*30);else if(e.e=='bulles'){Y+=(tic>>2)%2;f=SP.crapaud.bulle}}
  const im=e.fl>.1||((e.e=='arme'||e.e=='masse'||e.e=='frappe'||e.e=='hurle'||e.e=='eclats'||e.e=='eventail'||(e.e=='vrille'&&e.u>0))&&(tic>>2)%3==0)?enBlanc(f):f;
  if(e.e=='vrille'&&e.u<=0){const q=Math.abs(Math.cos(tic/4))*.8+.2;g.drawImage(im,Math.round(e.x-w*q/2),Y,w*q|0,f.height);g.strokeStyle='#ff5aa0';g.lineWidth=1;for(let i=0;i<3;i++){g.beginPath();g.ellipse(e.x,e.y-i*10,17,5,0,tic/5+i,tic/5+i+4);g.stroke()}return}
@@ -4999,7 +5001,7 @@ let av=performance.now(),acc=0,dernier=0;
 function boucle(t){acc+=Math.min(.1,(t-av)/1000);av=t;if(mode!='titre'){while(acc>=1/60){if(DEMO)majDemo(1/60);role=='invite'?majInvite(1/60):maj(1/60);majArc(1/60);majBal(1/60);majNac(1/60);majPlus(1/60);acc-=1/60}if(ARC)dessineArc();if(st&&map)dessine();if(t-dernier>32){dernier=t;diffuse()}}else acc=0;requestAnimationFrame(boucle)}
 /* ---------- À deux : même ordinateur ou en ligne ----------
    En ligne, l'hôte calcule toute la partie. L'invité envoie ses commandes et reçoit l'état 30 fois par seconde. */
-const VERSION='2026-12-31-76';
+const VERSION='2026-12-31-77';
 const ENLIGNE=/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),CLA='romlins-amis',ALPHA='34679ACDEFGHJKLMNPQRTUVWXY';
 let carnet;try{carnet=JSON.parse(localStorage.getItem(CLA))}catch{}
 if(!/^[A-Z2-9]{6}$/.test(carnet?.code))carnet={code:[...crypto.getRandomValues(new Uint8Array(6))].map(n=>ALPHA[n%ALPHA.length]).join(''),amis:[]};
